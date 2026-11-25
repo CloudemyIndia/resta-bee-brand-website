@@ -20,8 +20,6 @@ const pages = defineCollection({
       glanceItems: z.array(z.object({ number: z.string(), title: z.string(), description: z.string(), href: z.string().optional() })),
       capabilities: z.array(z.object({ title: z.string(), description: z.string(), href: z.string() })),
       teamRoles: z.array(z.object({ role: z.string(), tasks: z.string() })),
-      planInclusions: z.array(z.string()),
-      outletExamples: z.array(z.number()),
       demoAgenda: z.array(z.object({ title: z.string(), description: z.string() })),
     }).optional(),
     billingLists: z.object({
@@ -41,8 +39,19 @@ const pages = defineCollection({
       sources: z.array(z.object({ title: z.string(), url: z.url() })),
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
     }).optional(),
-    pricing: z.object({ multiOutletAnnualPerOutlet: z.string(), minimumOutlets: z.number(), exampleOutlets: z.array(z.number()) }).optional(),
-    pricingLists: z.object({ includedFeatures: z.array(z.string()), separatelyQuoted: z.array(z.string()), boundaries: z.array(z.object({ number: z.string(), kind: z.enum(['text', 'list']), title: z.string(), description: z.string() })).optional() }).optional(),
+    pricingOptions: z.object({
+      coreFeatures: z.array(z.string()),
+      addOns: z.array(z.object({ title: z.string(), description: z.string() })),
+      customOptions: z.array(z.object({ title: z.string(), description: z.string(), includes: z.array(z.string()) })),
+      platforms: z.array(z.string()),
+      faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
+    }).optional(),
+    homePricing: z.object({
+      coreFeatures: z.array(z.string()),
+      addOns: z.array(z.object({ title: z.string(), description: z.string() })),
+      customOptions: z.array(z.object({ title: z.string(), description: z.string() })),
+      priceLabel: z.string(),
+    }).optional(),
     kitchenLists: z.object({
       workflowSteps: z.array(z.object({ number: z.string(), title: z.string(), description: z.string() })),
       ticketDetails: z.array(z.object({ title: z.string(), description: z.string() })),
@@ -138,8 +147,13 @@ const pages = defineCollection({
     })).optional(),
     faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     privacySections: z.array(z.object({ title: z.string(), paragraphs: z.array(z.string()) })).optional(),
-    plans: z.array(z.object({ months: z.number(), price: z.string() })).optional(),
   }).superRefine((page, ctx) => {
+    if (page.pageId === 'pricing' && (!page.pricingOptions || page.pricingOptions.coreFeatures.length < 10 || page.pricingOptions.addOns.length < 2 || page.pricingOptions.customOptions.length < 2 || page.pricingOptions.faqs.length < 6)) {
+      ctx.addIssue({ code: 'custom', path: ['pricingOptions'], message: 'Pricing page requires Core features, add-ons, custom options and plan FAQs.' });
+    }
+    if (page.pageId === 'home' && !page.homePricing) {
+      ctx.addIssue({ code: 'custom', path: ['homePricing'], message: 'Homepage requires an editor-managed Core and custom pricing summary.' });
+    }
     if (page.pageId === 'solutions-index' && (!page.solutionDirectory || page.solutionDirectory.length < 1)) {
       ctx.addIssue({ code: 'custom', path: ['solutionDirectory'], message: 'Solutions directory requires at least one linked solution page.' });
     }

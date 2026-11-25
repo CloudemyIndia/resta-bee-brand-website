@@ -25,12 +25,30 @@
   "featured": false,
   "excerpt": "Calculate a restaurant POS system price with published subscription terms, hardware quotations, setup fees and recurring charges.",
   "tableOfContents": [
-    { "id": "understanding-pos-costs", "title": "Understanding pos system price components in India" },
-    { "id": "software-subscription-costs", "title": "Software subscription costs: monthly vs annual" },
-    { "id": "hardware-breakdown", "title": "Hardware breakdown: terminals, printers and tablets" },
-    { "id": "setup-and-hidden-costs", "title": "Setup, training, and hidden renewal costs" },
-    { "id": "three-year-tco", "title": "3-Year Total Cost of Ownership (TCO) scenarios" },
-    { "id": "evaluating-vendor-quotes", "title": "How to evaluate vendor quotes objectively" }
+    {
+      "id": "understanding-pos-costs",
+      "title": "Understanding pos system price components in India"
+    },
+    {
+      "id": "software-subscription-costs",
+      "title": "Software subscription costs: monthly vs annual"
+    },
+    {
+      "id": "hardware-breakdown",
+      "title": "Hardware breakdown: terminals, printers and tablets"
+    },
+    {
+      "id": "setup-and-hidden-costs",
+      "title": "Setup, training, and hidden renewal costs"
+    },
+    {
+      "id": "three-year-tco",
+      "title": "3-Year Total Cost of Ownership (TCO) scenarios"
+    },
+    {
+      "id": "evaluating-vendor-quotes",
+      "title": "How to evaluate vendor quotes objectively"
+    }
   ],
   "sections": [
     {
@@ -42,25 +60,46 @@
       ],
       "callout": {
         "title": "Published RestaBee subscription prices",
-        "text": "Checked 12 November 2026: one outlet costs ₹2,499 for 3 months, ₹4,299 for 6 months or ₹6,999 for 12 months. Multi-outlet subscriptions cost ₹5,999 per outlet per year, with a two-outlet minimum. Hardware, third-party services and custom work are quoted separately."
+        "text": "Checked 25 November 2026: RestaBee Core is ₹6,999 per outlet per year for one outlet. KDS and Table QR ordering are optional add-ons with separate quotes. Multi-outlet plans and advanced operations are custom quoted. Hardware and third-party services are quoted separately."
       }
     },
     {
       "id": "software-subscription-costs",
-      "heading": "Compare software subscription terms",
+      "heading": "Compare the Core subscription and custom scopes",
       "paragraphs": [
-        "To compare a POS software price in India, use the same outlet count, contract length and feature scope. The figures below are RestaBee's published terms, checked on 12 November 2026."
+        "To compare a POS software price in India, use the same outlet count, contract length and feature scope. RestaBee publishes a starting rate for one outlet and quotes add-ons and larger operating scopes separately. Prices below were checked on 25 November 2026."
       ],
       "table": {
-        "caption": "RestaBee subscription prices checked 12 November 2026",
-        "headers": ["Plan", "Published price", "Billing term", "Scope"],
+        "caption": "RestaBee Core starting price checked 25 November 2026",
+        "headers": [
+          "Plan",
+          "Published price",
+          "Billing term",
+          "Scope"
+        ],
         "rows": [
-          { "rowHeader": "One outlet", "column2": "₹2,499 / 3 months; ₹4,299 / 6 months; ₹6,999 / 12 months", "column3": "Choose a 3-, 6- or 12-month term", "column4": "Full payable subscription amount." },
-          { "rowHeader": "Two or more outlets", "column2": "₹5,999 per outlet / year", "column3": "Annual; two-outlet minimum", "column4": "Multiply the per-outlet amount by the number of outlets." }
+          {
+            "rowHeader": "One outlet · Core",
+            "column2": "₹6,999 per outlet / year",
+            "column3": "Annual subscription",
+            "column4": "Core plan; complete payable subscription amount."
+          },
+          {
+            "rowHeader": "KDS or Table QR ordering",
+            "column2": "Quoted separately",
+            "column3": "Optional add-ons",
+            "column4": "Ask for a quote for your outlet setup."
+          },
+          {
+            "rowHeader": "Multiple outlets or advanced operations",
+            "column2": "Custom quote",
+            "column3": "Scoped to the restaurant group",
+            "column4": "Discuss outlet count and required capabilities."
+          }
         ]
       },
       "paragraphs_after": [
-        "RestaBee's published subscription prices are the complete payable amounts; GST is not added separately. Hardware, third-party services and custom work are quoted separately. Check each supplier's current price and tax terms before comparing."
+        "The ₹6,999 Core amount is the complete payable annual subscription price; GST is not added separately. Multi-outlet plans, optional add-ons, hardware and third-party services are quoted separately. Check each supplier's current price and tax terms before comparing."
       ]
     },
     {
@@ -70,10 +109,22 @@
         "Hardware costs depend on the devices and installation quoted for your restaurant. List each item and confirm its model, price, warranty and setup requirements with the supplier."
       ],
       "checklist": [
-        { "item": "POS terminal or computer", "detail": "Record the device model, display, included accessories, warranty and installation. Ask the POS provider to confirm compatibility with the chosen device." },
-        { "item": "Receipt and kitchen printers", "detail": "List the number of printers, paper width, connection type, cables and any setup charge. Confirm the software and printer route work together." },
-        { "item": "Staff tablets", "detail": "Count the devices needed for service. Test the POS on the selected model and include any case, stand or charging equipment in the quote." },
-        { "item": "Cash drawer and cabling", "detail": "Check the drawer model, connection, required cables and whether the supplier includes installation and configuration." }
+        {
+          "item": "POS terminal or computer",
+          "detail": "Record the device model, display, included accessories, warranty and installation. Ask the POS provider to confirm compatibility with the chosen device."
+        },
+        {
+          "item": "Receipt and kitchen printers",
+          "detail": "List the number of printers, paper width, connection type, cables and any setup charge. Confirm the software and printer route work together."
+        },
+        {
+          "item": "Staff tablets",
+          "detail": "Count the devices needed for service. Test the POS on the selected model and include any case, stand or charging equipment in the quote."
+        },
+        {
+          "item": "Cash drawer and cabling",
+          "detail": "Check the drawer model, connection, required cables and whether the supplier includes installation and configuration."
+        }
       ]
     },
     {
@@ -113,16 +164,36 @@
       "id": "three-year-tco",
       "heading": "3-Year Total Cost of Ownership (TCO) scenarios",
       "paragraphs": [
-        "Use the same outlet count, term, devices and services in each three-year estimate. This example applies RestaBee's published subscription prices checked on 12 November 2026 across three years. It holds today's rate constant for comparison; confirm renewal pricing before budgeting. Add the hardware, setup and third-party amounts from your own quotes."
+        "Use the same outlet count, term, devices and services in each three-year estimate. For one outlet, multiplying the published Core rate by three gives a subscription-only estimate. It holds today's rate constant for comparison; confirm renewal pricing before budgeting. Multi-outlet plans and add-ons use a custom quote, so use the written proposal rather than multiplying the single-outlet rate. Add hardware, setup and third-party amounts from your own quotes."
       ],
       "table": {
-        "caption": "Three-year subscription calculation at published prices checked 12 November 2026",
-        "headers": ["Cost component", "One outlet", "Two outlets"],
+        "caption": "Three-year Core calculation at the published starting price checked 25 November 2026",
+        "headers": [
+          "Cost component",
+          "One outlet",
+          "Two outlets"
+        ],
         "rows": [
-          { "rowHeader": "Subscription per year", "column2": "₹6,999", "column3": "₹11,998 (2 × ₹5,999)" },
-          { "rowHeader": "Three years of subscriptions", "column2": "₹20,997", "column3": "₹35,994" },
-          { "rowHeader": "Hardware, setup and third-party services", "column2": "Add supplier quotations", "column3": "Add supplier quotations" },
-          { "rowHeader": "Three-year estimate", "column2": "₹20,997 + quoted costs", "column3": "₹35,994 + quoted costs" }
+          {
+            "rowHeader": "Subscription per year",
+            "column2": "₹6,999 Core",
+            "column3": "Custom quote"
+          },
+          {
+            "rowHeader": "Three years of subscriptions",
+            "column2": "₹20,997 at today's rate",
+            "column3": "Use the multi-outlet proposal"
+          },
+          {
+            "rowHeader": "Hardware, setup and third-party services",
+            "column2": "Add supplier quotations",
+            "column3": "Add supplier quotations"
+          },
+          {
+            "rowHeader": "Three-year estimate",
+            "column2": "₹20,997 + quoted costs",
+            "column3": "Custom subscription + quoted costs"
+          }
         ]
       }
     },
@@ -138,7 +209,7 @@
   "faqs": [
     {
       "question": "What is the average POS system price for a small restaurant in India?",
-      "answer": "There is no single price that applies to every restaurant. Compare the subscription scope, device list, setup, recurring services and renewal terms. RestaBee's published prices are ₹2,499 for 3 months, ₹4,299 for 6 months or ₹6,999 for 12 months for one outlet; hardware is quoted separately."
+      "answer": "RestaBee Core starts at ₹6,999 per outlet per year for one outlet. Multi-outlet plans, KDS, Table QR ordering and advanced operations are quoted according to scope. Compare the subscription, included workflows, device list, setup, recurring services and renewal terms."
     },
     {
       "question": "Can I use an existing Android tablet or Windows laptop for my POS?",
@@ -150,14 +221,14 @@
     },
     {
       "question": "Does POS software price include GST?",
-      "answer": "Tax treatment varies by quote. RestaBee's published subscription amounts are the complete payable prices, with no GST added separately. Confirm the tax treatment of every other quote."
+      "answer": "Tax treatment varies by quote. The ₹6,999 Core amount is the complete payable annual subscription price; GST is not added separately. Ask other providers to state tax treatment clearly in their quotations."
     }
   ],
   "relatedLinks": [
     {
       "title": "RestaBee Public Pricing",
       "href": "/pricing/",
-      "description": "See RestaBee's published subscription terms, checked 12 November 2026."
+      "description": "See the ₹6,999 annual Core starting price, optional add-ons and custom quote options."
     },
     {
       "title": "Restaurant POS Buying Checklist",

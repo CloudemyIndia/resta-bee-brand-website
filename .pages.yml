@@ -116,6 +116,9 @@ content:
           - name: kitchenQueue
             label: Kitchen queue screenshot description
             type: text
+          - name: pricingPosMenu
+            label: Pricing page POS screenshot description
+            type: text
           - name: splitBillingScreen
             label: Split billing POS screenshot description
             type: text
@@ -158,6 +161,63 @@ content:
             type: string
           - name: heroDescription
             label: Hero introduction
+            type: text
+          - name: coreKicker
+            label: Core plan audience
+            type: string
+          - name: coreTitle
+            label: Core plan name
+            type: string
+          - name: coreDescription
+            label: Core plan introduction
+            type: text
+          - name: priceLabel
+            label: Core annual price cadence
+            type: string
+          - name: priceNote
+            label: Price and tax note
+            type: text
+          - name: coreSectionTitle
+            label: Core inclusions heading
+            type: string
+          - name: addonsKicker
+            label: Add-ons label
+            type: string
+          - name: addonsTitle
+            label: Add-ons heading
+            type: string
+          - name: addonsDescription
+            label: Add-ons introduction
+            type: text
+          - name: customKicker
+            label: Custom options label
+            type: string
+          - name: customTitle
+            label: Custom options heading
+            type: string
+          - name: customDescription
+            label: Custom options introduction
+            type: text
+          - name: platformTitle
+            label: Supported devices heading
+            type: string
+          - name: platformDescription
+            label: Supported devices copy
+            type: text
+          - name: supportTitle
+            label: Onboarding and support heading
+            type: string
+          - name: supportDescription
+            label: Onboarding and support copy
+            type: text
+          - name: faqTitle
+            label: Pricing FAQ heading
+            type: string
+          - name: ctaTitle
+            label: Closing call to action heading
+            type: string
+          - name: ctaDescription
+            label: Closing call to action copy
             type: text
           - name: featuredHeading
             type: string
@@ -585,141 +645,15 @@ content:
           - name: pricingTitle
             label: Pricing headline
             type: string
-          - name: heroCompareCta
-            label: Compare terms link
-            type: string
-          - name: overviewAriaLabel
-            label: Subscription overview accessible label
-            type: string
           - name: overviewTitle
             label: Subscription overview title
-            type: string
-          - name: singleOutletLabel
-            label: One-outlet overview label
-            type: string
-          - name: singleOutletTerms
-            label: One-outlet terms summary
-            type: string
-          - name: multipleOutletsLabel
-            label: Multi-outlet overview label
-            type: string
-          - name: multipleOutletsTerms
-            label: Multi-outlet terms summary
-            type: string
-          - name: releasedFeaturesNote
-            label: Included features note
             type: string
           - name: pricingDescription
             label: Pricing description
             type: text
-          - name: pricingTermsTitle
-            label: Pricing terms heading
-            type: string
-          - name: includedFeaturesTitle
-            label: Included features heading
-            type: string
-          - name: includedFeaturesKicker
-            label: Included features label
-            type: string
-          - name: includedFeaturesDescription
-            label: Included features description
-            type: text
-          - name: outletExamplesTitle
-            label: Multi-outlet totals heading
-            type: string
-          - name: priceDetailsTitle
-            label: Price details heading
-            type: string
-          - name: priceDetailsKicker
-            label: Price details label
-            type: string
-          - name: priceDetailsDescription
-            label: Price details description
-            type: text
-          - name: screenshotKicker
-            label: Product screen label
-            type: string
-          - name: screenshotTitle
-            label: Product screen heading
-            type: string
-          - name: screenshotDescription
-            label: Product screen description
-            type: text
           - name: screenshotLabel
             label: Device screen label
             type: string
-          - name: screenshotCaption
-            label: Product screen caption
-            type: string
-          - name: ctaBillingLinkLabel
-            label: Pricing CTA billing link
-            type: string
-          - name: ctaBuyingGuideLinkLabel
-            label: POS buying checklist link
-            type: string
-          - name: ctaPosCostGuideLinkLabel
-            label: POS cost guide link
-            type: string
-          - name: singleOutletTitle
-            label: Single-outlet plan name
-            type: string
-          - name: singleOutletSubtitle
-            label: Single-outlet plan summary
-            type: string
-          - name: singleOutletEyebrow
-            label: Single-outlet label
-            type: string
-          - name: annualTermLabel
-            label: Annual term label
-            type: string
-          - name: singleOutletTotalLabel
-            label: Single-outlet price note
-            type: string
-          - name: singleOutletCta
-            label: Single-outlet CTA
-            type: string
-          - name: bestValueLabel
-            label: Best-value label
-            type: string
-          - name: monthsUnit
-            label: Month unit
-            type: string
-          - name: perMonthUnit
-            label: Monthly price unit
-            type: string
-          - name: multiOutletTitle
-            label: Multi-outlet plan name
-            type: string
-          - name: multiOutletSubtitle
-            label: Multi-outlet plan summary
-            type: string
-          - name: multiOutletDescription
-            label: Multi-outlet plan description
-            type: text
-          - name: multiOutletEyebrow
-            label: Multi-outlet label
-            type: string
-          - name: perOutletYearUnit
-            label: Annual per-outlet unit
-            type: string
-          - name: minimumOutletsTemplate
-            label: Multi-outlet minimum summary
-            type: string
-          - name: annualTotalsAriaLabel
-            label: Annual totals accessible label
-            type: string
-          - name: outletsUnit
-            label: Outlet unit
-            type: string
-          - name: perYearUnit
-            label: Annual total unit
-            type: string
-          - name: multiOutletCta
-            label: Multi-outlet CTA
-            type: string
-          - name: pricingNote
-            label: Pricing terms note
-            type: text
           - name: demoIntroTitle
             label: Demo introduction headline
             type: string
@@ -1789,14 +1723,6 @@ content:
                 type: string
               - name: tasks
                 type: string
-          - name: planInclusions
-            label: Included feature groups
-            type: string
-            list: true
-          - name: outletExamples
-            label: Outlet counts shown in examples
-            type: number
-            list: true
           - name: demoAgenda
             label: Demo agenda
             type: object
@@ -1807,57 +1733,83 @@ content:
                 type: string
               - name: description
                 type: text
-      - name: plans
-        label: Single-outlet terms
-        type: object
-        list: true
-        fields:
-          - name: months
-            type: number
-            required: true
-          - name: price
-            type: string
-            required: true
-      - name: pricing
-        label: Multi-outlet subscription values
+      - name: homePricing
+        label: Homepage plan summary
         type: object
         fields:
-          - name: multiOutletAnnualPerOutlet
-            label: Annual price per outlet
+          - name: priceLabel
+            label: Starting price label
             type: string
-          - name: minimumOutlets
-            label: Minimum outlets
-            type: number
-          - name: exampleOutlets
-            label: Outlet counts in total examples
-            type: number
-            list: true
-      - name: pricingLists
-        label: Pricing page details
-        type: object
-        fields:
-          - name: includedFeatures
-            label: Included released standard features
+          - name: coreFeatures
+            label: Homepage Core features
             type: string
             list: true
-          - name: separatelyQuoted
-            label: Separately quoted items
-            type: string
-            list: true
-          - name: boundaries
-            label: Pricing boundaries
+          - name: addOns
+            label: Homepage add-ons summary
             type: object
             list:
               collapsible: true
             fields:
-              - name: number
-                type: string
-              - name: kind
-                label: Display as text or list
-                type: string
               - name: title
                 type: string
               - name: description
+                type: text
+          - name: customOptions
+            label: Homepage custom options summary
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                label: Option title
+                type: string
+              - name: description
+                type: text
+      - name: pricingOptions
+        label: Pricing plan details
+        type: object
+        fields:
+          - name: coreFeatures
+            label: Core plan inclusions
+            type: string
+            list: true
+          - name: addOns
+            label: Optional add-ons
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: customOptions
+            label: Custom quoted options
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+              - name: includes
+                label: Included scope
+                type: string
+                list: true
+          - name: platforms
+            label: Supported platforms
+            type: string
+            list: true
+          - name: faqs
+            label: Pricing FAQs
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: question
+                type: string
+              - name: answer
                 type: text
       - name: kitchenLists
         label: Kitchen display page content groups

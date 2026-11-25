@@ -5,7 +5,7 @@ Public product marketing and demo acquisition for restaurant operators.
 - [PRODUCT.md](PRODUCT.md): durable product context and evidence links.
 - [DESIGN.md](DESIGN.md): visual system and performance constraints.
 - [SEO keyword and page map](docs/master%20docs/RestaBee-SEO-Keyword-Page-Map.xlsx): supplied research workbook; retain as original input.
-- [Public pricing](docs/master%20docs/RestaBee-Public-Pricing.docx): customer-facing pricing authority.
+- [Original public pricing input](docs/master%20docs/RestaBee-Public-Pricing.docx): preserved source material; current public package structure is set by [decision 0062](docs/decisions/0062-core-and-custom-pricing-structure.md).
 - [Internal sales pricing policy](docs/master%20docs/RestaBee-Internal-Sales-Pricing-Policy.docx): confidential; never publish.
 - [Homepage sample order](docs/decisions/0009-t3-homepage-sample-order.md): use Table T3 and ₹200 Paneer Tikka across the related sample flow; retain distinct labels in the multi-table floor view.
 - [Table QR Ordering section](docs/decisions/0007-table-qr-ordering-section.md): dedicated guest-to-staff-reviewed flow immediately before pricing; illustrative visual and verification boundary.
@@ -41,6 +41,7 @@ Public product marketing and demo acquisition for restaurant operators.
 - [Homepage copy and CMS migration](docs/decisions/0032-homepage-copy-and-cms-migration.md): current subscription wording, keyword-led homepage corrections, and the partial supersession of decision 0030’s copy hold.
 - [Astro page release gates](docs/decisions/0033-astro-page-release-gates.md): page-first CMS modeling and the required SEO, contrast, accessibility and responsive checks before review.
 - [Pricing page and product screenshot](docs/decisions/0034-pricing-page-and-product-screenshot.md): uses the public pricing document and requires at least one relevant device-framed product screenshot on new product pages.
+- [Core and custom pricing structure](docs/decisions/0062-core-and-custom-pricing-structure.md): publishes the ₹6,999 single-outlet Core plan, treats KDS and Table QR as separately quoted add-ons, and reserves custom quotes for multi-outlet and advanced operations.
 - [Kitchen display system page](docs/decisions/0036-kitchen-display-system-page.md): maps the KDS keyword cluster, validated CMS content, supported workflow and responsive real product captures.
 - [Natural content depth targets](docs/decisions/0037-natural-content-depth-targets.md): use 800+ visible words as a planning target and aim for 1,200+ when the page warrants it; never pad to hit a count.
 - [Kitchen order ticket page](docs/decisions/0038-kitchen-order-ticket-page.md): KOT keyword intent, printed/digital workflow boundaries and supported station/ticket details.

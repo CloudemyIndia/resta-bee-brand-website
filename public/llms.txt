@@ -2,7 +2,7 @@
 
 > RestaBee is restaurant POS software for restaurants in India. It brings dine-in, takeaway and staff-entered delivery orders into one workflow for order entry, kitchen preparation, table service, billing and reporting.
 
-Use this guide to find the public product, feature, pricing and support pages. Product screenshots show the RestaBee software; any sample restaurant records shown in them are illustrative.
+Use this guide to find the public product, feature and support pages. Product screenshots show the RestaBee software; any sample restaurant records shown in them are illustrative.
 
 ## Product overview
 
@@ -11,7 +11,7 @@ Use this guide to find the public product, feature, pricing and support pages. P
 - [Features directory](https://restabee.com/features/): Browse the restaurant POS capabilities and open a dedicated page for each workflow.
 - [Restaurant POS solutions](https://restabee.com/solutions/): Choose a solution page for cafe, QSR, takeaway, cloud kitchen or bakery service.
 - [Restaurant POS capabilities](https://restabee.com/#capabilities): A concise view of the core workflows supported by the product.
-- [Pricing](https://restabee.com/pricing/): Public subscription terms for single-outlet and multi-outlet restaurants.
+- [Plans and pricing](https://restabee.com/pricing/): RestaBee Core starts at ₹6,999 per outlet per year for one outlet. Kitchen Display System and Table QR ordering are optional add-ons; multi-outlet and advanced operations plans are custom quoted.
 - [Request a demo](https://restabee.com/#demo): Send RestaBee a restaurant enquiry.
 
 ## POS workflows and features
@@ -39,7 +39,6 @@ Use this guide to find the public product, feature, pricing and support pages. P
 - [Restaurant management blog](https://restabee.com/blog/): Knowledge base and operational guides for restaurant operators.
 - [What is a KOT in a restaurant](https://restabee.com/blog/what-is-kot-in-restaurant/): Guide to kitchen order tickets, meaning, standard fields and station routing.
 - [Restaurant POS buying checklist](https://restabee.com/blog/restaurant-pos-buying-checklist/): Operational 10-point test framework before buying restaurant software.
-- [Restaurant POS system price in India](https://restabee.com/blog/restaurant-pos-cost-india/): Transparent cost breakdown across software, hardware and 3-year TCO.
 
 ## Company and policies
 
@@ -50,4 +49,6 @@ Use this guide to find the public product, feature, pricing and support pages. P
 
 - Delivery orders are entered by restaurant staff; the website does not describe a delivery marketplace or dispatch network.
 - Table QR orders are reviewed by staff before they are sent for preparation.
-- Pricing and included features are described on the public pricing page. Internal sales pricing documents are not public product terms.
+- Core is ₹6,999 per outlet per year for a single outlet. KDS and Table QR ordering are optional, separately quoted add-ons.
+- Multi-outlet subscriptions and advanced inventory, recipe, waste and loss operations are custom quoted.
+- Core supports unlimited users and terminals across Web, Android, iOS, Mac and Windows; support is available by call and WhatsApp from 10 am to 10 pm IST.

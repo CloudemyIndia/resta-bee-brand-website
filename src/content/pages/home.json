@@ -59,14 +59,8 @@
     "qrDescription": "Guests scan the code at their table to browse the menu and send an order. It appears in your restaurant POS for staff to review and accept before preparation starts.",
     "devicesTitle": "The right screen|for every part of service.",
     "devicesDescription": "Use the same restaurant POS software on desktop, tablet or phone. Menu items and active orders adapt to each screen.",
-    "pricingTitle": "Full POS access.|Straightforward pricing.",
-    "pricingDescription": "Every subscription includes the released standard POS features. Choose a 3-, 6- or 12-month term.",
-    "singleOutletTitle": "One outlet",
-    "singleOutletSubtitle": "For one restaurant.",
-    "multiOutletTitle": "Multi-outlet",
-    "multiOutletSubtitle": "For two or more outlets.",
-    "multiOutletDescription": "All released standard POS features, with central menu publication and outlet-scoped access.",
-    "pricingNote": "Prices are complete payable subscription amounts, with no GST added separately. Hardware, third-party services and custom work are quoted separately.",
+    "pricingTitle": "Affordable, fast POS|for restaurants.",
+    "pricingDescription": "Start with RestaBee Core for one outlet at ₹6,999 per year. Add KDS or table QR ordering when you need them, or request a custom quote for multiple outlets and advanced operations.",
     "demoIntroTitle": "Make the demo|about your restaurant.",
     "demoIntroDescription": "You know where service gets complicated. Bring those moments to the conversation.",
     "faqTitle": "A few useful|details.",
@@ -174,16 +168,6 @@
         "tasks": "Menus, reports and outlet access"
       }
     ],
-    "planInclusions": [
-      "Orders, KOT & table service",
-      "Billing, collections & cash shifts",
-      "Menu management, reports & team access"
-    ],
-    "outletExamples": [
-      3,
-      5,
-      10
-    ],
     "demoAgenda": [
       {
         "title": "Walk through an order",
@@ -199,14 +183,30 @@
       }
     ]
   },
-  "pricing": {
-    "multiOutletAnnualPerOutlet": "5,999",
-    "minimumOutlets": 2,
-    "exampleOutlets": [
-      2,
-      3,
-      5,
-      10
+  "homePricing": {
+    "priceLabel": "₹6,999 / outlet / year",
+    "coreFeatures": [
+      "Cloud POS, KOT and table service",
+      "Billing, split bills and GST setup",
+      "Cash shifts, menus and reports",
+      "Offers, coupons and basic inventory",
+      "Unlimited users and terminals"
+    ],
+    "addOns": [
+      {
+        "title": "KDS and Table QR ordering",
+        "description": "Add either workflow to the Core plan with a separate quote."
+      }
+    ],
+    "customOptions": [
+      {
+        "title": "Multi-outlet groups",
+        "description": "Custom quote for central menu management and outlet-level access and reports."
+      },
+      {
+        "title": "Advanced operations",
+        "description": "Custom quote for advanced inventory, recipes, and waste or loss tracking."
+      }
     ]
   },
   "imageAlt": {
@@ -238,20 +238,6 @@
     {
       "question": "What can we cover in a demo?",
       "answer": "Walk through an order, kitchen handoff and bill, then discuss your tables, team roles, outlet count, devices and printer setup."
-    }
-  ],
-  "plans": [
-    {
-      "months": 3,
-      "price": "2,499"
-    },
-    {
-      "months": 6,
-      "price": "4,299"
-    },
-    {
-      "months": 12,
-      "price": "6,999"
     }
   ]
 }
