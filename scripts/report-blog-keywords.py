@@ -34,6 +34,39 @@ ARTICLES = [
             'restaurant billing software price',
             'pos system price in india'
         ]
+    },
+    {
+        'file': 'src/content/blog/what-is-restaurant-pos.json',
+        'primary': 'what is a pos in restaurant',
+        'supporting': [
+            'pos full form',
+            'pos meaning',
+            'pos system meaning',
+            'point of sale meaning',
+            'what is a pos system',
+            'restaurant pos system'
+        ]
+    },
+    {
+        'file': 'src/content/blog/best-restaurant-pos-software-india.json',
+        'primary': 'best restaurant pos software in india',
+        'supporting': [
+            'best restaurant pos',
+            'best restaurant pos systems',
+            'best restaurant billing software',
+            'top restaurant software',
+            'best pos software for restaurants in india'
+        ]
+    },
+    {
+        'file': 'src/content/blog/kot-vs-kds.json',
+        'primary': 'kds in restaurant',
+        'supporting': [
+            'kitchen order ticket',
+            'restaurant kds',
+            'pos kitchen display',
+            'kds restaurant'
+        ]
     }
 ]
 

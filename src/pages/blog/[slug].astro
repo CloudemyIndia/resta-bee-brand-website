@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { seo, title, subtitle, publishDate, updatedDate, author, category, readTime, featuredImage, tableOfContents, sections, faqs, relatedLinks } = article.data;
+const { seo, title, subtitle, publishDate, updatedDate, author, category, readTime, featuredImage, tableOfContents, sections, faqs, relatedLinks, sources } = article.data;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -226,6 +226,13 @@ const schema = {
             {section.paragraphs_after && section.paragraphs_after.map(para => (
               <p>{para}</p>
             ))}
+
+            {section.sourceIds && section.sourceIds.length > 0 && (
+              <p class="source-note">Sources: {section.sourceIds.map((sourceId, index) => {
+                const source = sources.find(item => item.id === sourceId);
+                return source ? <>{index > 0 && ', '}<a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></> : null;
+              })}</p>
+            )}
           </section>
         ))}
 
@@ -257,6 +264,17 @@ const schema = {
                 </a>
               ))}
             </div>
+          </section>
+        )}
+
+        {sources.length > 0 && (
+          <section class="article-sources" aria-labelledby="sources-heading">
+            <h2 id="sources-heading">Sources and further reading</h2>
+            <ol>
+              {sources.map(source => (
+                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><span> · Checked {new Date(source.accessedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span></li>
+              ))}
+            </ol>
           </section>
         )}
 
@@ -389,6 +407,27 @@ const schema = {
   line-height: 1.5;
   text-align: center;
 }
+.source-note {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #62665d;
+}
+.source-note a,
+.article-sources a {
+  color: #78320f;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.article-sources {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.article-sources h2 { margin-bottom: 14px; }
+.article-sources ol { padding-left: 22px; }
+.article-sources li { margin: 8px 0; line-height: 1.6; }
+.article-sources li span { color: #62665d; font-size: 13px; }
 
 .article-layout {
   display: grid;

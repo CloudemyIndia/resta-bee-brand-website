@@ -54,7 +54,7 @@ const schema = {
         <p class="contact-lede">{copy.heroDescription}</p>
         <div class="contact-direct">
           <h2>{copy.contactDetailsTitle}</h2>
-          <a href={`mailto:${copy.emailValue}`}><Mark name="mail" />{copy.emailValue}</a>
+          <!--email_off--><a href={`mailto:${copy.emailValue}`}><Mark name="mail" />{copy.emailValue}</a><!--/email_off-->
           <a href={phoneHref}><Mark name="phone" />{copy.phoneValue}</a>
         </div>
         <p class="contact-company-note">{copy.companyDescription} <a href="https://cloudemy.in/" rel="external">{copy.companyLinkLabel}<Mark /></a></p>
@@ -67,7 +67,7 @@ const schema = {
     <section class="contact-product" aria-labelledby="contact-demo-title"><div class="container contact-product-inner">
       <div class="contact-product-copy"><p class="contact-kicker"><span aria-hidden="true"></span>{copy.demoLabel}</p><h2 id="contact-demo-title">{copy.demoTitle}</h2><p>{copy.demoDescription}</p><div class="contact-topic-grid">
         <article><h3>{copy.salesTitle}</h3><p>{copy.salesDescription}</p><a href="/pricing/">View pricing <Mark /></a></article>
-        <article><h3>{copy.supportTitle}</h3><p>{copy.supportDescription}</p><a href={`mailto:${copy.emailValue}`}>{copy.emailValue}<Mark /></a></article>
+        <article><h3>{copy.supportTitle}</h3><p>{copy.supportDescription}</p><!--email_off--><a href={`mailto:${copy.emailValue}`}>{copy.emailValue}<Mark /></a><!--/email_off--></article>
       </div></div>
       <figure class="contact-product-screen"><figcaption><span>RestaBee POS menu · phone</span><span>Sample restaurant data</span></figcaption><div class="contact-phone-frame"><img src="/pos-images/restabee-restaurant-pos-menu-mobile.webp" width="800" height="1656" alt={imageAlt.contactPosMenu} loading="lazy" decoding="async" /></div></figure>
     </div></section>

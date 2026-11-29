@@ -22,6 +22,16 @@ PAGES = {
             'restaurant bill gst': 'gst details for a restaurant bill',
         },
     },
+    'qr-code-table-ordering': {
+        'primary': 'restaurant qr code ordering system',
+        'supporting': {
+            'qr ordering': 'qr ordering',
+            'qr code table ordering': 'qr code table ordering',
+            'restaurant qr menu': 'restaurant qr menu',
+            'scan to order': 'scan to order',
+            'table ordering system': 'table ordering system',
+        },
+    },
 }
 
 

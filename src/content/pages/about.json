@@ -1,0 +1,74 @@
+{
+  "pageId": "about",
+  "seo": {
+    "title": "About RestaBee | Restaurant POS by Cloudemy",
+    "description": "Meet RestaBee, the restaurant POS product from Cloudemy Digital Technologies. Learn about the team, product approach and company behind the platform.",
+    "canonical": "https://restabee.com/about/",
+    "keywords": ["restabee", "restabee pos", "restabee software"]
+  },
+  "copy": {},
+  "editorial": {
+    "breadcrumb": "About RestaBee",
+    "heroKicker": "A Cloudemy product",
+    "heroTitle": "RestaBee brings restaurant work into one connected workspace.",
+    "heroDescription": "RestaBee is restaurant POS software built by Cloudemy Digital Technologies Pvt. Ltd. It connects order entry, kitchen preparation, table service, billing and owner oversight around the work a restaurant team does each day.",
+    "ctaLabel": "Talk with the RestaBee team",
+    "sections": [
+      {
+        "kicker": "The company behind the product",
+        "title": "RestaBee is built by Cloudemy Digital Technologies.",
+        "paragraphs": [
+          "RestaBee is a product of Cloudemy Digital Technologies Pvt. Ltd., a software company based in Lucknow, Uttar Pradesh. Cloudemy works on mobile applications, websites, APIs and connected business software. That engineering work supports restaurant operations, where a sale can involve several people, screens and handoffs before the bill is closed.",
+          "Cloudemy’s development work began in 2018 and the company became registered in 2025. The company’s current work includes products and client projects. Its restaurant product is built for teams who need order, kitchen, floor and billing workflows to stay connected.",
+          "Cloudemy’s company information and wider software work are available through its company website. This page explains the relationship between Cloudemy and this product, while the RestaBee site focuses on restaurant operations and product details."
+        ]
+      },
+      {
+        "kicker": "Why the product exists",
+        "title": "Restaurant service is a sequence of handoffs.",
+        "paragraphs": [
+          "An order begins with a guest or a staff member. The kitchen needs the right items and preparation notes. The floor team needs table and party context. A cashier needs the order details to prepare a bill and record payment. Restaurant owners need a way to review sales, collections, shifts and outlet activity. The product is designed around those connected steps.",
+          "RestaBee POS connects the work from order entry through bill preparation. Teams can enter dine-in, takeaway and staff-entered delivery orders, send items to preparation, keep table service visible and complete billing in the same restaurant workspace. The screens support the roles involved in service, from floor and kitchen teams to cashiers and owners.",
+          "The RestaBee POS is developed for restaurants in India and supports web, Android, iPhone, Mac and Windows use. The pricing page explains the Core plan, optional Kitchen Display System and Table QR ordering add-ons, and custom scopes for multi-outlet or advanced operations."
+        ]
+      },
+      {
+        "kicker": "How we approach product work",
+        "title": "Build around the task, the person and the record.",
+        "paragraphs": [
+          "A useful restaurant system makes the next action clear. RestaBee software uses role and outlet access to shape which tasks a team member can perform. Orders retain the information needed by the kitchen and cashier. Menu settings keep items, choices and preparation stations organized. Reports present business activity according to their date and outlet scope.",
+          "The product team works through the relationship between the screen, the underlying record and the person responsible for a change. That matters when an order is edited, a kitchen ticket is updated, a bill is issued, a payment is recorded or a manager reviews an action. The interface should present the steps people need, while permissions and server checks govern protected operations.",
+          "This approach also guides product development. New capabilities need to fit the restaurant workflow and the way customers configure their business. The public site describes the current plan structure and add-ons so a restaurant can discuss a setup against its service style, outlet count and operating needs."
+        ]
+      },
+      {
+        "kicker": "Products and work",
+        "title": "A restaurant product within a broader engineering practice.",
+        "paragraphs": [
+          "Cloudemy develops software for different users and industries. The restaurant product focuses on service and management. Cloudemy Studio supports educators creating video lessons. MedicSutra serves clinic discovery and healthcare information needs. Each product has its own users, workflows and responsibilities; restaurant capabilities are described on this site.",
+          "The company also undertakes client product work across mobile and web applications, backend APIs and connected business tools. Its public company pages describe the engineering services and work in more detail. Restaurant customers can contact the product team for a walkthrough of workflows, account setup and available plan options."
+        ]
+      },
+      {
+        "kicker": "Based in Lucknow",
+        "title": "A product team working with businesses across locations.",
+        "paragraphs": [
+          "Cloudemy is based in Lucknow, Uttar Pradesh, and works with businesses across India and the Gulf Cooperation Council region. Its team handles product work remotely as well as through its local office. Onboarding discussions focus on a restaurant’s service patterns, outlet setup, devices and staff responsibilities.",
+          "To discuss the product, use the contact page or call +91 8960915050. For Cloudemy’s company and software development information, visit cloudemy.in."
+        ]
+      }
+    ]
+  },
+  "aboutLists": {
+    "principles": [
+      { "title": "Product clarity", "description": "Define who uses the product and the task it needs to support." },
+      { "title": "Connected engineering", "description": "Plan interfaces, data and integrations as related parts of the work." },
+      { "title": "Practical ownership", "description": "Agree code, account, handover and maintenance responsibilities." }
+    ],
+    "products": [
+      { "title": "RestaBee", "description": "Restaurant POS for order entry, kitchen preparation, table service, billing and operating oversight.", "url": "https://restabee.com/" },
+      { "title": "Cloudemy Studio", "description": "An Android application for recording and preparing video lessons.", "url": "https://studio.cloudemy.in/" },
+      { "title": "Cloudemy", "description": "Company information and software development services from the product engineering team.", "url": "https://cloudemy.in/about/" }
+    ]
+  }
+}

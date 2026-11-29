@@ -1,0 +1,60 @@
+---
+import { getEntry } from 'astro:content';
+import Mark from '../../components/Mark.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/about.css';
+
+const entry = await getEntry('pages', 'about');
+if (!entry) throw new Error('CMS content entry "about" is missing.');
+const { seo, editorial, aboutLists } = entry.data;
+if (!editorial || editorial.sections.length < 4 || !aboutLists || aboutLists.principles.length < 3 || aboutLists.products.length < 2) throw new Error('About page content is incomplete.');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: seo.title,
+  url: seo.canonical,
+  description: seo.description,
+  isPartOf: { '@type': 'WebSite', name: 'RestaBee', url: 'https://restabee.com/' },
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'RestaBee',
+    url: 'https://restabee.com/',
+    parentOrganization: { '@type': 'Organization', name: 'Cloudemy Digital Technologies Pvt. Ltd.', url: 'https://cloudemy.in/' },
+  },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Restaurant POS', item: 'https://restabee.com/' },
+    { '@type': 'ListItem', position: 2, name: editorial.breadcrumb, item: seo.canonical },
+  ] },
+};
+---
+<SiteLayout title={seo.title} description={seo.description} canonical={seo.canonical} schema={schema}>
+  <SiteHeader />
+  <main id="main" class="about-page">
+    <nav class="about-breadcrumb container" aria-label="Breadcrumb"><a href="/">Restaurant POS</a><span aria-hidden="true">/</span><span aria-current="page">{editorial.breadcrumb}</span></nav>
+    <section class="about-hero container" aria-labelledby="about-title">
+      <p class="about-kicker">{editorial.heroKicker}</p>
+      <h1 id="about-title">{editorial.heroTitle}</h1>
+      <p class="about-lede">{editorial.heroDescription}</p>
+      <a class="button button-orange" href="/contact/">{editorial.ctaLabel}<Mark /></a>
+      <div class="about-owner-line"><span>Product by</span><a href="https://cloudemy.in/about/">Cloudemy Digital Technologies Pvt. Ltd. <Mark /></a><span>Lucknow, India</span></div>
+    </section>
+
+    <section class="about-company-band" aria-labelledby="about-company-title"><div class="container about-company-inner"><div><p class="about-kicker">Company and product</p><h2 id="about-company-title">Software built around the work people need to do.</h2></div><p>Cloudemy’s development work began in 2018 and the company became registered in 2025. Today, its work spans mobile products, websites, APIs and business tools. RestaBee applies that product engineering practice to restaurant operations, connecting the order, kitchen, floor, bill and owner’s view.</p></div></section>
+
+    <div class="about-sections container">
+      {editorial.sections.map((section, index) => <section class="about-story" aria-labelledby={`about-section-${index}`}>
+        <div class="about-story-heading"><p class="about-kicker">{section.kicker}</p><h2 id={`about-section-${index}`}>{section.title}</h2></div>
+        <div class="about-story-copy">{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+      </section>)}
+    </div>
+
+    <section class="about-principles" aria-labelledby="about-principles-title"><div class="container"><header><p class="about-kicker">How we work</p><h2 id="about-principles-title">A practical approach to product engineering.</h2></header><div class="about-principle-grid">{aboutLists.principles.map((principle, index) => <article><span>0{index + 1}</span><h3>{principle.title}</h3><p>{principle.description}</p></article>)}</div></div></section>
+
+    <section class="about-products container" aria-labelledby="about-products-title"><header><p class="about-kicker">Cloudemy products</p><h2 id="about-products-title">Different products. Distinct workflows.</h2><p>RestaBee is designed for restaurant teams. Cloudemy’s other products serve different users and needs.</p></header><div class="about-product-grid">{aboutLists.products.map(product => <article><h3>{product.title}</h3><p>{product.description}</p><a href={product.url}>{product.title === 'RestaBee' ? 'Explore RestaBee' : `Visit ${product.title}`} <Mark /></a></article>)}</div></section>
+
+    <section class="about-contact"><div class="container about-contact-inner"><div><p class="about-kicker">RestaBee · A Cloudemy product</p><h2>Talk through your restaurant setup.</h2><p>Share your service style, team roles and outlet needs with the RestaBee team.</p></div><div class="about-contact-actions"><a class="button button-orange" href="/contact/">Contact RestaBee <Mark /></a><!--email_off--><a href="mailto:hello@restabee.com">hello@restabee.com</a><!--/email_off--><a href="tel:+918960915050">+91 8960915050</a></div></div></section>
+  </main>
+  <SiteFooter />
+</SiteLayout>

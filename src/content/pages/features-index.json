@@ -79,8 +79,8 @@
       "number": "06",
       "category": "orders",
       "title": "Table QR ordering",
-      "description": "Guests scan a table QR code to browse the menu and send their selection. Staff review each order before it moves into preparation.",
-      "href": "/#qr-ordering",
+      "description": "Guests scan a code for their table, browse the outlet menu and send a request. Staff review each request before accepting it for kitchen preparation.",
+      "href": "/features/qr-code-table-ordering/",
       "linkLabel": "Explore table QR ordering"
     },
     {
@@ -126,10 +126,10 @@
     {
       "number": "12",
       "category": "management",
-      "title": "Team roles and access",
-      "description": "Assign people access to the restaurant tasks they perform. Keep operational screens and reporting scope aligned with each person’s permitted work.",
-      "href": "/#capabilities",
-      "linkLabel": "See team access features"
+      "title": "Restaurant staff management",
+      "description": "Invite staff, assign roles and outlets, and manage access to supported restaurant POS actions.",
+      "href": "/features/restaurant-staff-management/",
+      "linkLabel": "Explore staff management"
     },
     {
       "number": "13",

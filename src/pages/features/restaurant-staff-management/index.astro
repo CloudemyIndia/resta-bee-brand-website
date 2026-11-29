@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import Mark from '../../../components/Mark.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../styles/staff-management.css';
+
+const entry = await getEntry('pages', 'restaurant-staff-management');
+if (!entry) throw new Error('CMS content entry "restaurant-staff-management" is missing.');
+const { seo, editorial, staffLists, imageAlt } = entry.data;
+if (!editorial || editorial.sections.length < 5 || !staffLists || staffLists.roles.length < 4 || staffLists.controls.length < 3 || staffLists.faqs.length < 4 || !imageAlt?.staffShiftPhone) throw new Error('Restaurant staff management page content is incomplete.');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: seo.title,
+  url: seo.canonical,
+  description: seo.description,
+  isPartOf: { '@type': 'WebSite', name: 'RestaBee', url: 'https://restabee.com/' },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Restaurant POS', item: 'https://restabee.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Features', item: 'https://restabee.com/features/' },
+    { '@type': 'ListItem', position: 3, name: editorial.breadcrumb, item: seo.canonical },
+  ] },
+};
+---
+<SiteLayout title={seo.title} description={seo.description} canonical={seo.canonical} schema={schema}>
+  <SiteHeader />
+  <main id="main" class="staff-management-page">
+    <nav class="staff-breadcrumb container" aria-label="Breadcrumb"><a href="/">Restaurant POS</a><span aria-hidden="true">/</span><a href="/features/">Features</a><span aria-hidden="true">/</span><span aria-current="page">{editorial.breadcrumb}</span></nav>
+    <section class="staff-hero container" aria-labelledby="staff-title">
+      <div class="staff-hero-copy">
+        <p class="staff-kicker">{editorial.heroKicker}</p>
+        <h1 id="staff-title">{editorial.heroTitle}</h1>
+        <p class="staff-lede">{editorial.heroDescription}</p>
+        <a class="button button-orange" href="/#demo">{editorial.ctaLabel}<Mark /></a>
+      </div>
+      <figure class="staff-screen">
+        <figcaption><strong>RestaBee My Shift · phone</strong><span>Sample restaurant data</span></figcaption>
+        <div class="staff-phone-frame"><img src="/pos-images/restabee-pos-my-shift-mobile.webp" width="800" height="1656" alt={imageAlt.staffShiftPhone} fetchpriority="high" decoding="async" /></div>
+        <p>Staff complete their assigned shift work in the same restaurant workspace.</p>
+      </figure>
+    </section>
+
+    {editorial.sections.slice(0, 2).map((section, index) => <section class:list={['staff-story', 'container', { 'staff-story-muted': index === 1 }]} aria-labelledby={`staff-story-${index}`}>
+      <div class="staff-story-heading"><p class="staff-kicker">{section.kicker}</p><h2 id={`staff-story-${index}`}>{section.title}</h2></div>
+      <div class="staff-story-copy">{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+    </section>)}
+
+    <section class="staff-roles" aria-labelledby="staff-roles-title"><div class="container"><header class="staff-section-head"><p class="staff-kicker">People and responsibilities</p><h2 id="staff-roles-title">Restaurant roles, connected to the work.</h2><p>Use the role and outlet assignment that matches each person’s responsibilities. The account’s permissions determine the actions available within that workspace.</p></header><div class="staff-role-grid">{staffLists.roles.map((role, index) => <article class="staff-role-card"><span>0{index + 1}</span><h3>{role.title}</h3><p>{role.description}</p></article>)}</div></div></section>
+
+    {editorial.sections.slice(2, 4).map((section, index) => <section class="staff-story container" aria-labelledby={`staff-story-${index + 2}`}>
+      <div class="staff-story-heading"><p class="staff-kicker">{section.kicker}</p><h2 id={`staff-story-${index + 2}`}>{section.title}</h2></div>
+      <div class="staff-story-copy">{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+    </section>)}
+
+    <section class="staff-controls" aria-labelledby="staff-controls-title"><div class="container"><header class="staff-section-head"><p class="staff-kicker">Manage access with intent</p><h2 id="staff-controls-title">Keep staff access reviewable.</h2><p>RestaBee restaurant staff management brings the account and permission tasks together for authorized owners and managers.</p></header><div class="staff-control-grid">{staffLists.controls.map((control, index) => <article><span>0{index + 1}</span><div><h3>{control.title}</h3><p>{control.description}</p></div></article>)}</div></div></section>
+
+    {editorial.sections.slice(4).map((section, index) => <section class="staff-story container" aria-labelledby={`staff-story-${index + 4}`}>
+      <div class="staff-story-heading"><p class="staff-kicker">{section.kicker}</p><h2 id={`staff-story-${index + 4}`}>{section.title}</h2></div>
+      <div class="staff-story-copy">{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</div>
+    </section>)}
+
+    <section class="staff-scope" aria-labelledby="staff-scope-title"><div class="container staff-scope-inner"><div><p class="staff-kicker">Product scope</p><h2 id="staff-scope-title">Staff access is different from scheduling.</h2></div><p>RestaBee manages restaurant accounts, roles, outlets and POS permissions. Restaurant staff scheduling, attendance tracking, leave management and payroll remain separate workforce workflows. Cash shifts record drawer activity for service; they are not an employee attendance clock.</p></div></section>
+
+    <section class="staff-faq container" aria-labelledby="staff-faq-title"><div><p class="staff-kicker">Questions about staff access</p><h2 id="staff-faq-title">Restaurant staff management FAQs</h2></div><div>{staffLists.faqs.map(item => <details><summary>{item.question}<span aria-hidden="true">+</span></summary><p>{item.answer}</p></details>)}</div></section>
+    <section class="staff-cta"><div class="container staff-cta-inner"><div><p class="staff-kicker">RestaBee team access</p><h2>See how roles fit your restaurant.</h2><p>Walk through staff assignments, outlet scope and the permissions your team uses during service.</p></div><a class="button button-dark" href="/#demo">Book a demo <Mark /></a></div></section>
+  </main>
+  <SiteFooter />
+</SiteLayout>

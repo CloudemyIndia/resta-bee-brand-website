@@ -7,8 +7,18 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
 const entry = await getEntry('pages', 'pricing');
 if (!entry) throw new Error('CMS content entry "pricing" is missing.');
-const { seo, copy, pricingOptions, imageAlt } = entry.data;
-if (!pricingOptions || pricingOptions.coreFeatures.length < 10 || pricingOptions.addOns.length < 2 || pricingOptions.customOptions.length < 2 || pricingOptions.faqs.length < 6) throw new Error('Pricing page content is incomplete.');
+const { seo: rawSeo, copy: rawCopy, pricingOptions: rawPricingOptions, imageAlt } = entry.data;
+if (!rawPricingOptions || rawPricingOptions.coreAnnualPrice <= 0 || rawPricingOptions.coreFeatures.length < 10 || rawPricingOptions.addOns.length < 2 || rawPricingOptions.customOptions.length < 2 || rawPricingOptions.faqs.length < 6) throw new Error('Pricing page content is incomplete.');
+const coreAnnualPriceLabel = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(rawPricingOptions.coreAnnualPrice);
+function applyCorePrice<T>(value: T): T {
+  if (typeof value === 'string') return value.replaceAll('{{corePrice}}', `₹${coreAnnualPriceLabel}`) as T;
+  if (Array.isArray(value)) return value.map(item => applyCorePrice(item)) as T;
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, applyCorePrice(item)])) as T;
+  return value;
+}
+const seo = applyCorePrice(rawSeo);
+const copy = applyCorePrice(rawCopy);
+const pricingOptions = applyCorePrice(rawPricingOptions);
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -16,7 +26,21 @@ const schema = {
   url: seo.canonical,
   description: seo.description,
   isPartOf: { '@type': 'WebSite', name: 'RestaBee', url: 'https://restabee.com/' },
-  about: { '@type': 'SoftwareApplication', name: 'RestaBee', applicationCategory: 'BusinessApplication' },
+  mainEntity: {
+    '@type': 'Service',
+    '@id': 'https://restabee.com/pricing/#core-plan',
+    name: 'RestaBee Core restaurant POS subscription',
+    description: copy.coreDescription,
+    serviceType: 'Restaurant point-of-sale software subscription',
+    provider: { '@type': 'Organization', name: 'RestaBee', url: 'https://restabee.com/' },
+    offers: {
+      '@type': 'Offer',
+      url: seo.canonical,
+      price: pricingOptions.coreAnnualPrice,
+      priceCurrency: 'INR',
+      description: `One outlet per year. ${copy.priceNote}`,
+    },
+  },
   breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Restaurant POS', item: 'https://restabee.com/' },
     { '@type': 'ListItem', position: 2, name: 'Plans and pricing', item: seo.canonical },
@@ -33,7 +57,7 @@ const schema = {
     </section>
 
     <section class="core-plan" aria-labelledby="core-title"><div class="container core-layout">
-      <div class="core-intro"><p class="pricing-kicker">{copy.coreKicker}</p><h2 id="core-title">{copy.coreTitle}</h2><p>{copy.coreDescription}</p><div class="core-price"><span aria-hidden="true">₹</span><strong>6,999</strong><span>{copy.priceLabel}</span></div><p class="price-note">{copy.priceNote}</p><a class="button button-dark" href="/#demo">Discuss the Core plan <Mark /></a></div>
+      <div class="core-intro"><p class="pricing-kicker">{copy.coreKicker}</p><h2 id="core-title">{copy.coreTitle}</h2><p>{copy.coreDescription}</p><div class="core-price"><span aria-hidden="true">₹</span><strong>{coreAnnualPriceLabel}</strong><span>{copy.priceLabel}</span></div><p class="price-note">{copy.priceNote}</p><a class="button button-dark" href="/#demo">Discuss the Core plan <Mark /></a></div>
       <div class="core-includes"><h3>{copy.coreSectionTitle}</h3><ul>{pricingOptions.coreFeatures.map((feature) => <li><span aria-hidden="true">✓</span>{feature}</li>)}</ul></div>
     </div></section>
 

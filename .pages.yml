@@ -122,6 +122,12 @@ content:
           - name: splitBillingScreen
             label: Split billing POS screenshot description
             type: text
+          - name: qrOrderingMenu
+            label: Guest QR menu screenshot description
+            type: text
+          - name: qrOrderingCode
+            label: Sample QR artwork description
+            type: text
           - name: gstBillingScreen
             label: GST billing POS screenshot description
             type: text
@@ -130,6 +136,9 @@ content:
             type: text
           - name: featureDirectoryScreen
             label: Features page POS screenshot description
+            type: text
+          - name: staffShiftPhone
+            label: Staff management phone screenshot description
             type: text
           - name: orderManagement
             label: Order management screenshot description
@@ -1524,6 +1533,138 @@ content:
           - name: thermalTitle
             label: Thermal title
             type: text
+        - name: breadcrumbLabel
+          label: Table QR page Breadcrumb label
+          type: string
+        - name: heroKicker
+          label: Table QR page Hero kicker
+          type: text
+        - name: heroTitle
+          label: Table QR page Hero title
+          type: text
+        - name: heroDescription
+          label: Table QR page Hero description
+          type: text
+        - name: heroCta
+          label: Table QR page Hero cta
+          type: string
+        - name: workflowCta
+          label: Table QR page Workflow cta
+          type: text
+        - name: screenLabel
+          label: Table QR page Screen label
+          type: text
+        - name: screenDataLabel
+          label: Table QR page Screen data label
+          type: text
+        - name: screenCaption
+          label: Table QR page Screen caption
+          type: text
+        - name: qrCodeCaption
+          label: Table QR page Sample QR caption
+          type: text
+        - name: overviewKicker
+          label: Table QR page Overview kicker
+          type: text
+        - name: overviewTitle
+          label: Table QR page Overview title
+          type: text
+        - name: overviewParagraphOne
+          label: Table QR page Overview paragraph one
+          type: text
+        - name: overviewParagraphTwo
+          label: Table QR page Overview paragraph two
+          type: text
+        - name: guestKicker
+          label: Table QR page Guest kicker
+          type: text
+        - name: guestTitle
+          label: Table QR page Guest title
+          type: text
+        - name: guestDescription
+          label: Table QR page Guest description
+          type: text
+        - name: staffKicker
+          label: Table QR page Staff kicker
+          type: text
+        - name: staffTitle
+          label: Table QR page Staff title
+          type: text
+        - name: staffParagraphOne
+          label: Table QR page Staff paragraph one
+          type: text
+        - name: staffParagraphTwo
+          label: Table QR page Staff paragraph two
+          type: text
+        - name: setupKicker
+          label: Table QR page Setup kicker
+          type: text
+        - name: setupTitle
+          label: Table QR page Setup title
+          type: text
+        - name: setupParagraphOne
+          label: Table QR page Setup paragraph one
+          type: text
+        - name: setupParagraphTwo
+          label: Table QR page Setup paragraph two
+          type: text
+        - name: menuKicker
+          label: Table QR page Menu kicker
+          type: text
+        - name: menuTitle
+          label: Table QR page Menu title
+          type: text
+        - name: menuParagraphOne
+          label: Table QR page Menu paragraph one
+          type: text
+        - name: menuParagraphTwo
+          label: Table QR page Menu paragraph two
+          type: text
+        - name: operationsTitle
+          label: Table QR page Operations title
+          type: text
+        - name: scopeTitle
+          label: Table QR page Scope title
+          type: text
+        - name: scopeParagraphOne
+          label: Table QR page Scope paragraph one
+          type: text
+        - name: scopeParagraphTwo
+          label: Table QR page Scope paragraph two
+          type: text
+        - name: tableLinkLabel
+          label: Table QR page Table link label
+          type: string
+        - name: orderLinkLabel
+          label: Table QR page Order link label
+          type: string
+        - name: kotLinkLabel
+          label: Table QR page Kot link label
+          type: string
+        - name: pricingLinkLabel
+          label: Table QR page Pricing link label
+          type: string
+        - name: faqKicker
+          label: Table QR page Faq kicker
+          type: text
+        - name: faqTitle
+          label: Table QR page Faq title
+          type: text
+        - name: faqDescription
+          label: Table QR page Faq description
+          type: text
+        - name: ctaKicker
+          label: Table QR page Cta kicker
+          type: text
+        - name: ctaTitle
+          label: Table QR page Cta title
+          type: text
+        - name: ctaDescription
+          label: Table QR page Cta description
+          type: text
+        - name: demoCta
+          label: Table QR page Demo cta
+          type: string
       - name: faqs
         label: Frequently asked questions
         type: object
@@ -1549,6 +1690,102 @@ content:
             label: Section paragraphs
             type: text
             list: true
+      - name: staffLists
+        label: Restaurant staff management content
+        type: object
+        fields:
+          - name: roles
+            label: Restaurant team roles
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: controls
+            label: Staff access controls
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: faqs
+            label: Staff management questions
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: question
+                type: string
+              - name: answer
+                type: text
+      - name: editorial
+        label: Page introduction and sections
+        type: object
+        fields:
+          - name: breadcrumb
+            label: Breadcrumb label
+            type: string
+          - name: heroKicker
+            label: Hero eyebrow
+            type: string
+          - name: heroTitle
+            label: Page headline
+            type: string
+          - name: heroDescription
+            label: Page introduction
+            type: text
+          - name: ctaLabel
+            label: Primary action label
+            type: string
+          - name: sections
+            label: Editorial sections
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: kicker
+                label: Section eyebrow
+                type: string
+              - name: title
+                label: Section heading
+                type: string
+              - name: paragraphs
+                label: Section paragraphs
+                type: text
+                list: true
+      - name: aboutLists
+        label: Company and product information
+        type: object
+        fields:
+          - name: principles
+            label: How RestaBee approaches product work
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: products
+            label: Cloudemy products
+            type: object
+            list:
+              collapsible: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+              - name: url
+                label: Product website
+                type: string
       - name: billingLists
         label: Billing workflow content
         type: object
@@ -1624,6 +1861,48 @@ content:
                 type: text
           - name: faqs
             label: Split billing questions
+            type: object
+            list: true
+            fields:
+              - name: question
+                type: string
+              - name: answer
+                type: text
+      - name: qrOrderingLists
+        label: Table QR ordering page content
+        type: object
+        fields:
+          - name: guestSteps
+            label: Guest ordering steps
+            type: object
+            list: true
+            fields:
+              - name: number
+                type: string
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: staffSteps
+            label: Staff review workflow
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: setupActions
+            label: Table QR setup actions
+            type: object
+            list: true
+            fields:
+              - name: title
+                type: string
+              - name: description
+                type: text
+          - name: faqs
+            label: Table QR ordering questions
             type: object
             list: true
             fields:
@@ -1769,6 +2048,9 @@ content:
         label: Pricing plan details
         type: object
         fields:
+          - name: coreAnnualPrice
+            label: Single-outlet Core annual price in INR
+            type: number
           - name: coreFeatures
             label: Core plan inclusions
             type: string
@@ -2551,6 +2833,10 @@ content:
             type: string
           - name: heading
             type: string
+          - name: sourceIds
+            label: Linked research sources
+            type: string
+            list: true
           - name: paragraphs
             type: text
             list: true
@@ -2625,3 +2911,17 @@ content:
             type: string
           - name: description
             type: text
+      - name: sources
+        label: Research sources
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+          - name: title
+            type: string
+          - name: url
+            type: string
+          - name: accessedDate
+            label: Date checked
+            type: string

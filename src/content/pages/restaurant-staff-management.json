@@ -1,0 +1,97 @@
+{
+  "pageId": "restaurant-staff-management",
+  "seo": {
+    "title": "Restaurant Staff Management Software | RestaBee",
+    "description": "Manage restaurant staff access with invitations, role assignments, outlet scope and permission controls in RestaBee. See how team access works.",
+    "canonical": "https://restabee.com/features/restaurant-staff-management/",
+    "keywords": ["restaurant staff management software", "restaurant staff management", "restaurant workforce management", "restaurant employee management", "restaurant staff scheduling", "restaurant attendance management"]
+  },
+  "copy": {},
+  "editorial": {
+    "breadcrumb": "Staff management",
+    "heroKicker": "Roles, outlets and access",
+    "heroTitle": "Restaurant staff management, with access set for each role.",
+    "heroDescription": "Restaurant staff management software for service teams brings staff invitations, role assignments, outlet scope and permission controls into one RestaBee workspace.",
+    "ctaLabel": "See staff access in a demo",
+    "sections": [
+      {
+        "kicker": "Team access in context",
+        "title": "Manage the people who use your restaurant POS.",
+        "paragraphs": [
+          "Restaurant staff management software starts with a practical question: what work does each person need to do? An owner may manage outlet settings and staff assignments. A cashier prepares bills and records collections. A waiter handles table service. Kitchen staff follow preparation tickets. Each person signs in with an account and role that connects to the tasks available to them.",
+          "An authorized manager can invite a staff member, choose a restaurant role and assign an outlet. Where a person works across more than one outlet, the team can maintain a separate assignment for each permitted location. A business-wide role can be used when the responsibility spans the restaurant account. The assignment record keeps the selected role and outlet together, so access is reviewed in the context where the person works.",
+          "This approach keeps restaurant staff management software grounded in actual operations. It gives a team a way to organize accounts, responsibilities and permission rules for daily restaurant work."
+        ]
+      },
+      {
+        "kicker": "Choose the right workspace",
+        "title": "Roles give each person a clear starting point.",
+        "paragraphs": [
+          "Restaurant staff management software includes role options for the people involved in restaurant service and oversight. The available role and permissions depend on the account configuration. A role helps shape the navigation and tasks the person sees, while outlet assignment identifies the business location connected to that access.",
+          "Restaurant employee management is easier to review when a role reflects the work someone performs. A waiter needs service actions; a cashier needs billing actions; an accountant reviews financial records. Owners and managers can organize these assignments around how the restaurant operates, then adjust access when someone changes responsibilities."
+        ]
+      },
+      {
+        "kicker": "Permission controls",
+        "title": "Set access around the action, not just the screen.",
+        "paragraphs": [
+          "Restaurant staff management software includes role based access controls for supported actions. Depending on the permission, an action can be allowed, denied, limited or routed for approval. This gives managers a clearer way to decide who may record a cash movement, make a change or complete an operational step. The server checks access for protected actions.",
+          "A restaurant team can review access when a person is added, moves to another outlet, takes on a new responsibility or leaves the business. Invitation, assignment and access history provide context for changes. Protected changes can require the appropriate authorization, and some changes request the manager’s password again before they proceed."
+        ]
+      },
+      {
+        "kicker": "One team across service",
+        "title": "Keep responsibilities visible from floor to kitchen.",
+        "paragraphs": [
+          "Restaurant staff management software connects access with the wider restaurant workspace. Service staff work with tables and parties. Kitchen staff view preparation work. Cashiers use billing and collection tools. Owners and managers review outlet activity and reports within their assigned access. The role determines which workspace actions are available, while the restaurant’s service workflow keeps orders and their status connected.",
+          "For multi-outlet businesses, staff assignments can be made against specific outlets. A team can give an area manager access across the outlets in their scope while keeping an outlet manager’s operational access tied to the assigned location. Reporting and actions remain subject to the configured permission and outlet scope. This is useful when the same people do not need the same access at every restaurant."
+        ]
+      },
+      {
+        "kicker": "Keep the scope clear",
+        "title": "Manage account access alongside workforce tools.",
+        "paragraphs": [
+          "RestaBee’s restaurant staff management tools cover staff accounts, invitations, role and outlet assignments, permissions and access history. Restaurant staff scheduling, restaurant attendance management, leave and payroll are separate workforce needs. Teams can manage those records in their workforce system while using RestaBee roles to control access to the POS.",
+          "Cash shifts in RestaBee record drawer activity and collections for service operations. For restaurant workforce management, keep staff rosters, attendance records and payroll in the tools your team uses for those tasks. RestaBee permissions continue to govern which restaurant POS actions each person can perform."
+        ]
+      },
+      {
+        "kicker": "A straightforward setup",
+        "title": "A repeatable way to add or update restaurant staff.",
+        "paragraphs": [
+          "Start by listing the roles people perform at the restaurant. Match each person to the outlet where they work, then review the actions their role needs. An owner or authorized manager can invite a new person, assign their workspace and check the invitation status. When responsibilities change, update the assignment and revisit any permissions that no longer fit.",
+          "Restaurant staff management software works best when the setup reflects the real team. Keep owner and manager controls limited to people who need them, give service and kitchen teams the actions they use, and review outlet scope as the business changes. RestaBee brings these staff records and POS permissions into the restaurant workspace."
+        ]
+      }
+    ]
+  },
+  "imageAlt": {
+    "staffShiftPhone": "RestaBee My Shift screen on a phone, showing a shift summary and cash movements; sample restaurant data."
+  },
+  "staffLists": {
+    "roles": [
+      { "title": "Business owner", "description": "Oversee the restaurant account, outlet setup and authorized staff access." },
+      { "title": "Outlet manager", "description": "Coordinate permitted service and business actions for an assigned outlet." },
+      { "title": "Area manager", "description": "Work across assigned outlets where the account grants that scope." },
+      { "title": "Captain and waiter", "description": "Handle service actions such as seating, table work and order handoff." },
+      { "title": "Kitchen staff", "description": "Open preparation work and update the permitted kitchen ticket actions." },
+      { "title": "Cashier", "description": "Prepare bills and record collections within the assigned access." },
+      { "title": "Restaurant accountant", "description": "Review permitted billing, finance and report information." },
+      { "title": "Inventory manager", "description": "Use inventory-related workspace access as those account capabilities are configured." }
+    ],
+    "controls": [
+      { "title": "Invite and assign", "description": "Add a staff account, choose a role and connect it to the relevant outlet." },
+      { "title": "Control actions", "description": "Allow, deny, limit or require approval for supported actions according to policy." },
+      { "title": "Review access changes", "description": "Check assignment history and update access when roles or outlets change." },
+      { "title": "Protect sensitive changes", "description": "Use the authorized confirmation or reauthentication step where required." }
+    ],
+    "faqs": [
+      { "question": "What does restaurant staff management in RestaBee include?", "answer": "It includes staff invitations, role and outlet assignments, supported action permissions and access history for the restaurant POS workspace." },
+      { "question": "Can staff have different permissions?", "answer": "Yes. Supported actions can be configured according to the account’s role and permission policy, including allowed, denied, limited or approval-required access." },
+      { "question": "Can one staff member work at more than one outlet?", "answer": "An authorized manager can maintain separate role and outlet assignments where the account and access policy allow them." },
+      { "question": "Does RestaBee manage staff attendance or schedules?", "answer": "The staff access workspace manages accounts, roles, outlets and permissions. It does not create attendance records, leave plans, shift rosters or payroll." },
+      { "question": "How does RestaBee handle restaurant staff scheduling?", "answer": "RestaBee manages POS access and operational roles. Restaurant staff scheduling is a separate workforce workflow and is not part of the staff access page described here." },
+      { "question": "Can I review who changed a staff assignment?", "answer": "The staff workspace provides recorded assignment history for supported changes, subject to the account’s access and available records." }
+    ]
+  }
+}

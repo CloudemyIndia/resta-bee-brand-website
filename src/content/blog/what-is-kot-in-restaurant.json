@@ -32,7 +32,7 @@
     { "id": "the-kot-workflow", "title": "The end-to-end KOT workflow" },
     { "id": "station-routing", "title": "Station routing: Tandoor, Curry, Pantry and Bar" },
     { "id": "common-errors", "title": "Common KOT mistakes and how to avoid them" },
-    { "id": "printed-vs-digital", "title": "Printed KOT vs Kitchen Display Systems (KDS)" }
+    { "id": "printed-vs-digital", "title": "Choosing printed or digital kitchen tickets" }
   ],
   "sections": [
     {
@@ -177,24 +177,10 @@
     },
     {
       "id": "printed-vs-digital",
-      "heading": "Printed KOT vs Kitchen Display Systems (KDS)",
+      "heading": "Choosing printed or digital kitchen tickets",
       "paragraphs": [
-        "Many restaurant operators ask whether they should keep paper thermal printers or upgrade to a digital Kitchen Display System (KDS). Both methods have clear operational trade-offs."
-      ],
-      "table": {
-        "caption": "Comparison: Thermal Paper KOT vs Kitchen Display System",
-        "headers": ["Operational Feature", "Printed Thermal KOT", "Digital Kitchen Display System (KDS)"],
-        "rows": [
-          { "rowHeader": "Hardware and setup", "column2": "Price depends on the selected printer, screen, mount and installation quote.", "column3": "Price depends on the selected display, mount and installation quote." },
-          { "rowHeader": "Consumables", "column2": "Requires thermal paper rolls.", "column3": "No ticket paper is used by the digital screen." },
-          { "rowHeader": "Preparation tracking", "column2": "Staff refer to the time printed on the ticket.", "column3": "Staff update ticket progress on the screen." },
-          { "rowHeader": "Order changes", "column2": "The print workflow can produce a separate amendment job.", "column3": "The ticket can show an amendment or cancellation for acknowledgement." },
-          { "rowHeader": "Kitchen setup", "column2": "Requires a configured print route and a suitable printer location.", "column3": "Requires a configured screen in a suitable kitchen location." },
-          { "rowHeader": "Marking work complete", "column2": "Staff use the kitchen's paper-ticket process.", "column3": "Staff update item progress in the KDS." }
-        ]
-      },
-      "paragraphs_after": [
-        "Most high-volume restaurants adopt a hybrid approach: they use a digital KDS at the expeditor and pantry stations, while retaining a heavy-duty thermal printer for the tandoor and fry stations where flour and oil splatters are common."
+        "A printed KOT gives the kitchen a physical preparation record. A KDS presents kitchen tickets on a screen and may support queue and progress updates. A restaurant can use either workflow or combine them by station, depending on its software, equipment and service needs.",
+        "For a closer comparison of ticket routing, equipment, connectivity, change handling and station setup, see the related KOT vs KDS guide below."
       ]
     }
   ],
@@ -230,6 +216,11 @@
       "title": "Kitchen Display System (KDS)",
       "href": "/features/kitchen-display-system/",
       "description": "Discover live digital kitchen queue management for multi-station kitchens."
+    },
+    {
+      "title": "KOT vs KDS in a restaurant",
+      "href": "/blog/kot-vs-kds/",
+      "description": "Compare ticket printing, kitchen displays, equipment and station workflows."
     },
     {
       "title": "Restaurant Billing Software",

@@ -33,6 +33,12 @@ const pages = defineCollection({
       paymentMethods: z.array(z.object({ title: z.string(), description: z.string() })),
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
     }).optional(),
+    qrOrderingLists: z.object({
+      guestSteps: z.array(z.object({ number: z.string(), title: z.string(), description: z.string() })),
+      staffSteps: z.array(z.object({ title: z.string(), description: z.string() })),
+      setupActions: z.array(z.object({ title: z.string(), description: z.string() })),
+      faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
+    }).optional(),
     gstLists: z.object({
       regimes: z.array(z.object({ title: z.string(), rateLabel: z.string(), description: z.string(), document: z.string() })),
       invoiceFields: z.array(z.object({ title: z.string(), description: z.string() })),
@@ -40,6 +46,7 @@ const pages = defineCollection({
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
     }).optional(),
     pricingOptions: z.object({
+      coreAnnualPrice: z.number().int().positive(),
       coreFeatures: z.array(z.string()),
       addOns: z.array(z.object({ title: z.string(), description: z.string() })),
       customOptions: z.array(z.object({ title: z.string(), description: z.string(), includes: z.array(z.string()) })),
@@ -145,10 +152,31 @@ const pages = defineCollection({
       href: z.string().startsWith('/'),
       linkLabel: z.string(),
     })).optional(),
+    staffLists: z.object({
+      roles: z.array(z.object({ title: z.string(), description: z.string() })),
+      controls: z.array(z.object({ title: z.string(), description: z.string() })),
+      faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
+    }).optional(),
+    aboutLists: z.object({
+      principles: z.array(z.object({ title: z.string(), description: z.string() })),
+      products: z.array(z.object({ title: z.string(), description: z.string(), url: z.url() })),
+    }).optional(),
+    editorial: z.object({
+      breadcrumb: z.string(),
+      heroKicker: z.string(),
+      heroTitle: z.string(),
+      heroDescription: z.string(),
+      ctaLabel: z.string(),
+      sections: z.array(z.object({
+        kicker: z.string().optional(),
+        title: z.string(),
+        paragraphs: z.array(z.string()),
+      })),
+    }).optional(),
     faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     privacySections: z.array(z.object({ title: z.string(), paragraphs: z.array(z.string()) })).optional(),
   }).superRefine((page, ctx) => {
-    if (page.pageId === 'pricing' && (!page.pricingOptions || page.pricingOptions.coreFeatures.length < 10 || page.pricingOptions.addOns.length < 2 || page.pricingOptions.customOptions.length < 2 || page.pricingOptions.faqs.length < 6)) {
+    if (page.pageId === 'pricing' && (!page.pricingOptions || page.pricingOptions.coreAnnualPrice <= 0 || page.pricingOptions.coreFeatures.length < 10 || page.pricingOptions.addOns.length < 2 || page.pricingOptions.customOptions.length < 2 || page.pricingOptions.faqs.length < 6)) {
       ctx.addIssue({ code: 'custom', path: ['pricingOptions'], message: 'Pricing page requires Core features, add-ons, custom options and plan FAQs.' });
     }
     if (page.pageId === 'home' && !page.homePricing) {
@@ -156,6 +184,18 @@ const pages = defineCollection({
     }
     if (page.pageId === 'solutions-index' && (!page.solutionDirectory || page.solutionDirectory.length < 1)) {
       ctx.addIssue({ code: 'custom', path: ['solutionDirectory'], message: 'Solutions directory requires at least one linked solution page.' });
+    }
+    if (page.pageId === 'restaurant-staff-management' && (!page.staffLists || page.staffLists.roles.length < 4 || page.staffLists.controls.length < 3 || page.staffLists.faqs.length < 4)) {
+      ctx.addIssue({ code: 'custom', path: ['staffLists'], message: 'Staff management page requires role, access-control and FAQ content.' });
+    }
+    if (page.pageId === 'restaurant-staff-management' && (!page.editorial || page.editorial.sections.length < 5)) {
+      ctx.addIssue({ code: 'custom', path: ['editorial'], message: 'Staff management page requires a complete editorial section sequence.' });
+    }
+    if (page.pageId === 'about' && (!page.aboutLists || page.aboutLists.principles.length < 3 || page.aboutLists.products.length < 2)) {
+      ctx.addIssue({ code: 'custom', path: ['aboutLists'], message: 'About page requires company principles and linked product examples.' });
+    }
+    if (page.pageId === 'about' && (!page.editorial || page.editorial.sections.length < 4)) {
+      ctx.addIssue({ code: 'custom', path: ['editorial'], message: 'About page requires a complete company and product editorial sequence.' });
     }
     if (page.pageId === 'kot-management') {
       if (!page.kotLists) {
@@ -262,6 +302,9 @@ const pages = defineCollection({
     if (page.pageId === 'split-billing' && (!page.splitLists || page.splitLists.distinctions.length < 2 || page.splitLists.workflowSteps.length < 3 || page.splitLists.paymentMethods.length < 2 || page.splitLists.faqs.length < 4 || !page.imageAlt?.splitBillingScreen)) {
       ctx.addIssue({ code: 'custom', path: ['splitLists'], message: 'Split billing page requires split-vs-payment distinctions, workflow, tender methods, FAQs and a product screenshot description.' });
     }
+    if (page.pageId === 'qr-code-table-ordering' && (!page.qrOrderingLists || page.qrOrderingLists.guestSteps.length < 3 || page.qrOrderingLists.staffSteps.length < 3 || page.qrOrderingLists.setupActions.length < 3 || page.qrOrderingLists.faqs.length < 4 || !page.imageAlt?.qrOrderingMenu || !page.imageAlt?.qrOrderingCode)) {
+      ctx.addIssue({ code: 'custom', path: ['qrOrderingLists'], message: 'Table QR ordering page requires guest steps, staff review steps, setup actions, FAQs and accessible menu/QR image descriptions.' });
+    }
     if (page.pageId === 'restaurant-gst-billing' && (!page.gstLists || page.gstLists.regimes.length < 2 || page.gstLists.invoiceFields.length < 3 || page.gstLists.sources.length < 2 || page.gstLists.faqs.length < 4 || !page.imageAlt?.gstBillingScreen)) {
       ctx.addIssue({ code: 'custom', path: ['gstLists'], message: 'GST billing page requires regime comparisons, invoice fields, official sources, FAQs and a product screenshot description.' });
     }
@@ -305,6 +348,7 @@ const blog = defineCollection({
       id: z.string(),
       heading: z.string(),
       paragraphs: z.array(z.string()).default([]),
+      sourceIds: z.array(z.string()).optional(),
       paragraphs_after: z.array(z.string()).optional(),
       subsections: z.array(z.object({
         heading: z.string(),
@@ -338,6 +382,21 @@ const blog = defineCollection({
       href: z.string(),
       description: z.string(),
     })).default([]),
+    sources: z.array(z.object({
+      id: z.string(),
+      title: z.string(),
+      url: z.url(),
+      accessedDate: z.string(),
+    })).default([]),
+  }).superRefine((article, ctx) => {
+    const sourceIds = new Set(article.sources.map(source => source.id));
+    article.sections.forEach((section, index) => {
+      for (const sourceId of section.sourceIds ?? []) {
+        if (!sourceIds.has(sourceId)) {
+          ctx.addIssue({ code: 'custom', path: ['sections', index, 'sourceIds'], message: `Section references unknown research source: ${sourceId}` });
+        }
+      }
+    });
   }),
 });
 

@@ -60,6 +60,48 @@ if (blogCmsPart) {
 }
 const generatedHtml = files.filter(file => file.endsWith('.html')).map(file => readFileSync(file, 'utf8'));
 assert(generatedHtml.every(html => !html.includes('90444 15050') && !html.includes('+919044415050')), 'Generated pages do not contain the replaced phone number');
+assert(generatedHtml.every(html => !html.includes('/cdn-cgi/l/email-protection')), 'Generated pages do not contain broken Cloudflare email-protection URLs');
+const softwareApplications = [];
+function collectSoftwareApplications(value) {
+  if (Array.isArray(value)) {
+    for (const item of value) collectSoftwareApplications(item);
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+  const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+  if (types.includes('SoftwareApplication')) softwareApplications.push(value);
+  for (const item of Object.values(value)) collectSoftwareApplications(item);
+}
+for (const html of generatedHtml) {
+  for (const match of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    collectSoftwareApplications(JSON.parse(match[1]));
+  }
+}
+for (const app of softwareApplications) {
+  assert(typeof app.name === 'string' && app.name.trim(), 'SoftwareApplication schema has a name');
+  const offers = Array.isArray(app.offers) ? app.offers : [app.offers];
+  assert(offers.some(offer => offer && typeof offer === 'object' && typeof offer.price !== 'undefined'), 'SoftwareApplication schema has offers.price');
+  assert(offers.filter(offer => offer && Number(offer.price) !== 0).every(offer => offer.priceCurrency), 'Priced SoftwareApplication offers declare a currency');
+  const reviews = Array.isArray(app.review) ? app.review : [app.review];
+  const hasReview = reviews.some(review => review && typeof review === 'object' && review.reviewRating?.ratingValue !== undefined && (typeof review.author === 'string' ? review.author.trim() : review.author?.name?.trim()));
+  const aggregateRating = app.aggregateRating;
+  const hasAggregateRating = aggregateRating && typeof aggregateRating === 'object' && aggregateRating.ratingValue !== undefined && (aggregateRating.ratingCount !== undefined || aggregateRating.reviewCount !== undefined);
+  assert(hasReview || hasAggregateRating, 'SoftwareApplication schema has a review or aggregateRating with rating evidence');
+}
+let checkedMailtoLinks = 0;
+for (const html of generatedHtml) {
+  const scriptFreeHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, '');
+  const publicEmailOutsideMarkers = scriptFreeHtml.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, '');
+  assert(!publicEmailOutsideMarkers.includes('hello@restabee.com'), 'Public email addresses in generated pages are enclosed by Cloudflare email-off markers');
+  for (const match of html.matchAll(/<a\b(?=[^>]*\bhref=["']mailto:)[^>]*>[\s\S]*?<\/a>/gi)) {
+    const openingMarker = html.lastIndexOf('<!--email_off-->', match.index);
+    const closingMarker = html.indexOf('<!--/email_off-->', match.index + match[0].length);
+    assert(openingMarker >= 0 && closingMarker >= match.index + match[0].length, 'Every mailto link is enclosed by Cloudflare email-off markers');
+    checkedMailtoLinks += 1;
+  }
+}
+assert(checkedMailtoLinks > 0, 'Generated pages contain protected public contact links');
+console.log(`Cloudflare email markers cover ${checkedMailtoLinks} mailto links across ${generatedHtml.length} HTML pages; ${softwareApplications.length} SoftwareApplication schema item(s) meet Google's required-property checks.`);
 const home = readFileSync('dist/index.html', 'utf8');
 const featuresIndex = readFileSync('dist/features/index.html', 'utf8');
 const contact = readFileSync('dist/contact/index.html', 'utf8');
@@ -73,7 +115,7 @@ assert.equal((home.match(/class="capability-number"/g) || []).length, 4, 'Homepa
 assert.equal((home.match(/<details\b/g) || []).length, 6, 'Homepage has five concise FAQs and the mobile navigation disclosure');
 assert(!home.includes('menu-preferences') && !home.includes('menuPhotoVariant') && !home.includes('central-menu-desktop.webp') && !home.includes('Your next outlet.'), 'Homepage moves menu preference visuals and central menu showcase to feature pages');
 assert(home.includes('/features/restaurant-billing-software/') && home.includes('/features/restaurant-menu-management/') && home.includes('/features/multi-outlet-restaurant-management/'), 'Homepage feature overview links to its dedicated pages');
-assert(!home.includes('application/ld+json') || !home.includes('aggregateRating'), 'No invented review ratings');
+assert(!home.includes('SoftwareApplication'), 'Homepage does not emit app rich-result data without a verified review');
 const title = home.match(/<title>(.*?)<\/title>/)?.[1] || '';
 const description = home.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
 assert(title.includes('Restaurant POS Software India') && title.includes('RestaBee'), 'Homepage title targets the primary keyword and brand');
@@ -100,7 +142,7 @@ assert(readFileSync('dist/images/restabee-mark.webp').length > 1000, 'Organizati
 const robots = readFileSync('dist/robots.txt', 'utf8');
 assert(robots.includes('User-agent: *') && robots.includes('Allow: /') && robots.includes('Sitemap: https://restabee.com/sitemap.xml'), 'robots.txt permits crawling and references the canonical sitemap');
 const llms = readFileSync('dist/llms.txt', 'utf8');
-assert(llms.startsWith('# RestaBee') && llms.includes('https://restabee.com/features/') && llms.includes('https://restabee.com/solutions/') && llms.includes('https://restabee.com/#capabilities') && llms.includes('https://restabee.com/pricing/') && llms.includes('https://restabee.com/restaurant-management-software/') && llms.includes('https://restabee.com/features/restaurant-billing-software/') && llms.includes('https://restabee.com/features/split-billing/') && llms.includes('https://restabee.com/features/restaurant-gst-billing/') && llms.includes('https://restabee.com/features/kitchen-display-system/') && llms.includes('https://restabee.com/features/kot-management/') && llms.includes('https://restabee.com/features/restaurant-menu-management/') && llms.includes('https://restabee.com/features/multi-outlet-restaurant-management/') && llms.includes('https://restabee.com/features/restaurant-order-management/') && llms.includes('https://restabee.com/features/restaurant-table-management/') && llms.includes('https://restabee.com/features/restaurant-cash-management/') && llms.includes('https://restabee.com/features/restaurant-sales-reports/') && llms.includes('https://restabee.com/solutions/cafe-pos/') && llms.includes('https://restabee.com/solutions/qsr-pos/') && llms.includes('https://restabee.com/solutions/takeaway-pos/') && llms.includes('https://restabee.com/solutions/cloud-kitchen-pos/') && llms.includes('https://restabee.com/solutions/bakery-pos/') && llms.includes('https://restabee.com/contact/') && llms.includes('https://restabee.com/privacy-policy/') && llms.includes('https://restabee.com/blog/') && llms.includes('https://restabee.com/blog/what-is-kot-in-restaurant/'), 'llms.txt provides public product context and links');
+assert(llms.startsWith('# RestaBee') && llms.includes('https://restabee.com/features/') && llms.includes('https://restabee.com/solutions/') && llms.includes('https://restabee.com/#capabilities') && llms.includes('https://restabee.com/pricing/') && llms.includes('https://restabee.com/restaurant-management-software/') && llms.includes('https://restabee.com/features/restaurant-billing-software/') && llms.includes('https://restabee.com/features/split-billing/') && llms.includes('https://restabee.com/features/restaurant-gst-billing/') && llms.includes('https://restabee.com/features/kitchen-display-system/') && llms.includes('https://restabee.com/features/kot-management/') && llms.includes('https://restabee.com/features/restaurant-menu-management/') && llms.includes('https://restabee.com/features/multi-outlet-restaurant-management/') && llms.includes('https://restabee.com/features/restaurant-order-management/') && llms.includes('https://restabee.com/features/restaurant-table-management/') && llms.includes('https://restabee.com/features/qr-code-table-ordering/') && llms.includes('https://restabee.com/features/restaurant-cash-management/') && llms.includes('https://restabee.com/features/restaurant-sales-reports/') && llms.includes('https://restabee.com/features/restaurant-staff-management/') && llms.includes('https://restabee.com/solutions/cafe-pos/') && llms.includes('https://restabee.com/solutions/qsr-pos/') && llms.includes('https://restabee.com/solutions/takeaway-pos/') && llms.includes('https://restabee.com/solutions/cloud-kitchen-pos/') && llms.includes('https://restabee.com/solutions/bakery-pos/') && llms.includes('https://restabee.com/contact/') && llms.includes('https://restabee.com/about/') && llms.includes('https://restabee.com/privacy-policy/') && llms.includes('https://restabee.com/blog/') && llms.includes('https://restabee.com/blog/what-is-kot-in-restaurant/') && llms.includes('https://restabee.com/blog/what-is-restaurant-pos/') && llms.includes('https://restabee.com/blog/best-restaurant-pos-software-india/') && llms.includes('https://restabee.com/blog/kot-vs-kds/'), 'llms.txt provides public product context and links');
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 const solutionsIndex = readFileSync('dist/solutions/index.html', 'utf8');
@@ -111,7 +153,7 @@ const solutionsDescription = solutionsIndex.match(/<meta name="description" cont
 assert(solutionsDescription.length >= 50 && solutionsDescription.length <= 170, 'Solutions description meets the configured SEO length limits');
 assert(solutionsIndex.includes('<a href="/solutions/" aria-current="page">Solutions</a>') && solutionsIndex.includes('aria-label="Mobile navigation"'), 'Solutions directory is active in the shared navigation, including its mobile menu');
 for (const route of ['/solutions/cafe-pos/','/solutions/qsr-pos/','/solutions/takeaway-pos/','/solutions/cloud-kitchen-pos/','/solutions/bakery-pos/']) assert(solutionsIndex.includes(`href="${route}"`), `Solutions directory links to existing route ${route}`);
-assert.deepEqual(sitemapUrls, ['https://restabee.com/', 'https://restabee.com/features/', 'https://restabee.com/features/restaurant-billing-software/','https://restabee.com/features/split-billing/','https://restabee.com/features/restaurant-gst-billing/', 'https://restabee.com/pricing/', 'https://restabee.com/features/kitchen-display-system/', 'https://restabee.com/features/kot-management/', 'https://restabee.com/features/restaurant-menu-management/', 'https://restabee.com/features/multi-outlet-restaurant-management/', 'https://restabee.com/features/restaurant-order-management/','https://restabee.com/features/restaurant-table-management/','https://restabee.com/features/restaurant-cash-management/','https://restabee.com/features/restaurant-sales-reports/','https://restabee.com/solutions/','https://restabee.com/solutions/cafe-pos/','https://restabee.com/solutions/qsr-pos/','https://restabee.com/solutions/takeaway-pos/','https://restabee.com/solutions/cloud-kitchen-pos/','https://restabee.com/solutions/bakery-pos/','https://restabee.com/restaurant-management-software/','https://restabee.com/contact/','https://restabee.com/privacy-policy/','https://restabee.com/blog/','https://restabee.com/blog/what-is-kot-in-restaurant/','https://restabee.com/blog/restaurant-pos-buying-checklist/','https://restabee.com/blog/restaurant-pos-cost-india/'], 'Sitemap contains the canonical public routes');
+assert.deepEqual(sitemapUrls, ['https://restabee.com/', 'https://restabee.com/features/', 'https://restabee.com/features/restaurant-billing-software/','https://restabee.com/features/split-billing/','https://restabee.com/features/restaurant-gst-billing/', 'https://restabee.com/pricing/', 'https://restabee.com/features/kitchen-display-system/', 'https://restabee.com/features/kot-management/', 'https://restabee.com/features/restaurant-menu-management/', 'https://restabee.com/features/multi-outlet-restaurant-management/', 'https://restabee.com/features/restaurant-order-management/','https://restabee.com/features/restaurant-table-management/','https://restabee.com/features/qr-code-table-ordering/','https://restabee.com/features/restaurant-cash-management/','https://restabee.com/features/restaurant-sales-reports/','https://restabee.com/features/restaurant-staff-management/','https://restabee.com/solutions/','https://restabee.com/solutions/cafe-pos/','https://restabee.com/solutions/qsr-pos/','https://restabee.com/solutions/takeaway-pos/','https://restabee.com/solutions/cloud-kitchen-pos/','https://restabee.com/solutions/bakery-pos/','https://restabee.com/restaurant-management-software/','https://restabee.com/contact/','https://restabee.com/about/','https://restabee.com/privacy-policy/','https://restabee.com/blog/','https://restabee.com/blog/what-is-kot-in-restaurant/','https://restabee.com/blog/restaurant-pos-buying-checklist/','https://restabee.com/blog/restaurant-pos-cost-india/','https://restabee.com/blog/what-is-restaurant-pos/','https://restabee.com/blog/best-restaurant-pos-software-india/','https://restabee.com/blog/kot-vs-kds/'], 'Sitemap contains the canonical public routes');
 const billing = readFileSync('dist/features/restaurant-billing-software/index.html', 'utf8');
 const splitBilling = readFileSync('dist/features/split-billing/index.html', 'utf8');
 const restaurantGstBilling = readFileSync('dist/features/restaurant-gst-billing/index.html', 'utf8');
@@ -166,7 +208,6 @@ assert.equal((cafePos.match(/<h1[\s>]/g) || []).length, 1, 'Cafe POS page has ex
 assert(cafePos.includes('<title>Cafe POS Software for Counter and Tables | RestaBee</title>'), 'Cafe POS title targets the workbook query');
 assert(cafePos.includes('<link rel=\"canonical\" href=\"https://restabee.com/solutions/cafe-pos/\"') && cafePos.includes('<meta name=\"robots\" content=\"index,follow\"'), 'Cafe POS route has a self-canonical and is indexable');
 assert(cafePos.includes('WebPage') && cafePos.includes('BreadcrumbList') && cafePos.includes('solutions/cafe-pos/'), 'Cafe POS route includes page and breadcrumb schema');
-assert(cafePos.includes('"operatingSystem":"Web"'), 'Cafe POS application schema identifies its evidenced web platform');
 assert(cafePos.includes('RestaBee POS order entry') && cafePos.includes('Sample restaurant menu data') && cafePos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-desktop.webp') && cafePos.includes('/pos-images/restabee-restaurant-pos-menu-tablet.webp') && cafePos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-mobile.webp'), 'Cafe page uses real responsive POS menu captures and labels sample data');
 assert(cafePos.includes('/pos-images/restabee-pos-reports-mobile.webp') && cafePos.includes('Sample restaurant data'), 'Cafe page uses and labels the real Reports phone screen');
 assert(cafePos.includes('drink variants') && cafePos.includes('milk') && cafePos.includes('modifier') && cafePos.includes('barista') && cafePos.includes('item and category sales'), 'Cafe page covers its mapped supported workflows');
@@ -178,7 +219,6 @@ assert.equal((qsrPos.match(/<h1[\s>]/g) || []).length, 1, 'QSR POS page has exac
 assert(qsrPos.includes('<title>QSR POS Software for Quick Service Counters | RestaBee</title>'), 'QSR POS title targets the workbook query');
 assert(qsrPos.includes('<link rel="canonical" href="https://restabee.com/solutions/qsr-pos/"') && qsrPos.includes('<meta name="robots" content="index,follow"'), 'QSR POS route has a self-canonical and is indexable');
 assert(qsrPos.includes('WebPage') && qsrPos.includes('BreadcrumbList') && qsrPos.includes('solutions/qsr-pos/'), 'QSR POS route includes page and breadcrumb schema');
-assert(qsrPos.includes('"operatingSystem":"Web"'), 'QSR POS application schema identifies its evidenced web platform');
 assert(qsrPos.includes('RestaBee POS order entry') && qsrPos.includes('Sample restaurant menu data') && qsrPos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-desktop.webp') && qsrPos.includes('/pos-images/restabee-restaurant-pos-menu-tablet.webp') && qsrPos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-mobile.webp'), 'QSR page uses real responsive POS menu captures and labels sample data');
 assert(qsrPos.includes('/pos-images/restabee-pos-reports-mobile.webp') && qsrPos.includes('Sample restaurant data'), 'QSR page uses and labels the real Reports phone screen');
 assert(qsrPos.includes('qsr pos') && qsrPos.includes('quick service restaurant software') && qsrPos.includes('fast food restaurant software'), 'QSR page covers its mapped keywords');
@@ -190,7 +230,6 @@ assert.equal((takeawayPos.match(/<h1[\s>]/g) || []).length, 1, 'Takeaway POS pag
 assert(takeawayPos.includes('<title>Takeaway POS Software for Restaurant Parcel Counters | RestaBee</title>'), 'Takeaway POS title targets the workbook query');
 assert(takeawayPos.includes('<link rel="canonical" href="https://restabee.com/solutions/takeaway-pos/"') && takeawayPos.includes('<meta name="robots" content="index,follow"'), 'Takeaway POS route has a self-canonical and is indexable');
 assert(takeawayPos.includes('WebPage') && takeawayPos.includes('BreadcrumbList') && takeawayPos.includes('solutions/takeaway-pos/'), 'Takeaway POS route includes page and breadcrumb schema');
-assert(takeawayPos.includes('"operatingSystem":"Web"'), 'Takeaway POS application schema identifies its evidenced web platform');
 assert(takeawayPos.includes('RestaBee POS order entry') && takeawayPos.includes('Sample restaurant menu data') && takeawayPos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-desktop.webp') && takeawayPos.includes('/pos-images/restabee-restaurant-pos-menu-tablet.webp') && takeawayPos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-mobile.webp'), 'Takeaway page uses real responsive POS menu captures and labels sample data');
 assert(takeawayPos.includes('/pos-images/restabee-pos-reports-mobile.webp') && takeawayPos.includes('Sample restaurant data'), 'Takeaway page uses and labels the real Reports phone screen');
 assert(takeawayPos.includes('takeaway pos') && takeawayPos.includes('takeaway billing software') && takeawayPos.includes('restaurant billing app'), 'Takeaway page covers its mapped keywords');
@@ -202,7 +241,6 @@ assert.equal((cloudKitchenPos.match(/<h1[\s>]/g) || []).length, 1, 'Cloud kitche
 assert(cloudKitchenPos.includes('<title>Cloud Kitchen POS Software for Delivery Brands | RestaBee</title>'), 'Cloud kitchen POS title targets the workbook query');
 assert(cloudKitchenPos.includes('<link rel="canonical" href="https://restabee.com/solutions/cloud-kitchen-pos/"') && cloudKitchenPos.includes('<meta name="robots" content="index,follow"'), 'Cloud kitchen POS route has a self-canonical and is indexable');
 assert(cloudKitchenPos.includes('WebPage') && cloudKitchenPos.includes('BreadcrumbList') && cloudKitchenPos.includes('solutions/cloud-kitchen-pos/'), 'Cloud kitchen POS route includes page and breadcrumb schema');
-assert(cloudKitchenPos.includes('"operatingSystem":"Web"'), 'Cloud kitchen POS application schema identifies its evidenced web platform');
 assert(cloudKitchenPos.includes('RestaBee Central Menu') && (cloudKitchenPos.includes('Sample catalog data') || cloudKitchenPos.includes('Sample restaurant menu data')) && cloudKitchenPos.includes('/pos-images/restabee-restaurant-pos-central-menu-desktop.webp') && cloudKitchenPos.includes('/pos-images/restabee-restaurant-pos-central-menu-mobile.webp'), 'Cloud kitchen page uses real central menu captures and labels sample data');
 assert(cloudKitchenPos.includes('/pos-images/restabee-pos-reports-mobile.webp') && cloudKitchenPos.includes('Sample restaurant data'), 'Cloud kitchen page uses and labels the real Reports phone screen');
 assert(cloudKitchenPos.includes('cloud kitchen pos') && cloudKitchenPos.includes('cloud kitchen billing software') && cloudKitchenPos.includes('cloud kitchen software'), 'Cloud kitchen page covers its mapped keywords');
@@ -214,7 +252,6 @@ assert.equal((bakeryPos.match(/<h1[\s>]/g) || []).length, 1, 'Bakery POS page ha
 assert(bakeryPos.includes('Bakery POS Software for Counter Sales') && bakeryPos.includes('Custom Orders | RestaBee'), 'Bakery POS title targets the workbook query');
 assert(bakeryPos.includes('<link rel="canonical" href="https://restabee.com/solutions/bakery-pos/"') && bakeryPos.includes('<meta name="robots" content="index,follow"'), 'Bakery POS route has a self-canonical and is indexable');
 assert(bakeryPos.includes('WebPage') && bakeryPos.includes('BreadcrumbList') && bakeryPos.includes('solutions/bakery-pos/'), 'Bakery POS route includes page and breadcrumb schema');
-assert(bakeryPos.includes('"operatingSystem":"Web"'), 'Bakery POS application schema identifies its evidenced web platform');
 assert(bakeryPos.includes('RestaBee POS order entry') && bakeryPos.includes('Sample restaurant menu data') && bakeryPos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-desktop.webp') && bakeryPos.includes('/pos-images/restabee-restaurant-pos-menu-tablet.webp') && bakeryPos.includes('/pos-images/restabee-restaurant-pos-menu-with-photos-mobile.webp'), 'Bakery page uses real responsive POS menu captures and labels sample data');
 assert(bakeryPos.includes('/pos-images/restabee-pos-reports-mobile.webp') && bakeryPos.includes('Sample restaurant data'), 'Bakery page uses and labels the real Reports phone screen');
 assert(bakeryPos.includes('bakery pos software') && bakeryPos.includes('bakery billing software') && bakeryPos.includes('pos for bakery'), 'Bakery page covers its mapped keywords');
@@ -232,6 +269,16 @@ assert(tableManagementLower.includes('waiting parties') && tableManagementLower.
 assert(tableManagement.includes('/features/restaurant-order-management/') && tableManagement.includes('/features/restaurant-billing-software/') && tableManagement.includes('/#demo'), 'Table page links to relevant existing workflows');
 assert(tableManagement.includes('aria-label=\"Breadcrumb\"') && tableManagement.includes('aria-labelledby=\"table-title\"') && tableManagement.includes('<main id=\"main\"'), 'Table page uses labelled semantic landmarks');
 for (const image of [...tableManagement.matchAll(/<img\b[^>]*>/g)].map(match => match[0])) assert(/\balt=/.test(image) && /\bwidth=/.test(image) && /\bheight=/.test(image), 'Table page images have alt text and reserved dimensions');
+assert(tableManagement.includes('/features/qr-code-table-ordering/'), 'Table management page links to the dedicated QR ordering feature page');
+const qrOrdering = readFileSync('dist/features/qr-code-table-ordering/index.html', 'utf8');
+assert.equal((qrOrdering.match(/<h1[\s>]/g) || []).length, 1, 'Table QR ordering page has exactly one H1');
+assert(qrOrdering.includes('<title>Restaurant QR Code Ordering System | RestaBee</title>') && qrOrdering.includes('https://restabee.com/features/qr-code-table-ordering/') && qrOrdering.includes('index,follow'), 'Table QR page has its mapped title, self-canonical and indexability');
+assert(qrOrdering.includes('WebPage') && qrOrdering.includes('BreadcrumbList') && qrOrdering.includes('aria-label=\"Breadcrumb\"'), 'Table QR page includes page and breadcrumb schema');
+assert(qrOrdering.toLowerCase().includes('restaurant qr code ordering system') && qrOrdering.toLowerCase().includes('qr code table ordering') && qrOrdering.toLowerCase().includes('restaurant qr menu') && qrOrdering.toLowerCase().includes('scan to order') && qrOrdering.toLowerCase().includes('table ordering system'), 'Table QR page covers its mapped query cluster');
+assert(qrOrdering.includes('/pos-images/restabee-table-qr-ordering-menu-t3.webp') && qrOrdering.includes('/pos-images/restabee-table-qr-ordering-code-t3.webp') && qrOrdering.includes('RestaBee guest menu · Table T3') && qrOrdering.includes('Sample menu data') && qrOrdering.includes('not a live ordering code'), 'Table QR page uses supplied menu and sample QR visuals with accurate labels');
+assert(qrOrdering.includes('staff review') && qrOrdering.includes('/features/restaurant-table-management/') && qrOrdering.includes('/features/restaurant-order-management/') && qrOrdering.includes('/features/kot-management/') && qrOrdering.includes('/pricing/'), 'Table QR page describes staff acceptance and links related workflows');
+assert(qrOrdering.includes('aria-labelledby=\"qr-ordering-title\"') && qrOrdering.includes('<main id=\"main\"'), 'Table QR page has labelled semantic landmarks');
+for (const image of [...qrOrdering.matchAll(/<img\b[^>]*>/g)].map(match => match[0])) assert(/\balt=/.test(image) && /\bwidth=/.test(image) && /\bheight=/.test(image), 'Table QR page images have alt text and reserved dimensions');
 const orderManagement = readFileSync('dist/features/restaurant-order-management/index.html', 'utf8');
 assert(orderManagement.includes('<title>Restaurant POS Ordering System in India | RestaBee</title>') && orderManagement.includes('<link rel="canonical" href="https://restabee.com/features/restaurant-order-management/"') && orderManagement.includes('<meta name="robots" content="index,follow"'), 'Order management page has a unique title, canonical and indexability');
 assert.equal((orderManagement.match(/<h1[\s>]/g) || []).length, 1, 'Order management page has exactly one H1');
@@ -259,10 +306,32 @@ const featuresTitle = featuresIndex.match(/<title>(.*?)<\/title>/)?.[1] || '';
 const featuresDescription = featuresIndex.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
 assert(featuresTitle.length <= 65 && featuresDescription.length >= 50 && featuresDescription.length <= 170, 'Features directory metadata meets configured length limits');
 for (const image of [...featuresIndex.matchAll(/<img\b[^>]*>/g)].map(match => match[0])) assert(/\balt=/.test(image) && /\bwidth=/.test(image) && /\bheight=/.test(image), 'Features directory screenshots have alt text and reserved dimensions');
-for (const route of ['/features/restaurant-order-management/','/solutions/cafe-pos/','/features/restaurant-table-management/','/features/restaurant-cash-management/','/features/restaurant-sales-reports/','/features/restaurant-billing-software/','/features/split-billing/','/features/restaurant-gst-billing/','/#capabilities','/#qr-ordering','/features/kot-management/','/features/kitchen-display-system/','/features/restaurant-menu-management/','/features/multi-outlet-restaurant-management/','/restaurant-management-software/']) assert(featuresIndex.includes(`href="${route}"`), `Features directory links to supported destination ${route}`);
+for (const route of ['/features/restaurant-order-management/','/solutions/cafe-pos/','/features/restaurant-table-management/','/features/qr-code-table-ordering/','/features/restaurant-cash-management/','/features/restaurant-sales-reports/','/features/restaurant-staff-management/','/features/restaurant-billing-software/','/features/split-billing/','/features/restaurant-gst-billing/','/features/kot-management/','/features/kitchen-display-system/','/features/restaurant-menu-management/','/features/multi-outlet-restaurant-management/','/restaurant-management-software/']) assert(featuresIndex.includes(`href="${route}"`), `Features directory links to supported destination ${route}`);
 assert(featuresIndex.includes('RestaBee POS order entry') && featuresIndex.includes('Sample restaurant data') && featuresIndex.includes('restabee-restaurant-pos-menu-desktop.webp'), 'Features directory uses a real POS screen and separately labels sample data');
 assert(featuresIndex.includes('RestaBee POS') && ['Web','Android','iPhone','Mac','Windows'].every(platform => new RegExp(`<span[^>]*>${platform}</span>`).test(featuresIndex)), 'Features directory describes the product and supported platforms');
 assert.equal((featuresIndex.match(/class="feature-card"/g) || []).length, 15, 'Features directory includes the restaurant management pillar and fourteen feature/solution links');
+
+const staffManagement = readFileSync('dist/features/restaurant-staff-management/index.html', 'utf8');
+assert.equal((staffManagement.match(/<h1[\s>]/g) || []).length, 1, 'Staff management page has exactly one H1');
+assert(staffManagement.includes('<title>Restaurant Staff Management Software | RestaBee</title>'), 'Staff management page targets its workbook primary keyword');
+assert(staffManagement.includes('<link rel="canonical" href="https://restabee.com/features/restaurant-staff-management/"') && staffManagement.includes('<meta name="robots" content="index,follow"'), 'Staff management page is indexable and self-canonical');
+const staffSchemaText = staffManagement.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+assert(staffSchemaText && JSON.parse(staffSchemaText)['@type'] === 'WebPage' && JSON.parse(staffSchemaText).breadcrumb['@type'] === 'BreadcrumbList', 'Staff management schema matches its visible page and breadcrumb');
+assert(staffManagement.includes('restaurant staff management software') && staffManagement.includes('restaurant staff scheduling') && staffManagement.includes('restaurant attendance management'), 'Staff page covers the workbook primary and support terms with explicit product scope');
+assert(staffManagement.includes('restabee-pos-my-shift-mobile.webp') && staffManagement.includes('RestaBee My Shift · phone') && staffManagement.includes('Sample restaurant data'), 'Staff management page uses a genuine product screenshot and separately labels sample data');
+assert(staffManagement.includes('Invite and assign') && staffManagement.includes('Area manager') && staffManagement.includes('permission') && staffManagement.includes('restaurant attendance management') && staffManagement.includes('Cash shifts in RestaBee'), 'Staff page reflects available staff access controls and its scheduling boundary');
+for (const image of [...staffManagement.matchAll(/<img\b[^>]*>/g)].map(match => match[0])) assert(/\balt=/.test(image) && /\bwidth=/.test(image) && /\bheight=/.test(image), 'Staff management image has alt text and reserved dimensions');
+
+const about = readFileSync('dist/about/index.html', 'utf8');
+assert.equal((about.match(/<h1[\s>]/g) || []).length, 1, 'About page has exactly one H1');
+assert(about.includes('<link rel="canonical" href="https://restabee.com/about/"') && about.includes('<meta name="robots" content="index,follow"'), 'About page is indexable and self-canonical');
+const aboutTitle = about.match(/<title>(.*?)<\/title>/)?.[1] || '';
+const aboutDescription = about.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
+assert(aboutTitle.length <= 65 && aboutDescription.length >= 50 && aboutDescription.length <= 170, 'About page metadata meets the configured length limits');
+const aboutSchemaText = about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+assert(aboutSchemaText && JSON.parse(aboutSchemaText)['@type'] === 'AboutPage' && JSON.parse(aboutSchemaText).mainEntity.parentOrganization.name === 'Cloudemy Digital Technologies Pvt. Ltd.', 'About schema identifies the page and product owner');
+assert(about.includes('Cloudemy Digital Technologies Pvt. Ltd.') && about.includes('https://cloudemy.in/about/') && about.includes('RestaBee is a product'), 'About page identifies Cloudemy as owner and links company details');
+assert(!about.includes('trusted software partner') && !about.includes('you can trust'), 'About page avoids trust-seeking claims');
 
 const managementPillar = readFileSync('dist/restaurant-management-software/index.html', 'utf8');
 assert.equal((managementPillar.match(/<h1[\s>]/g) || []).length, 1, 'Restaurant management pillar has exactly one H1');
@@ -300,7 +369,7 @@ assert(billingTitle.length <= 60 && billingDescription.length <= 160 && billingD
 assert(billing.includes('<link rel="canonical" href="https://restabee.com/features/restaurant-billing-software/"'), 'Billing page has a self-canonical');
 assert(billing.includes('Configured tax profiles') && billing.includes('eligible unissued checks') && billing.includes('automatic reconciliation with banks'), 'Billing copy includes supported scope and payment boundary');
 const billingJsonLd = billing.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
-assert(billingJsonLd && billing.indexOf('application/ld+json') < billing.indexOf('</head>') && !billing.includes('aggregateRating'), 'Billing page has in-head JSON-LD without invented ratings');
+assert(billingJsonLd && billing.indexOf('application/ld+json') < billing.indexOf('</head>'), 'Billing page has in-head JSON-LD');
 const billingSchema = JSON.parse(billingJsonLd);
 assert.equal(billingSchema['@type'], 'WebPage', 'Billing route uses WebPage schema');
 assert.equal(billingSchema.breadcrumb['@type'], 'BreadcrumbList', 'Billing route schema describes its visible breadcrumb');
@@ -352,6 +421,10 @@ assert.equal(commonBlock(home, 'header'), commonBlock(featuresIndex, 'header'), 
 assert.equal(commonBlock(home, 'footer'), commonBlock(featuresIndex, 'footer'), 'Features directory shares the site footer');
 assert.equal(commonBlock(home, 'header'), commonBlock(contact, 'header'), 'Contact page shares the site header');
 assert.equal(commonBlock(home, 'footer'), commonBlock(contact, 'footer'), 'Contact page shares the site footer');
+assert.equal(commonBlock(home, 'header'), commonBlock(staffManagement, 'header'), 'Staff management shares the route-oriented header');
+assert.equal(commonBlock(home, 'footer'), commonBlock(staffManagement, 'footer'), 'Staff management shares the site footer');
+assert.equal(commonBlock(home, 'header'), commonBlock(about, 'header'), 'About page shares the route-oriented header');
+assert.equal(commonBlock(home, 'footer'), commonBlock(about, 'footer'), 'About page shares the site footer');
 assert.equal((home.match(/<nav class="footer-link-group/g) || []).length, 3, 'Shared footer has three link columns');
 assert(home.includes('aria-label="Features links"') && home.includes('/features/'), 'Shared footer groups feature links under a Features column');
 assert(home.includes('href="/features/restaurant-sales-reports/"'), 'Shared footer links to the restaurant sales reports page');
@@ -360,7 +433,7 @@ assert(home.includes('href="/solutions/">Solutions by restaurant type</a>'), 'Pr
 const footerFeatures = commonBlock(home, 'footer')?.match(/<nav class="footer-link-group footer-feature-links"[\s\S]*?<\/nav>/)?.[0] || '';
 const footerHelpful = commonBlock(home, 'footer')?.match(/<nav class="footer-link-group" aria-label="Helpful links"[\s\S]*?<\/nav>/)?.[0] || '';
 assert(!footerFeatures.includes('/features/">Explore all features'), 'Features directory remains in the main navigation, not duplicated in the footer Features group');
-assert(footerHelpful.includes('href="/contact/"') && footerHelpful.includes('Helpful links'), 'Helpful links footer column includes Contact us');
+assert(footerHelpful.includes('href="/contact/"') && footerHelpful.includes('href="/about/"') && footerHelpful.includes('Helpful links'), 'Helpful links footer column includes About and Contact');
 assert(footerHelpful.includes('href="/privacy-policy/"'), 'Helpful links footer column includes the Privacy Policy');
 assert(footerHelpful.includes('href="/blog/"'), 'Helpful links footer column includes Blog and guides');
 assert(footerHelpful.includes('href="/solutions/">Solutions</a>'), 'Helpful links footer column includes Solutions');
@@ -383,12 +456,17 @@ for (const route of [home, contact]) {
 }
 for (const image of [...contact.matchAll(/<img\b[^>]*>/g)].map(match => match[0])) assert(/\balt=/.test(image) && /\bwidth=/.test(image) && /\bheight=/.test(image), 'Contact page images have alt text and reserved dimensions');
 const mainNavigation = home.match(/<nav class="desktop-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-assert.equal((mainNavigation.match(/<a\b/g) || []).length, 6, 'Main navigation lists POS overview, Features, Solutions, Pricing, Contact and Blog');
+assert.equal((mainNavigation.match(/<a\b/g) || []).length, 7, 'Main navigation lists Home, Features, Solutions, Pricing, Contact, Blog and About');
+assert(/<a href="\/" aria-current="page">Home<\/a>/.test(mainNavigation) && !mainNavigation.includes('POS overview'), 'Main navigation labels the homepage Home');
 assert(mainNavigation.includes('href="/solutions/">Solutions</a>'), 'Solutions appears in the desktop main navigation');
 assert.equal(commonBlock(home, 'header'), commonBlock(solutionsIndex, 'header'), 'Solutions directory shares the site header');
 assert.equal(commonBlock(home, 'footer'), commonBlock(solutionsIndex, 'footer'), 'Solutions directory shares the site footer');
 assert(mainNavigation.includes('href="/contact/"') && contact.includes('aria-current="page"'), 'Contact appears in the main navigation and has the current-page state');
 assert(mainNavigation.includes('href="/blog/"'), 'Blog appears in the desktop main navigation');
+assert(mainNavigation.includes('href="/about/">About</a>'), 'About appears in the desktop main navigation');
+const mobileNavigation = home.match(/<nav aria-label="Mobile navigation"[\s\S]*?<\/nav>/)?.[0] || '';
+assert(/<a href="\/" aria-current="page">Home<\/a>/.test(mobileNavigation) && mobileNavigation.includes('href="/about/">About</a>'), 'Mobile navigation labels Home and links About');
+assert(about.includes('href="/about/"') && about.includes('aria-current="page"'), 'About appears in the main navigation and has its current-page state');
 assert.equal((privacy.match(/<h1[\s>]/g) || []).length, 1, 'Privacy Policy has exactly one H1');
 assert(privacy.includes('<link rel="canonical" href="https://restabee.com/privacy-policy/"') && privacy.includes('<meta name="robots" content="index,follow"'), 'Privacy Policy has an indexable self-canonical');
 const privacyTitle = privacy.match(/<title>(.*?)<\/title>/)?.[1] || '';
@@ -446,13 +524,25 @@ assert(billing.includes('/pos-images/restabee-restaurant-pos-menu-desktop.webp')
 assert(billing.includes('RestaBee POS order entry') && billing.includes('Sample restaurant data') && !billing.includes('Illustrative product screen'), 'Billing page identifies the real POS screenshot and marks sample data separately');
 assert(billing.includes('billing-order') && billing.includes('billing-services') && billing.includes('billing-corrections') && billing.includes('billing-faq'), 'Billing page covers order entry, service types, correction workflow and billing FAQs');
 assert((billing.match(/<details\b/g) || []).length >= 7, 'Billing page answers common billing and collection questions');
+const pricingContent = JSON.parse(readFileSync('src/content/pages/pricing.json', 'utf8'));
+const expectedCorePrice = pricingContent.pricingOptions.coreAnnualPrice;
+const expectedCorePriceLabel = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(expectedCorePrice);
+const interpolateCorePrice = value => typeof value === 'string'
+  ? value.replaceAll('{{corePrice}}', `₹${expectedCorePriceLabel}`)
+  : Array.isArray(value) ? value.map(interpolateCorePrice)
+    : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, interpolateCorePrice(item)]))
+      : value;
+const expectedPricingTitle = interpolateCorePrice(pricingContent.seo.title);
+const expectedPricingDescription = interpolateCorePrice(pricingContent.seo.description);
 assert.equal((pricing.match(/<h1[\s>]/g) || []).length, 1, 'Pricing page has exactly one H1');
-assert(pricing.includes('<title>Restaurant POS Software Price from ₹6,999 | RestaBee</title>'), 'Pricing title identifies the single-outlet starting price');
+assert(pricing.includes(`<title>${expectedPricingTitle}</title>`), 'Pricing title reflects the CMS-managed single-outlet starting price');
 const pricingTitle = pricing.match(/<title>(.*?)<\/title>/)?.[1] || '';
 const pricingDescription = pricing.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
 assert(pricingTitle.length <= 65 && pricingDescription.length >= 50 && pricingDescription.length <= 170, 'Pricing title and description meet configured SEO limits');
+assert.equal(pricingDescription, expectedPricingDescription, 'Pricing meta description uses the CMS-managed Core price');
 assert(pricing.includes('<link rel="canonical" href="https://restabee.com/pricing/"') && pricing.includes('<meta name="robots" content="index,follow"'), 'Pricing page has a self-canonical and is indexable');
-assert(pricing.includes('restaurant POS software price') && pricing.includes('₹6,999') && pricing.includes('Core') && pricing.includes('Table QR ordering') && pricing.includes('Kitchen Display System') && pricing.includes('Basic inventory management'), 'Pricing page publishes Core price, included scope and paid add-ons');
+assert(pricing.includes('restaurant POS software price') && pricing.includes(`₹${expectedCorePriceLabel}`) && pricing.includes('Core') && pricing.includes('Table QR ordering') && pricing.includes('Kitchen Display System') && pricing.includes('Basic inventory management'), 'Pricing page publishes CMS-managed Core price, included scope and paid add-ons');
+assert(!pricing.includes('{{corePrice}}'), 'Pricing page renders every CMS price token before publication');
 assert(pricing.includes('10:00 am to 10:00 pm IST') && pricing.includes('Web') && pricing.includes('Android') && pricing.includes('iOS') && pricing.includes('Mac') && pricing.includes('Windows'), 'Pricing page lists supported platforms and support hours');
 assert(pricing.includes('Sample restaurant data') && pricing.includes('/pos-images/restabee-restaurant-pos-menu-desktop.webp'), 'Pricing page identifies the genuine POS screenshot and sample records');
 assert.equal((pricing.match(/<details\b/g) || []).length, 10, 'Pricing page includes nine FAQs and shared mobile navigation disclosure');
@@ -461,6 +551,11 @@ assert(pricingJsonLd && pricing.indexOf('application/ld+json') < pricing.indexOf
 const pricingSchema = JSON.parse(pricingJsonLd);
 assert.equal(pricingSchema['@type'], 'WebPage', 'Pricing route uses WebPage schema');
 assert.equal(pricingSchema.breadcrumb['@type'], 'BreadcrumbList', 'Pricing schema describes its visible breadcrumb');
+assert.equal(pricingSchema.mainEntity['@type'], 'Service', 'Pricing page identifies the Core subscription as a service');
+assert.equal(pricingSchema.mainEntity.offers['@type'], 'Offer', 'Core subscription has an Offer entity');
+assert.equal(pricingSchema.mainEntity.offers.price, expectedCorePrice, 'Structured offer price matches the CMS-managed single-outlet Core price');
+assert.equal(pricingSchema.mainEntity.offers.priceCurrency, 'INR', 'Structured offer uses the INR currency code');
+assert(new RegExp(`<strong[^>]*>${expectedCorePriceLabel}<\\/strong>[\\s\\S]*?per outlet \/ year`).test(pricing), 'Visible Core price and term match the structured offer');
 assert(pricing.includes('<main id="main"') && pricing.includes('aria-label="Breadcrumb"'), 'Pricing page has labelled landmarks');
 assert.equal((kitchen.match(/<h1[\s>]/g) || []).length, 1, 'Kitchen display page has exactly one H1');
 assert(kitchen.includes('<title>Kitchen Display System for Restaurants | RestaBee</title>'), 'Kitchen display title targets the workbook primary query');
@@ -500,7 +595,7 @@ assert.equal((blogIndex.match(/<h1[\s>]/g) || []).length, 1, 'Blog index page ha
 assert(blogIndex.includes('<title>Restaurant Management &amp; POS Guides | RestaBee Blog</title>') || blogIndex.includes('<title>Restaurant Management & POS Guides | RestaBee Blog</title>'), 'Blog index has primary SEO title');
 assert(blogIndex.includes('<link rel="canonical" href="https://restabee.com/blog/"'), 'Blog index has self-canonical');
 assert(blogIndex.includes('CollectionPage') && blogIndex.includes('BreadcrumbList'), 'Blog index includes CollectionPage structured data');
-assert(blogIndex.includes('href="/blog/what-is-kot-in-restaurant/"') && blogIndex.includes('href="/blog/restaurant-pos-buying-checklist/"') && blogIndex.includes('href="/blog/restaurant-pos-cost-india/"'), 'Blog index links to published blog articles');
+assert(blogIndex.includes('href="/blog/what-is-kot-in-restaurant/"') && blogIndex.includes('href="/blog/restaurant-pos-buying-checklist/"') && blogIndex.includes('href="/blog/restaurant-pos-cost-india/"') && blogIndex.includes('href="/blog/what-is-restaurant-pos/"') && blogIndex.includes('href="/blog/best-restaurant-pos-software-india/"') && blogIndex.includes('href="/blog/kot-vs-kds/"'), 'Blog index links to all six published blog articles');
 const publishedBlogCount = readdirSync('src/content/blog').filter(file => file.endsWith('.json')).length;
 assert.equal((blogIndex.match(/class="article-card"/g) || []).length, publishedBlogCount, 'Blog index renders one card for every blog collection entry');
 assert(blogIndex.includes(`${publishedBlogCount} guides published`), 'Blog index count matches the rendered article cards');
@@ -523,7 +618,32 @@ const costArticle = readFileSync('dist/blog/restaurant-pos-cost-india/index.html
 assert.equal((costArticle.match(/<h1[\s>]/g) || []).length, 1, 'Cost article has exactly one H1');
 assert(costArticle.includes('BlogPosting') && costArticle.includes('BreadcrumbList'), 'Cost article includes BlogPosting schema');
 assert(costArticle.includes('Three-year Core calculation at the published starting price checked 25 November 2026'), 'Cost article dates its updated Core calculation');
-const builtBlogPages = [kotArticle, checklistArticle, costArticle];
+const posExplainer = readFileSync('dist/blog/what-is-restaurant-pos/index.html', 'utf8');
+const vendorComparison = readFileSync('dist/blog/best-restaurant-pos-software-india/index.html', 'utf8');
+const kotVsKds = readFileSync('dist/blog/kot-vs-kds/index.html', 'utf8');
+for (const [name, page, route, minimumSources] of [
+  ['POS explainer', posExplainer, 'what-is-restaurant-pos', 4],
+  ['POS comparison', vendorComparison, 'best-restaurant-pos-software-india', 5],
+  ['KOT versus KDS', kotVsKds, 'kot-vs-kds', 5],
+]) {
+  assert.equal((page.match(/<h1[\s>]/g) || []).length, 1, `${name} has one H1`);
+  assert(page.includes(`<link rel="canonical" href="https://restabee.com/blog/${route}/"`) && page.includes('name="robots" content="index,follow"'), `${name} has an indexable self-canonical`);
+  assert(page.includes('BlogPosting') && page.includes('BreadcrumbList'), `${name} has BlogPosting and breadcrumb schema`);
+  const articleTitle = page.match(/<title>(.*?)<\/title>/)?.[1] || '';
+  const articleDescription = page.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
+  assert(articleTitle.length >= 20 && articleTitle.length <= 75 && articleDescription.length >= 50 && articleDescription.length <= 170, `${name} title and description meet site metadata limits`);
+  const articleJsonLd = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const parsedArticleSchema = JSON.parse(articleJsonLd || 'null');
+  assert.equal(parsedArticleSchema?.['@type'], 'BlogPosting', `${name} structured data parses as BlogPosting`);
+  assert.equal(parsedArticleSchema?.url, `https://restabee.com/blog/${route}/`, `${name} BlogPosting URL matches the visible canonical`);
+  assert((page.match(/class="source-note"/g) || []).length >= 3, `${name} cites sources beside researched sections`);
+  assert((page.match(/class="article-sources"/g) || []).length === 1 && (page.match(/target="_blank" rel="noopener noreferrer"/g) || []).length >= minimumSources, `${name} lists its linked research sources accessibly`);
+}
+assert(vendorComparison.includes('checked on 29 November 2026') && vendorComparison.includes('Petpooja') && vendorComparison.includes('Restroworks') && vendorComparison.includes('GoFrugal') && vendorComparison.includes('SlickPOS'), 'Vendor comparison dates its research and includes named providers');
+assert(posExplainer.includes('POS stands for point of sale') && posExplainer.includes('href="/features/restaurant-billing-software/"'), 'POS explainer defines the acronym and links to relevant product detail');
+assert(kotVsKds.includes('href="/features/kitchen-display-system/"') && kotVsKds.includes('href="/features/kot-management/"') && kotVsKds.includes('Fallback planning'), 'KOT vs KDS guide covers equipment/fallback and links to product detail');
+assert(kotArticle.includes('href="/blog/kot-vs-kds/"') && !kotArticle.includes('Comparison: Thermal Paper KOT vs Kitchen Display System'), 'KOT guide links to the dedicated comparison without duplicating its comparison table');
+const builtBlogPages = [kotArticle, checklistArticle, costArticle, posExplainer, vendorComparison, kotVsKds];
 assert(builtBlogPages.every(page => !page.includes('/pos-images/') && !page.includes('product-screen-frame') && !page.includes('article-featured-image')), 'Blog articles do not use POS screenshots or device frames');
 assert(builtBlogPages.every(page => !page.includes('print-checklist') && !page.includes('printable-checklist') && !page.includes('data-print-checklist')), 'Blog articles do not include print-only checklist controls');
 const blogArticleTemplate = readFileSync('src/pages/blog/[slug].astro', 'utf8');

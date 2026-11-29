@@ -1,0 +1,92 @@
+{
+  "pageId": "qr-code-table-ordering",
+  "seo": {
+    "title": "Restaurant QR Code Ordering System | RestaBee",
+    "description": "Let guests scan a table QR, browse your restaurant menu and send an order request for staff review in RestaBee. See the guest and team workflow.",
+    "canonical": "https://restabee.com/features/qr-code-table-ordering/",
+    "keywords": [
+      "restaurant qr code ordering system",
+      "qr ordering",
+      "qr code table ordering",
+      "restaurant qr menu",
+      "scan to order",
+      "table ordering system"
+    ]
+  },
+  "copy": {
+    "breadcrumbLabel": "Table QR ordering",
+    "heroKicker": "Table QR ordering",
+    "heroTitle": "A restaurant QR code ordering system built around your tables.",
+    "heroDescription": "Give dine-in guests a direct way to browse the restaurant QR menu and send an order request from their table. Your staff reviews each request and chooses when it moves into kitchen preparation.",
+    "heroCta": "Ask about Table QR",
+    "workflowCta": "See how the order moves",
+    "screenLabel": "RestaBee guest menu · Table T3",
+    "screenDataLabel": "Sample menu data",
+    "screenCaption": "Guests browse the outlet menu, choose items and send a request for staff review.",
+    "qrCodeCaption": "Sample QR artwork · Table T3. This is not a live ordering code.",
+    "overviewKicker": "A guest menu tied to a table",
+    "overviewTitle": "Let the table start the order.",
+    "overviewParagraphOne": "A restaurant QR code ordering system connects a printed table code with the menu experience for that restaurant and outlet. A guest scans the code, sees the table identity, browses available items and builds a cart on their phone. The menu can show configured item names, variants, choices and prices, so guests can review their selection before they send it.",
+    "overviewParagraphTwo": "RestaBee keeps the guest’s selection as an order request until a team member reviews it. Staff can inspect the requested items and instructions, then accept or reject the request from the QR workspace. Accepting the request sends its items into the kitchen workflow. The table ordering system keeps this staff handoff clear while guests place their choices from the table.",
+    "guestKicker": "From scan to order request",
+    "guestTitle": "A clear path from the table to staff review.",
+    "guestDescription": "The guest flow stays focused on browsing the menu and describing the order. The restaurant team remains in control of acceptance and preparation.",
+    "staffKicker": "The team controls the handoff",
+    "staffTitle": "Review first. Send to the kitchen when ready.",
+    "staffParagraphOne": "A restaurant QR code ordering system should keep a guest’s selection connected to the table where it began. The request appears in the staff QR workspace with its table, items, quantities and guest instructions. A team member can open the request, check the order and choose the next action.",
+    "staffParagraphTwo": "When staff accept, RestaBee creates the restaurant-side order flow and sends the items for kitchen preparation. The team can review the resulting order through the restaurant’s existing kitchen and order screens. If the request cannot be served, staff can reject it with a reason for the guest. The guest request is not treated as an accepted kitchen order until that review takes place.",
+    "setupKicker": "Set up table QR ordering",
+    "setupTitle": "Create a code for each configured table.",
+    "setupParagraphOne": "QR code table ordering begins with a configured floor and a unique code for each table that should accept requests. Staff can preview, download, print, enable, stop or rotate a table code in the QR workspace. If a code is rotated, the previous sticker stops accepting new visits, so the replacement can be printed and placed at the table.",
+    "setupParagraphTwo": "The restaurant can pause new QR intake when service conditions change. Guests still use the menu and request experience only when QR ordering is enabled for the relevant setup. Table QR ordering is an optional, separately quoted RestaBee add-on; the restaurant’s table plan, menu and staff process determine how it is introduced.",
+    "menuKicker": "Menu and guest choices",
+    "menuTitle": "A restaurant QR menu connected to the outlet menu.",
+    "menuParagraphOne": "The restaurant QR code ordering system presents menu information supplied by the outlet menu. Available items can include variants and choices; guests can add items to a cart, adjust quantities and enter preparation notes such as a spice preference. The system refreshes the order quote before submission so the request reflects the current configured selection and price.",
+    "menuParagraphTwo": "The QR menu is for sending a request to restaurant staff. The guest workflow does not claim online payment or an automatic kitchen send. The restaurant handles payment and bill preparation through its normal POS workflow after staff review and order acceptance.",
+    "operationsTitle": "What the restaurant team can manage.",
+    "scopeTitle": "A defined path from table to kitchen.",
+    "scopeParagraphOne": "RestaBee’s restaurant QR code ordering system gives guests another way to share their dine-in choices while keeping staff involved in order acceptance. The QR workspace gives permitted staff a place to review requests and manage table codes. The POS remains responsible for accepted restaurant orders, preparation and billing.",
+    "scopeParagraphTwo": "Table QR ordering is designed for a configured RestaBee restaurant and outlet. Menu availability, table setup and the restaurant’s acceptance process shape what guests can order. For billing, floor operations and kitchen tickets, explore the related RestaBee workflows below.",
+    "tableLinkLabel": "Explore restaurant table management",
+    "orderLinkLabel": "Explore restaurant order management",
+    "kotLinkLabel": "Explore kitchen order tickets",
+    "pricingLinkLabel": "See Core and optional add-ons",
+    "faqKicker": "Table QR ordering questions",
+    "faqTitle": "How QR ordering works in RestaBee.",
+    "faqDescription": "The answers below describe the guest request and staff review flow, along with the setup needed for table codes.",
+    "ctaKicker": "Optional RestaBee add-on",
+    "ctaTitle": "See Table QR ordering in your restaurant setup.",
+    "ctaDescription": "Review how the restaurant QR code ordering system fits your table layout, guest menu and staff handoff with the RestaBee team.",
+    "demoCta": "Request a quote"
+  },
+  "qrOrderingLists": {
+    "guestSteps": [
+      { "number": "01", "title": "Scan to order at the table", "description": "The guest scans the QR code placed at a configured restaurant table. The ordering page identifies the table associated with that code." },
+      { "number": "02", "title": "Browse and choose", "description": "The guest browses the restaurant QR menu, selects available items, chooses variants or options, adjusts quantities and adds preparation notes." },
+      { "number": "03", "title": "Review the request", "description": "The guest checks the cart and current quote, then submits the order request for the restaurant team to review." },
+      { "number": "04", "title": "Follow the request", "description": "The request remains pending until staff accept or reject it. The guest can see its request status in the ordering experience." }
+    ],
+    "staffSteps": [
+      { "title": "Check the table and request", "description": "Review the table identity, guest details, item quantities and instructions before deciding how to handle the request." },
+      { "title": "Accept or reject", "description": "Accept a request that the team can serve, or reject it with a reason. The guest request does not become an accepted restaurant order before staff action." },
+      { "title": "Continue through service", "description": "Accepting sends the selected items into kitchen preparation and the restaurant POS workflow, where the team continues service and billing." }
+    ],
+    "setupActions": [
+      { "title": "Configure the table", "description": "Add the table to the restaurant floor so the QR code can carry its table identity into the guest request." },
+      { "title": "Generate and place its code", "description": "Create a QR code for the table, preview it, then download or print the code for placement in the restaurant." },
+      { "title": "Manage intake", "description": "Enable or stop a table code, pause the QR ordering setup, or rotate a code and replace its printed copy when needed." }
+    ],
+    "faqs": [
+      { "question": "What does a restaurant QR code ordering system do?", "answer": "It lets a dine-in guest scan a table code, browse the restaurant’s menu and submit an order request. In RestaBee, staff review the request and accept it before its items move into kitchen preparation." },
+      { "question": "Does a guest order go straight to the kitchen?", "answer": "No. The guest sends a request to the restaurant. A staff member reviews the table, items and instructions, then accepts or rejects it. Accepting sends the items to kitchen preparation." },
+      { "question": "Can guests pay online through the QR menu?", "answer": "The RestaBee guest QR ordering flow described here is for browsing and requesting items. It does not claim online payment. Staff continue bill preparation and payment collection through the restaurant POS workflow." },
+      { "question": "Can each table have its own QR code?", "answer": "Yes. Staff can generate codes for configured tables, preview and print them, stop or enable intake, and rotate a code when the restaurant needs to replace its printed copy." },
+      { "question": "Where does the guest menu information come from?", "answer": "The guest menu uses the restaurant’s outlet menu. Guests can browse available items and configured variants or choices before submitting their request." },
+      { "question": "Is Table QR ordering included in RestaBee Core?", "answer": "Table QR ordering is an optional add-on, quoted separately from RestaBee Core. The team can review the restaurant’s table setup and requirements when preparing a quote." }
+    ]
+  },
+  "imageAlt": {
+    "qrOrderingMenu": "RestaBee guest QR menu on a phone, showing Table T3, Paneer Tikka at ₹200 and other restaurant menu items; sample menu data.",
+    "qrOrderingCode": "Black-and-white table QR artwork labeled T3."
+  }
+}

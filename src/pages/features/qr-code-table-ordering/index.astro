@@ -1,0 +1,45 @@
+---
+import { getEntry } from 'astro:content';
+import Mark from '../../../components/Mark.astro';
+import SiteFooter from '../../../components/SiteFooter.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../styles/commercial-feature.css';
+
+const entry = await getEntry('pages', 'qr-code-table-ordering');
+if (!entry) throw new Error('CMS content entry "qr-code-table-ordering" is missing.');
+const { seo, copy, qrOrderingLists, imageAlt } = entry.data;
+if (!qrOrderingLists || qrOrderingLists.guestSteps.length < 3 || qrOrderingLists.staffSteps.length < 3 || qrOrderingLists.setupActions.length < 3 || qrOrderingLists.faqs.length < 4 || !imageAlt?.qrOrderingMenu || !imageAlt?.qrOrderingCode) throw new Error('Table QR ordering page content is incomplete.');
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: seo.title,
+  url: seo.canonical,
+  description: seo.description,
+  isPartOf: { '@type': 'WebSite', name: 'RestaBee', url: 'https://restabee.com/' },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Restaurant POS', item: 'https://restabee.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Features', item: 'https://restabee.com/features/' },
+    { '@type': 'ListItem', position: 3, name: 'Table QR ordering', item: seo.canonical },
+  ] },
+};
+---
+<SiteLayout title={seo.title} description={seo.description} canonical={seo.canonical} schema={schema}>
+  <SiteHeader />
+  <main id="main" class="commercial-page qr-ordering-page">
+    <nav class="commercial-breadcrumb container" aria-label="Breadcrumb"><a href="/">Restaurant POS</a><span aria-hidden="true">/</span><a href="/features/">Features</a><span aria-hidden="true">/</span><span aria-current="page">{copy.breadcrumbLabel}</span></nav>
+    <section class="commercial-hero container" aria-labelledby="qr-ordering-title">
+      <div class="commercial-hero-copy"><p class="commercial-kicker"><span aria-hidden="true"></span>{copy.heroKicker}</p><h1 id="qr-ordering-title">{copy.heroTitle}</h1><p class="commercial-lede">{copy.heroDescription}</p><div class="commercial-actions"><a class="button button-orange" href="/#demo">{copy.heroCta}<Mark /></a><a class="text-link" href="#qr-guest-flow">{copy.workflowCta}<Mark name="down" /></a></div></div>
+      <figure class="qr-menu-figure"><figcaption><strong>{copy.screenLabel}</strong><span>{copy.screenDataLabel}</span></figcaption><div class="qr-phone-frame"><img src="/pos-images/restabee-table-qr-ordering-menu-t3.webp" width="872" height="1804" alt={imageAlt.qrOrderingMenu} fetchpriority="high" decoding="async" /></div><p>{copy.screenCaption}</p></figure>
+    </section>
+    <section class="commercial-overview container" aria-labelledby="qr-overview-title"><div><p class="commercial-kicker">{copy.overviewKicker}</p><h2 id="qr-overview-title">{copy.overviewTitle}</h2></div><div><p>{copy.overviewParagraphOne}</p><p>{copy.overviewParagraphTwo}</p></div></section>
+    <section class="commercial-dark qr-guest-flow" id="qr-guest-flow" aria-labelledby="qr-guest-title"><div class="container"><header class="commercial-section-head"><p class="commercial-kicker">{copy.guestKicker}</p><h2 id="qr-guest-title">{copy.guestTitle}</h2><p>{copy.guestDescription}</p></header><ol class="commercial-steps">{qrOrderingLists.guestSteps.map((step) => <li><span>{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></li>)}</ol></div></section>
+    <section class="commercial-detail container qr-staff-review" aria-labelledby="qr-staff-title"><div class="commercial-detail-heading"><p class="commercial-kicker">{copy.staffKicker}</p><h2 id="qr-staff-title">{copy.staffTitle}</h2></div><div class="commercial-detail-copy"><p>{copy.staffParagraphOne}</p><p>{copy.staffParagraphTwo}</p><ul class="qr-staff-list">{qrOrderingLists.staffSteps.map((item) => <li><h3>{item.title}</h3><p>{item.description}</p></li>)}</ul></div></section>
+    <section class="commercial-compare qr-setup" aria-labelledby="qr-setup-title"><div class="container"><header class="commercial-section-head"><p class="commercial-kicker">{copy.setupKicker}</p><h2 id="qr-setup-title">{copy.setupTitle}</h2><p>{copy.setupParagraphOne}</p><p>{copy.setupParagraphTwo}</p></header><div class="commercial-card-grid">{qrOrderingLists.setupActions.map((item, index) => <article class="commercial-card"><span class="commercial-card-index">0{index + 1}</span><h3>{item.title}</h3><p>{item.description}</p></article>)}</div></div></section>
+    <section class="commercial-tenders container qr-menu-detail" aria-labelledby="qr-menu-title"><div><p class="commercial-kicker">{copy.menuKicker}</p><h2 id="qr-menu-title">{copy.menuTitle}</h2><p>{copy.menuParagraphOne}</p><p>{copy.menuParagraphTwo}</p></div><figure class="qr-code-sample"><img src="/pos-images/restabee-table-qr-ordering-code-t3.webp" width="1100" height="1100" alt={imageAlt.qrOrderingCode} loading="lazy" decoding="async" /><figcaption>{copy.qrCodeCaption}</figcaption></figure></section>
+    <section class="commercial-scope qr-scope"><div class="container commercial-scope-grid"><div><p class="commercial-kicker">{copy.scopeTitle}</p><h2>{copy.operationsTitle}</h2></div><div><p>{copy.scopeParagraphOne}</p><p>{copy.scopeParagraphTwo}</p><div class="commercial-related"><a class="text-link" href="/features/restaurant-table-management/">{copy.tableLinkLabel}<Mark /></a><a class="text-link" href="/features/restaurant-order-management/">{copy.orderLinkLabel}<Mark /></a><a class="text-link" href="/features/kot-management/">{copy.kotLinkLabel}<Mark /></a><a class="text-link" href="/pricing/">{copy.pricingLinkLabel}<Mark /></a></div></div></div></section>
+    <section class="commercial-faq container" aria-labelledby="qr-faq-title"><div class="commercial-faq-intro"><p class="commercial-kicker">{copy.faqKicker}</p><h2 id="qr-faq-title">{copy.faqTitle}</h2><p>{copy.faqDescription}</p></div><div class="commercial-faq-list">{qrOrderingLists.faqs.map(({question, answer}) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
+    <section class="commercial-cta"><div class="container commercial-cta-inner"><div><p class="commercial-kicker">{copy.ctaKicker}</p><h2>{copy.ctaTitle}</h2><p>{copy.ctaDescription}</p></div><a class="button button-orange" href="/pricing/">{copy.demoCta}<Mark /></a></div></section>
+  </main>
+  <SiteFooter />
+</SiteLayout>

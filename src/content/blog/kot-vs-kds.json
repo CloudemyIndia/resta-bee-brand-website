@@ -1,0 +1,128 @@
+{
+  "slug":"kot-vs-kds",
+  "seo":{
+    "title":"KOT vs KDS in a Restaurant: Key Differences | RestaBee",
+    "description":"Compare a kitchen order ticket with a kitchen display system. Learn how print and screen workflows differ, what equipment they need and how to choose.",
+    "canonical":"https://restabee.com/blog/kot-vs-kds/",
+    "keywords":["kds in restaurant","kitchen order ticket","restaurant kds","pos kitchen display","kds restaurant"]
+  },
+  "title":"KOT vs KDS in a Restaurant: What Changes in the Kitchen Workflow?",
+  "subtitle":"A KOT carries preparation details. A KDS organizes those details on a kitchen screen and lets staff update progress. Here is how the two approaches differ, where they can work together and what to check before choosing.",
+  "publishDate":"2026-11-29",
+  "updatedDate":"2026-11-29",
+  "author":{"name":"RestaBee Editorial Team","role":"Restaurant Operations & Technology"},
+  "category":"Operations & kitchen",
+  "readTime":"8 min read",
+  "featured":false,
+  "excerpt":"Understand printed kitchen tickets, digital KDS queues, their equipment needs and how to choose a setup for each preparation station.",
+  "tableOfContents":[
+    {"id":"ticket-and-display","title":"The ticket and the display"},
+    {"id":"workflow-differences","title":"How the workflows differ"},
+    {"id":"compare-setups","title":"Compare the setups"},
+    {"id":"printer-and-network","title":"Printers, screens and network questions"},
+    {"id":"choose-a-workflow","title":"Choose by station and service pattern"},
+    {"id":"decision-checklist","title":"Decision checklist"}
+  ],
+  "sections":[
+    {
+      "id":"ticket-and-display",
+      "heading":"The kitchen order ticket and KDS in restaurant kitchens do different jobs",
+      "paragraphs":[
+        "A kitchen order ticket (KOT) is the preparation record for items sent from the service team to the kitchen. It carries the information needed to make the food, such as item names, quantities, selected options, instructions and order context. A KOT can be printed on paper or represented as a digital ticket inside a kitchen workflow.",
+        "A kitchen display system (KDS) is the screen-based workspace that presents kitchen orders and supports the steps a kitchen team follows. In KDS in restaurant use, staff may see queues, route orders by station, check ticket details and mark work as started or ready, depending on the product. A KDS restaurant workflow gives staff a screen-based way to follow that preparation queue. Oracle's Simphony documentation describes a KDS as displaying order information on monitors instead of printing those orders on a kitchen printer, with status, timer and order detail views.",
+        "The terms are related, so teams sometimes use them as if they were alternatives. They describe different layers: the KOT is the preparation record; the KDS is one way to present and manage that record. A digital order card on a KDS still carries ticket information. A printed KOT can remain part of a setup that also uses kitchen screens."
+      ],
+      "sourceIds":["oracle-kds","restabee-kot","restabee-kds"]
+    },
+    {
+      "id":"workflow-differences",
+      "heading":"How the kitchen workflows differ",
+      "paragraphs":[
+        "With a print-first workflow, the POS sends a kitchen order ticket to a configured printer. The paper copy gives cooks a physical reference at the station. Staff can use a rail, tray or other local process to sequence work. The restaurant needs a suitable printer, paper supplies and a clear process for replacing a roll, handling a jam and routing a job if the device is unavailable.",
+        "With KDS in restaurant service, tickets arrive on a display. Depending on the system, staff can sort or filter the queue, view order age and change item or ticket status. The screen can keep current work visible without collecting paper slips, but the team must decide where displays sit, how they are powered and connected, and how staff interact with the workflow during service. A POS kitchen display also needs a clear plan for device or connection interruptions.",
+        "A print queue and KDS may coexist. A kitchen could use a screen for the expeditor and paper tickets at a station with a practical reason to keep a printed copy. Oracle's documentation describes configurable KDS displays and order devices, while RestaBee's published workflow describes both a digital queue and a print queue for configured kitchen routes. What is available depends on the POS, device configuration and the purchased modules.",
+        "Neither approach removes the need for a good ticket design. Staff still need to see the right item, quantity, service context and instructions. The system should make changes visible so the kitchen can review an amendment or cancellation rather than relying on a verbal message alone."
+      ],
+      "sourceIds":["oracle-kds","oracle-kds-setup","restabee-kot","restabee-kds"]
+    },
+    {
+      "id":"compare-setups",
+      "heading":"Printed KOT and restaurant KDS compared",
+      "paragraphs":["Compare how each setup handles work at your actual stations. A product demo should use the same order, change and completion steps in both configurations."],
+      "table":{
+        "caption":"Operational comparison of printed kitchen tickets and a KDS screen",
+        "headers":["Kitchen task","Printed KOT workflow","KDS workflow"],
+        "rows":[
+          {"rowHeader":"How staff receive work","column2":"Order details print at the configured station printer.","column3":"Order details appear in the configured display or station queue."},
+          {"rowHeader":"Physical setup","column2":"Requires a compatible printer, paper rolls and a print route.","column3":"Requires a compatible screen or device, mounting, power and the configured connection."},
+          {"rowHeader":"Progress visibility","column2":"Staff follow the kitchen's paper handling process; elapsed time may be visible on the slip.","column3":"The display may show queue order, age and status changes, depending on its features."},
+          {"rowHeader":"Working multiple stations","column2":"Needs clear printer routing and a process for collecting or coordinating station slips.","column3":"Can show station-specific queues; staff need a practical display and input layout at each station."},
+          {"rowHeader":"Changes after sending","column2":"The configured workflow may print an amendment or cancellation ticket.","column3":"The screen can show the affected order change for staff review or acknowledgement."},
+          {"rowHeader":"Consumables and upkeep","column2":"Uses thermal paper and needs printer cleaning and roll replacement.","column3":"Avoids ticket paper at the screen, while adding display hardware, cleaning and power/network needs."},
+          {"rowHeader":"Fallback planning","column2":"Requires spare paper, a printer recovery process and a backup route where supported.","column3":"Requires a plan for display, power or network interruption and the POS's supported recovery path."}
+        ]
+      },
+      "paragraphs_after":["These are workflow patterns, not universal product guarantees. Specific ticket status, backup routing, remote views and amendment handling vary across POS and KDS products."],
+      "sourceIds":["oracle-kds","oracle-kds-setup","square-kds","restabee-kot"]
+    },
+    {
+      "id":"printer-and-network",
+      "heading":"Check printer, screen and network requirements before buying",
+      "paragraphs":[
+        "For a printer-based KOT workflow, list each printer model, connection type and station. Ask the vendor to confirm compatibility, assignment rules, duplicate handling and what happens when a job cannot print. Include paper size and replacement access in the kitchen layout. For a busy line, position the printer so staff can read and collect tickets without crossing food-preparation paths.",
+        "For a restaurant KDS, confirm the supported screen or operating system, display orientation, touch or bump-bar input, mounting, power and connection needs. Check how the queue appears from the station's normal working distance. A screen that is technically supported but hard to see through steam, glare or staff movement will not help a line cook. Ask whether KDS in restaurant operations uses local or network services and how support handles a failure.",
+        "Ask what each setup does when internet or local connectivity changes. A cloud POS, printer and display can have different dependencies. Request a demonstration of order entry, ticket delivery, status updates, billing and recovery for the actual devices. Do not infer offline capability from the phrase ‘cloud POS’ or from another vendor's behavior.",
+        "For KDS in restaurant kitchens, choose a supported setup that puts clear ticket details where staff work and gives them a practical way to handle device or connection problems."
+      ],
+      "sourceIds":["oracle-kds-setup","oracle-kds-order-device","square-kds","restabee-kds"]
+    },
+    {
+      "id":"choose-a-workflow",
+      "heading":"Choose by station, order volume and team habits",
+      "paragraphs":[
+        "A compact kitchen with one preparation point may prefer a printer-first setup if staff already use a clear paper sequence and can keep tickets visible. A KDS may suit a station that handles a changing queue, needs staff to update readiness, or benefits from viewing order age and ticket details together. The decision depends on the kitchen layout and the functions included in the system.",
+        "A multi-station kitchen should map menu categories to actual preparation points. Decide whether each station needs its own print route, screen or a combination. Ask how a single table order is divided, how the expeditor checks that all items are ready, and how the team sees a change that affects only one station.",
+        "A hybrid setup can make sense when some stations benefit from a digital queue and other work areas need a paper reference. It adds equipment and training, so choose it only when the handoffs justify the extra setup. Name which station uses which output and who maintains that device.",
+        "In KDS in restaurant deployments, staff adoption matters as much as the display itself. Include cooks and expeditors in the walkthrough. They can flag unreadable text, awkward controls, placement issues or a ticket sequence that does not match how food is prepared. When choosing KDS in restaurant service, evaluate station placement, the handoff and the screen together."
+      ],
+      "sourceIds":["oracle-kds","square-kds","restabee-kds"]
+    },
+    {
+      "id":"decision-checklist",
+      "heading":"KOT vs KDS: a decision checklist",
+      "paragraphs":["Before choosing a kitchen order ticket printer, restaurant KDS or hybrid workflow, ask the POS provider to demonstrate these points:"],
+      "checklist":[
+        {"item":"Ticket content","detail":"Can staff read the item, quantity, selected options, kitchen note, order type and table or pickup context at the station?"},
+        {"item":"Station routing","detail":"Can each menu category reach the preparation station that owns the work? What does the expeditor see?"},
+        {"item":"Amendments","detail":"How does a change or cancellation reach the kitchen after the original ticket has been printed or displayed?"},
+        {"item":"Completion","detail":"Can staff record a ready state or partial quantity? Does the rest of the team see the same update?"},
+        {"item":"Equipment and support","detail":"Which printer, display, mount, operating system and network are supported? Who installs and supports them?"},
+        {"item":"Failure and fallback","detail":"What happens if a printer, screen, power source or connection fails, and which recovery steps are documented?"}
+      ],
+      "paragraphs_after":["A KOT and a KDS can be parts of one kitchen process. Compare the ticket information, device requirements and status workflow you will actually use, then confirm the price and support for each part."],
+      "sourceIds":["oracle-kds","oracle-kds-setup","restabee-kot","restabee-kds"]
+    }
+  ],
+  "faqs":[
+    {"question":"How is KDS used in restaurant kitchens?","answer":"KDS in restaurant kitchens displays order information to a preparation area. Depending on the system, staff can sort or filter tickets, view details and update preparation progress."},
+    {"question":"When does KDS in restaurant kitchens make sense?","answer":"A KDS can suit stations that need a shared digital queue, visible ticket details or progress updates. The right setup depends on the product, supported devices and the kitchen's work pattern."},
+    {"question":"What is the difference between a KOT and a KDS?","answer":"A KOT is the kitchen preparation record for an order. A KDS is the screen-based system that displays kitchen orders and may let staff manage queues and progress. A KOT can be printed or shown digitally."},
+    {"question":"Does a KDS replace a kitchen order ticket?","answer":"A KDS can replace paper printing at a configured station, but the order still has ticket information that tells the kitchen what to prepare. Some restaurants use screens and printed tickets together."},
+    {"question":"Can a restaurant use both printed KOTs and KDS?","answer":"Yes, if the POS supports both and the routes are configured for the kitchen. Decide which stations use each output and how the team handles changes and order completion."},
+    {"question":"Does every KDS work without internet?","answer":"No universal offline behavior should be assumed. Ask the provider to demonstrate the exact connection and recovery behavior for each POS, printer and display in your proposed setup."},
+    {"question":"What equipment does a KDS need?","answer":"A KDS needs compatible display hardware and the configured software or controller. Mounting, power, operating system and network requirements vary by provider; confirm them before purchasing."}
+  ],
+  "relatedLinks":[
+    {"title":"Kitchen Display System","href":"/features/kitchen-display-system/","description":"See how RestaBee routes items to kitchen stations and tracks readiness in the display queue."},
+    {"title":"Kitchen order ticket management","href":"/features/kot-management/","description":"Explore ticket details, station routes, amendments and the print queue."},
+    {"title":"What is a KOT in a restaurant?","href":"/blog/what-is-kot-in-restaurant/","description":"Read the focused guide to kitchen order ticket fields and service flow."}
+  ],
+  "sources":[
+    {"id":"oracle-kds","title":"Oracle Simphony: KDS Basics","url":"https://docs.oracle.com/en/industries/food-beverage/simphony/19.5/kdscu/c_kds_basics.htm","accessedDate":"2026-11-29"},
+    {"id":"oracle-kds-setup","title":"Oracle Simphony: Configure KDS Display","url":"https://docs.oracle.com/en/industries/food-beverage/simphony-essentials/sslcg/t_emc_kds_display.htm","accessedDate":"2026-11-29"},
+    {"id":"oracle-kds-order-device","title":"Oracle Simphony: Configure KDS Order Device","url":"https://docs.oracle.com/en/industries/food-beverage/simphony-essentials/sslcg/t_emc_kds_order_device.htm","accessedDate":"2026-11-29"},
+    {"id":"square-kds","title":"Square: Kitchen Display System","url":"https://squareup.com/us/en/point-of-sale/restaurants/kitchen-display-system","accessedDate":"2026-11-29"},
+    {"id":"restabee-kot","title":"RestaBee: Kitchen order ticket system","url":"https://restabee.com/features/kot-management/","accessedDate":"2026-11-29"},
+    {"id":"restabee-kds","title":"RestaBee: Kitchen display system","url":"https://restabee.com/features/kitchen-display-system/","accessedDate":"2026-11-29"}
+  ]
+}

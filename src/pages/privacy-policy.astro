@@ -29,10 +29,10 @@ const schema = {
       <h1>{copy.heroTitle}</h1>
       <p class="privacy-date">{copy.effectiveDate}</p>
       <p class="privacy-intro">{copy.intro}</p>
-      <div class="privacy-entity"><strong>{copy.companyName}</strong><span>{copy.companyAddress}</span><p>{copy.requestText} <a href={`mailto:${copy.privacyEmail}`}>{copy.privacyEmail}</a>.</p></div>
+      <div class="privacy-entity"><strong>{copy.companyName}</strong><span>{copy.companyAddress}</span><p>{copy.requestText} <!--email_off--><a href={`mailto:${copy.privacyEmail}`}>{copy.privacyEmail}</a><!--/email_off-->.</p></div>
     </header>
     <div class="privacy-content container">
-      <aside class="privacy-request" aria-label="Privacy requests"><h2>{copy.closingTitle}</h2><p>{copy.closingText}</p><a href={`mailto:${copy.privacyEmail}`}>{copy.closingEmailLabel}</a></aside>
+      <aside class="privacy-request" aria-label="Privacy requests"><h2>{copy.closingTitle}</h2><p>{copy.closingText}</p><!--email_off--><a href={`mailto:${copy.privacyEmail}`}>{copy.closingEmailLabel}</a><!--/email_off--></aside>
       <div class="privacy-sections">{privacySections.map((section, index) => <section aria-labelledby={`privacy-section-${index}`}><h2 id={`privacy-section-${index}`}>{section.title}</h2>{section.paragraphs.map(paragraph => <p>{paragraph}</p>)}</section>)}
         <p class="privacy-guidance">{copy.requestGuidance}</p>
       </div>

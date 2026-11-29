@@ -37,9 +37,9 @@
     "faqDescription": "Choose the channel that suits your question. The team can route product, pricing and account enquiries from there."
   },
   "faqs": [
-    { "question": "What is the RestaBee phone number?", "answer": "Call +91 8960915050 for product, pricing or account questions. You can also email hello@restabee.com." },
+    { "question": "What is the RestaBee phone number?", "answer": "Call +91 8960915050 for product, pricing or account questions. You can also write to the contact email listed above." },
     { "question": "How do I book a RestaBee demo?", "answer": "Use the demo form to share your contact details, restaurant, city and outlet count. The team can then arrange a walkthrough around your service needs." },
-    { "question": "How do I contact RestaBee support?", "answer": "Email hello@restabee.com or call +91 8960915050. Include the restaurant name and a short description of the question so the team can route it." },
+    { "question": "How do I contact RestaBee support?", "answer": "Use the contact email listed above or call +91 8960915050. Include the restaurant name and a short description of the question so the team can route it." },
     { "question": "Where is RestaBee based?", "answer": "RestaBee is owned by Cloudemy Digital Technologies Pvt. Ltd., whose registered office is in Jankipuram, Lucknow, Uttar Pradesh." }
   ]
 }
