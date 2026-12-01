@@ -1,0 +1,161 @@
+{
+  "slug": "restaurant-gst-bill-format",
+  "seo": {
+    "title": "Restaurant Invoices: GST Bill Format and Fields | RestaBee",
+    "description": "Review a restaurant invoice layout, GST tax invoice fields, bill of supply differences, discount handling and checks for thermal bills and B2B receipts.",
+    "canonical": "https://restabee.com/blog/restaurant-gst-bill-format/",
+    "keywords": [
+      "restaurant invoices",
+      "restaurant bill format",
+      "gst bill format restaurant",
+      "restaurant invoice software",
+      "gst invoice software"
+    ]
+  },
+  "title": "Restaurant Invoices: A Practical GST Bill Format Guide",
+  "subtitle": "Use this field-by-field guide to review a restaurant tax invoice, understand when a bill of supply applies and prepare clear print layouts for guests and business customers.",
+  "publishDate": "2026-12-01",
+  "updatedDate": "2026-12-01",
+  "author": {
+    "name": "RestaBee Editorial Team",
+    "role": "Restaurant Operations & Technology"
+  },
+  "category": "Billing & tax",
+  "readTime": "8 min read",
+  "featured": false,
+  "excerpt": "A field-by-field restaurant invoice guide covering tax invoices, bills of supply, item lines, discounts, FSSAI numbers and print checks.",
+  "tableOfContents": [
+    { "id": "invoice-layout", "title": "A restaurant invoice layout" },
+    { "id": "invoice-fields", "title": "Fields to check before printing" },
+    { "id": "tax-invoice-or-bill-of-supply", "title": "Tax invoice or bill of supply" },
+    { "id": "tax-lines-and-discounts", "title": "Tax lines, discounts and totals" },
+    { "id": "b2b-and-thermal-bills", "title": "B2B details and thermal receipts" },
+    { "id": "invoice-review-checklist", "title": "A pre-service invoice checklist" }
+  ],
+  "sections": [
+    {
+      "id": "invoice-layout",
+      "heading": "A restaurant invoice layout starts with the transaction type",
+      "paragraphs": [
+        "Restaurant invoices help guests understand what was ordered, how the payable amount was formed and which business issued the bill. A useful layout begins with the correct document title, then identifies the restaurant, the transaction and its item lines. Tax and total fields follow the rules that apply to the outlet's registration and supply. Across service types, restaurant invoices should carry the same approved supplier identity and a predictable bill reference.",
+        "The example below is a structure to review with your accountant. Square brackets mark details that must come from the restaurant's records or configured tax profile. It contains no assumed GST rate or calculated tax amount. Use your own registration details and approved tax setup before issuing live restaurant invoices."
+      ],
+      "table": {
+        "caption": "Sample restaurant bill format with placeholders for the restaurant to verify",
+        "headers": ["Bill area", "Example field", "What to verify", "Source"],
+        "rows": [
+          { "rowHeader": "Document title", "column2": "Tax Invoice or Bill of Supply", "column3": "Choose the document allowed for the outlet's status.", "column4": "CBIC invoice rules" },
+          { "rowHeader": "Supplier", "column2": "[Registered restaurant name, address, GSTIN]", "column3": "Match the registration record for the supplying outlet.", "column4": "CGST Rule 46" },
+          { "rowHeader": "Bill reference", "column2": "[Serial number] · [Issue date]", "column3": "Use the approved sequence and financial-year process.", "column4": "CGST Rule 46" },
+          { "rowHeader": "Order context", "column2": "[Dine-in / takeaway / delivery] · [Table or order reference]", "column3": "Use the context your service workflow records.", "column4": "Restaurant workflow" },
+          { "rowHeader": "Item lines", "column2": "[Item] · [Quantity] · [Price] · [Amount]", "column3": "Compare each line with the approved order and menu.", "column4": "CGST Rule 46" },
+          { "rowHeader": "Service code and recipient", "column2": "[Accounting code, recipient details when applicable]", "column3": "Include the prescribed details that apply to the recipient and supply.", "column4": "CGST Rule 46" },
+          { "rowHeader": "Tax summary", "column2": "[Taxable value] · [Applicable tax components]", "column3": "Use the tax profile confirmed for the supply.", "column4": "CBIC rate and invoice rules" },
+          { "rowHeader": "Food licence detail", "column2": "[14-digit FSSAI licence or registration number]", "column3": "Check the number against the outlet's current record.", "column4": "FSSAI order" },
+          { "rowHeader": "Amount due", "column2": "[Bill total] · [Payment status or method]", "column3": "Reconcile the total with the issued bill and collection.", "column4": "Restaurant workflow" }
+        ]
+      },
+      "paragraphs_after": [
+        "This format gives the restaurant a practical review sheet. It does not replace the prescribed particulars for a particular transaction. Requirements can differ by document type, registration, supply and recipient, so have a CA review the final bill format and tax configuration before using it."
+      ],
+      "sourceIds": ["cbic-invoice", "cbic-rates", "fssai-bill-number"]
+    },
+    {
+      "id": "invoice-fields",
+      "heading": "Fields to check in restaurant invoices before printing",
+      "paragraphs": [
+        "Rule 46 of the CGST Rules lists particulars for a tax invoice. For a restaurant, review the supplier's name, address and GSTIN; a consecutive invoice number unique for the financial year; and the issue date. The remaining fields depend on the transaction and include recipient particulars where required, the accounting code for services, the description and value of the supply, applicable tax rate and amount, and any place-of-supply or reverse-charge details that apply. Review restaurant invoices as both guest records and tax documents, with the correct fields visible for the particular transaction.",
+        "A restaurant invoice should also match the order that staff actually accepted. Check item names, quantities, variants, add-ons, discounts and order context against the bill before closing it. A short label that staff understand is useful, while the guest-facing line should still identify what they bought. Keep the bill number and date easy to find when a customer calls about a transaction later.",
+        "FSSAI has directed food businesses to show the 14-digit licence or registration number on cash receipts, invoices, cash memos and bills. Add the correct outlet's number to the bill configuration, then inspect the printed or digital output. A head-office licence number should not be copied across outlets without checking the relevant registration records."
+      ],
+      "checklist": [
+        { "item": "Supplier identity", "detail": "Verify the registered name, outlet address and GSTIN used for the transaction." },
+        { "item": "Bill sequence", "detail": "Confirm the unique serial number and issue date are present and readable." },
+        { "item": "Order lines", "detail": "Match item description, quantity, price, discount and total to the approved order." },
+        { "item": "Tax setup", "detail": "Ask the CA to confirm the document type, tax treatment and fields for the outlet." },
+        { "item": "FSSAI number", "detail": "Check that the bill displays the correct 14-digit outlet licence or registration number." }
+      ],
+      "sourceIds": ["cbic-invoice", "fssai-bill-number"]
+    },
+    {
+      "id": "tax-invoice-or-bill-of-supply",
+      "heading": "A tax invoice and a bill of supply serve different GST positions",
+      "paragraphs": [
+        "The document title is a required part of a GST bill format, and the selected wording depends on the supplier's GST position. A registered supplier making a taxable supply generally issues a tax invoice. A supplier that is exempt from issuing a tax invoice under the relevant provisions, including a registered person paying tax under the composition scheme, issues a bill of supply. A bill of supply does not collect GST from the recipient. Restaurant invoices should use the document type that matches the outlet's registered position.",
+        "The CBIC composition rules require the specified composition declaration at the top of a bill of supply issued by a composition taxpayer. The title, declarations and tax lines need to agree. A restaurant should not copy a tax invoice layout and simply hide one tax amount when its registration requires a different document.",
+        "The right setup depends on the restaurant's facts. A hotel restaurant, a standalone restaurant, a composition taxpayer and an outlet with mixed supplies can have different tax questions. Keep the selected document type linked to the registration and tax profile approved for that outlet, and review changes with the CA responsible for its returns."
+      ],
+      "table": {
+        "caption": "Questions to resolve when choosing a restaurant GST bill format",
+        "headers": ["Review point", "Tax invoice", "Bill of supply"],
+        "rows": [
+          { "rowHeader": "Document title", "column2": "Tax Invoice", "column3": "Bill of Supply" },
+          { "rowHeader": "Tax collection", "column2": "Show tax only as permitted for the supply and registration.", "column3": "A composition taxpayer cannot collect tax from the recipient." },
+          { "rowHeader": "Composition declaration", "column2": "Not the composition declaration format.", "column3": "Print the declaration required by the composition rules when applicable." },
+          { "rowHeader": "Fields and numbering", "column2": "Follow Rule 46 and applicable conditions.", "column3": "Follow Rule 49 and conditions that also apply from Rule 46." }
+        ]
+      },
+      "sourceIds": ["cbic-invoice", "cbic-bill-supply", "cbic-composition"]
+    },
+    {
+      "id": "tax-lines-and-discounts",
+      "heading": "Show tax lines, discounts and totals in a way staff can reconcile",
+      "paragraphs": [
+        "A restaurant bill format should make its arithmetic readable. Keep item values, discounts, taxable value, tax components and final amount in a clear sequence. Whether a restaurant bill should display CGST and SGST, UTGST or IGST depends on the type and place of supply and the applicable tax treatment. For restaurant invoices, do not hard-code a split into a generic template without confirming that it fits the restaurant's registration and transaction.",
+        "The current CBIC rate table lists restaurant service other than at specified premises at 5%, split as 2.5% CGST and 2.5% SGST, subject to the stated condition on input tax credit. It lists restaurant service at specified premises at 18%. These classifications and conditions determine which rate applies, so the figures are context for a CA review, not a universal restaurant tax setting. Have the CA verify the outlet's classification before publishing the final example or configuring live restaurant invoices.",
+        "Discount treatment also has conditions. Section 15 of the CGST Act describes when a discount can be excluded from the value of supply, including a discount recorded on the invoice before or at the time of supply. Later discounts have additional conditions. The billing setup should capture the discount clearly and apply the configuration approved by the restaurant's tax adviser. Before service, ask the CA to compare the restaurant GST bill format with an actual configured profile, checking both the tax lines and the calculation.",
+        "If the restaurant offers multiple tax profiles for menu items, ask how staff confirm the profile on a menu item and how the bill groups tax amounts. Compare an issued test bill with the approved configuration and accounting reports. A legible summary helps the cashier answer a question and helps the accountant trace the transaction later."
+      ],
+      "sourceIds": ["cbic-rates", "cbic-discounts"]
+    },
+    {
+      "id": "b2b-and-thermal-bills",
+      "heading": "Prepare B2B receipts and thermal bills for the way guests use them",
+      "paragraphs": [
+        "A business customer may ask for a tax invoice with its legal name, address and GSTIN. Capture those details against the transaction using the process the restaurant has approved. Check spelling and the GSTIN before issuing the bill, because a customer may use the document for its own records. Avoid copying an old customer's information into a new order. Business customers may retain restaurant invoices for their own records, so make the recipient details easy to review before issue.",
+        "Thermal slips have limited width, so prioritize the information the guest and staff need to read: restaurant identity, bill number, date, item lines, applicable tax summary, total and payment detail. Print a sample on each receipt printer and check that long item names, quantities and tax lines do not wrap into each other. If the restaurant sends a digital copy too, compare both versions for the same transaction details.",
+        "Restaurant invoice software should generate its bill from the recorded order and tax configuration. A separate template can be useful for training or review, but it should not create a second financial record that differs from the system where the sale was issued. Link the invoice to the order and collection record so the team can trace the transaction from service to close."
+      ],
+      "sourceIds": ["cbic-invoice", "fssai-bill-number"]
+    },
+    {
+      "id": "invoice-review-checklist",
+      "heading": "Use this pre-service checklist to review GST invoice software",
+      "paragraphs": [
+        "Before using a new bill layout in service, run a controlled review with the restaurant's actual outlet profile. The steps below help an owner, cashier and accountant check the document together. Keep the test on a training or non-production setup where available, and confirm how the software prevents a test transaction from being mistaken for a sale. Save one approved sample of restaurant invoices with the outlet's setup notes for the next review."
+      ],
+      "checklist": [
+        { "item": "Confirm the outlet profile", "detail": "Check the registered supplier name, address, GSTIN, FSSAI number and approved document type." },
+        { "item": "Use a representative order", "detail": "Include an item, a choice or variant, a discount if used, and the service type the outlet handles." },
+        { "item": "Review the tax calculation", "detail": "Have the CA compare the configured item profiles and tax lines with the outlet's approved treatment." },
+        { "item": "Print on the installed hardware", "detail": "Check a thermal slip and any digital bill at their actual display and print sizes." },
+        { "item": "Trace the transaction", "detail": "Follow the order number through bill issue, payment record and the report used at close." }
+      ],
+      "paragraphs_after": [
+        "RestaBee's restaurant billing software page explains its bill preparation, tax profile and payment workflows. The restaurant should validate the tax details for its own registration before configuring live invoices."
+      ],
+      "sourceIds": ["restabee-billing", "cbic-invoice", "cbic-rates"]
+    }
+  ],
+  "faqs": [
+    { "question": "What should a restaurant invoice include?", "answer": "A tax invoice must include the particulars required by Rule 46 for the transaction, such as supplier details, a unique serial number, issue date, description and value of the supply, and applicable tax details. FSSAI separately requires its 14-digit licence or registration number on food-business bills. Ask a CA to confirm the fields for your outlet." },
+    { "question": "What is the difference between a restaurant tax invoice and a bill of supply?", "answer": "A registered supplier generally issues a tax invoice for a taxable supply. A bill of supply applies in situations set out by GST rules, including a composition taxpayer. A composition taxpayer cannot collect GST from the customer and must use the declaration required by the composition rules." },
+    { "question": "Does every restaurant bill show the same CGST and SGST split?", "answer": "No. The tax treatment depends on the supply and the restaurant's registration and circumstances. Use the applicable tax profile confirmed by the restaurant's CA rather than copying a generic rate into the bill format." },
+    { "question": "Does a restaurant GST bill format need the customer's GSTIN?", "answer": "Recipient details depend on the transaction and applicable invoice rules. For a business customer requesting an invoice, collect and verify its registered details through the restaurant's approved process." },
+    { "question": "Can restaurant invoice software print on a thermal receipt printer?", "answer": "The software and printer setup must support the restaurant's chosen hardware. Print a test bill on each installed printer and check that item lines, tax summary, bill number and total remain readable." }
+  ],
+  "relatedLinks": [
+    { "title": "Restaurant GST billing", "href": "/features/restaurant-gst-billing/", "description": "Review RestaBee's supported restaurant GST billing workflow and tax profile controls." },
+    { "title": "Restaurant billing software", "href": "/features/restaurant-billing-software/", "description": "See how orders, bills, payment collection and split checks fit into the restaurant POS." },
+    { "title": "Split billing guide", "href": "/features/split-billing/", "description": "Explore item-wise bill splits and separate payment tenders." }
+  ],
+  "sources": [
+    { "id": "cbic-invoice", "title": "CBIC: Tax Invoice Rules", "url": "https://cbic-gst.gov.in/gst-invoice-rules.html", "accessedDate": "2026-12-01" },
+    { "id": "cbic-bill-supply", "title": "CBIC: Tax Invoice, Credit and Debit Notes", "url": "https://cbic-gst.gov.in/gst-invoice-rules.html", "accessedDate": "2026-12-01" },
+    { "id": "cbic-composition", "title": "CBIC: Composition Rules", "url": "https://cbic-gst.gov.in/composition-rules.html", "accessedDate": "2026-12-01" },
+    { "id": "cbic-rates", "title": "CBIC: GST Rates for Goods and Services", "url": "https://cbic-gst.gov.in/hindi/gst-goods-services-rates.html", "accessedDate": "2026-12-01" },
+    { "id": "cbic-discounts", "title": "CBIC: CGST Act, Section 15 on Value of Supply", "url": "https://cbic-gst.gov.in/hindi/CGST-bill-e.html", "accessedDate": "2026-12-01" },
+    { "id": "fssai-bill-number", "title": "FSSAI: Licence or Registration Number on Bills", "url": "https://www.fssai.gov.in/upload/advisories/2021/06/60c08b4456ef1Order_License_Registration_Mandating_09_08_2021.pdf", "accessedDate": "2026-12-01" },
+    { "id": "restabee-billing", "title": "RestaBee: Restaurant Billing Software", "url": "https://restabee.com/features/restaurant-billing-software/", "accessedDate": "2026-12-01" }
+  ]
+}

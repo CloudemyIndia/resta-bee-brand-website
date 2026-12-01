@@ -1,0 +1,154 @@
+{
+  "slug": "how-to-switch-restaurant-pos",
+  "seo": {
+    "title": "Restaurant POS Migration: A Practical Switch Plan | RestaBee",
+    "description": "Plan a restaurant POS migration with a record inventory, menu mapping, device tests, staff rehearsal, cutover checks and an agreed rollback point.",
+    "canonical": "https://restabee.com/blog/how-to-switch-restaurant-pos/",
+    "keywords": [
+      "restaurant pos migration",
+      "changing restaurant pos",
+      "restaurant pos software",
+      "restaurant software"
+    ]
+  },
+  "title": "Restaurant POS Migration: A Practical Plan for Switching Systems",
+  "subtitle": "Move the restaurant's workflows in a controlled sequence. Inventory what must be retained, rebuild and check the menu, rehearse a full service, then review the first close before retiring the old records.",
+  "publishDate": "2026-12-01",
+  "updatedDate": "2026-12-01",
+  "author": {
+    "name": "RestaBee Editorial Team",
+    "role": "Restaurant Operations & Technology"
+  },
+  "category": "Restaurant operations",
+  "readTime": "9 min read",
+  "featured": false,
+  "excerpt": "A restaurant POS migration checklist covering current-system records, menus, staff access, hardware, practice service, cutover and first-week reconciliation.",
+  "tableOfContents": [
+    { "id": "treat-the-switch-as-a-project", "title": "Treat the switch as a project" },
+    { "id": "inventory-the-current-setup", "title": "Inventory the current setup" },
+    { "id": "map-records-and-workflows", "title": "Map records and service workflows" },
+    { "id": "test-devices-and-printers", "title": "Test devices, printers and kitchen routes" },
+    { "id": "rehearse-the-change", "title": "Rehearse before cutover" },
+    { "id": "first-week-review", "title": "Review the first week" }
+  ],
+  "sections": [
+    {
+      "id": "treat-the-switch-as-a-project",
+      "heading": "Treat a restaurant POS migration as an operations project",
+      "paragraphs": [
+        "A restaurant POS migration touches more than the counter terminal. It changes how a team enters orders, sends work to preparation stations, prepares bills, records payments and reviews a shift. The switch can also affect historical records, connected devices and staff permissions. Give each workstream an owner and a date, then agree what must pass before the new system takes live orders. Put these decisions in the migration plan so staff and providers use the same launch checklist.",
+        "Start by reading the current contract and checking the renewal date, notice period, hardware ownership and data-access terms. Ask the outgoing provider how to export each record, in what format and when access ends. Ask the new provider what it can import, what has to be configured again and which devices it supports. Keep written answers beside the migration plan.",
+        "A restaurant POS migration works best when the target process is clear before setup begins. Write down the current service flow and the changes the restaurant wants. That helps the team separate useful records from old settings that should be corrected instead of copied."
+      ],
+      "callout": {
+        "title": "Set a launch decision before the launch date",
+        "text": "Name the person who can pause the cutover. Agree which failures stop launch, who fixes each one and how the team returns to its previous workflow if a critical task cannot be completed."
+      },
+      "sourceIds": ["maple-migration", "trellis-migration"]
+    },
+    {
+      "id": "inventory-the-current-setup",
+      "heading": "Inventory the current restaurant software and records",
+      "paragraphs": [
+        "Before changing restaurant POS software, make a complete list of the setup in use. Ask managers, cashiers and kitchen staff what they rely on each day. The day-to-day workaround may not appear in the configuration document, yet the team may depend on it during a busy service.",
+        "Separate records into three groups: information to migrate, information to keep in a secure archive and settings to rebuild. Confirm ownership and export access for each record. A vendor's export may be split across reports or omit fields, so open the files and check them before the old account closes. Store exports securely and limit access to people who need them.",
+        "Include any open business that needs an owner on the switch date. Examples include unpaid checks, customer balances, pending refunds, gift card balances, scheduled orders and recently changed menu prices. Decide how the team will resolve each item and how it will verify a transferred balance. Never treat a name appearing in a new system as proof that its history or balance moved correctly."
+      ],
+      "table": {
+        "caption": "Restaurant POS migration inventory and the question to resolve",
+        "headers": ["Area", "Examples to list", "Question to answer"],
+        "rows": [
+          { "rowHeader": "Menu", "column2": "Items, categories, variants, modifiers, prices and availability", "column3": "Which approved version becomes the new menu reference?" },
+          { "rowHeader": "People", "column2": "Users, roles, outlet access and approval permissions", "column3": "Who should keep each access level after the change?" },
+          { "rowHeader": "Transactions", "column2": "Sales, bills, refunds, voids and payment reports", "column3": "What must migrate, and what should stay accessible in an archive?" },
+          { "rowHeader": "Open balances", "column2": "Unpaid checks, gift cards, customer credit and pending refunds", "column3": "Who verifies the amount and owns any difference?" },
+          { "rowHeader": "Equipment", "column2": "Terminals, printers, drawers, displays, network and power", "column3": "What is compatible, returned, replaced or reconfigured?" },
+          { "rowHeader": "Connected services", "column2": "Ordering, delivery, loyalty, accounting or other connected tools", "column3": "Which service needs a new connection or a separate test?" }
+        ]
+      },
+      "sourceIds": ["maple-migration", "trellis-migration", "fleksa-migration"]
+    },
+    {
+      "id": "map-records-and-workflows",
+      "heading": "Map the menu, roles and service workflows before setup",
+      "paragraphs": [
+        "Use an approved menu as the comparison copy. Check item names, categories, portions, required choices, add-ons, prices, tax profiles and kitchen destinations. A menu export may contain item names and prices while leaving out important relationships such as which choice is required or where an item prints. Record those differences and decide which source value is correct before entering it in the new POS.",
+        "Next, list the tasks each role completes. A server may start a table order and send it to the kitchen. A cashier may collect payment and print a bill. A manager may approve a discount, refund or shift close. For each task, write down who can perform it, what confirmation they see and what record is created. Rebuild access around the restaurant's current responsibilities instead of giving every user the same permissions by default.",
+        "Check the order paths used by the restaurant: dine-in, takeaway, delivery or table QR requests. For a kitchen ticket, verify item routing, quantities, variants, special notes and amendments. For checkout, test the actual tax profile, permitted discounts, split bills and payment methods the restaurant accepts. This level of detail makes restaurant software comparisons concrete and gives the team a clear test plan."
+      ],
+      "checklist": [
+        { "item": "Approve the menu reference", "detail": "Choose the owner-approved item list, prices, tax settings, variants and availability for the new setup." },
+        { "item": "Assign access by role", "detail": "List the actions each job needs and the actions that should require a manager." },
+        { "item": "Map kitchen destinations", "detail": "Record which station receives each item and how the team sees a change after sending." },
+        { "item": "Define the bill flow", "detail": "Test the restaurant's real order types, bill splits, discounts and collection methods." }
+      ],
+      "paragraphs_after": [
+        "RestaBee's restaurant menu management page explains its central and outlet menu workflows. Its order management page describes dine-in, takeaway and delivery entry. Use those pages to prepare questions for a product walkthrough, then confirm the exact migration and setup services in the written proposal."
+      ],
+      "sourceIds": ["restabee-menu", "restabee-orders", "fleksa-migration"]
+    },
+    {
+      "id": "test-devices-and-printers",
+      "heading": "Test each device, printer and kitchen route in the actual venue",
+      "paragraphs": [
+        "Make a device map that names each terminal, tablet, printer, cash drawer and kitchen display, along with its location, model, connection and purpose. Ask the new provider to confirm compatibility and setup responsibilities in writing. A familiar connector or operating system does not by itself confirm that a specific printer model, driver or network route is supported.",
+        "Test at the station that uses the equipment. Place an order from every relevant POS device and watch where the kitchen ticket arrives. Check that the ticket is readable, contains the correct item and notes, and reaches the intended station. Print a guest bill and verify the layout on the installed receipt printer. Confirm the process for a paper jam, a disconnected printer or a display that stops receiving new work.",
+        "If the restaurant uses a connected channel or service, test it separately. A test should prove the full route from order placement to the POS, preparation point and final record. Confirm which external account, device or subscription is required, who owns the setup and how the team will notice a failed handoff."
+      ],
+      "checklist": [
+        { "item": "Order entry", "detail": "Enter a representative order on each device used during service." },
+        { "item": "Kitchen ticket", "detail": "Check item routing, table or order context, modifiers and an amended line." },
+        { "item": "Receipt", "detail": "Print and inspect the guest bill on each configured printer width and connection." },
+        { "item": "Recovery", "detail": "Rehearse the documented response for a printer, display, power or network interruption." },
+        { "item": "Close and reporting", "detail": "Run the shift tasks and compare the expected totals with the system's records." }
+      ],
+      "sourceIds": ["trellis-migration", "fleksa-migration"]
+    },
+    {
+      "id": "rehearse-the-change",
+      "heading": "Rehearse a full service before the POS cutover",
+      "paragraphs": [
+        "Run a practice shift with the staff who will use the system. Include an ordinary table order, a takeaway or delivery order, a menu choice, an item change, a kitchen handoff, a bill split and a closing task. Use a safe training setup or test transactions approved by the provider. Make sure practice payments cannot be confused with live payments.",
+        "Ask each role to complete its work without relying on the person who configured the system. Watch where the team pauses, which labels they misunderstand and which task requires an unexpected permission. Correct the setup or update the instructions, then repeat the affected scenario. A short task card can help staff remember a new sequence during the first few shifts.",
+        "Prepare the cutover plan around the restaurant's actual opening hours. Set the new menu and devices before the service window, assign an owner to each final check and decide when the old system stops accepting new orders. Avoid switching the system in the middle of open checks unless the two providers have documented and tested a safe process for them. A restaurant POS migration plan should state who talks to staff, who monitors the kitchen and who reconciles payments at close."
+      ],
+      "callout": {
+        "title": "Record a clear go or pause decision",
+        "text": "Proceed only after the restaurant has checked the menu, access, kitchen routing, bill output, payment recording and close process it depends on. Assign an owner and a recovery step to each unresolved item."
+      },
+      "sourceIds": ["maple-migration", "trellis-migration", "fleksa-migration"]
+    },
+    {
+      "id": "first-week-review",
+      "heading": "Review the first week and preserve access to old records",
+      "paragraphs": [
+        "The first service is the start of the review period. Compare orders, issued bills, payment totals, refunds, voids and shift reports with the restaurant's authorized records. Investigate mismatches while staff can still describe what happened. Keep a simple issue log with the transaction reference, the difference, the owner and the resolution.",
+        "Agree on an escalation route with the POS provider and name the restaurant manager who coordinates issues. Decide in advance which problem means the team should stop entering new orders, which can be handled with a documented workaround and what recovery path is available. Do not assume every provider has the same offline or rollback behavior. Ask for the steps that apply to the proposed hardware and service, then rehearse them before go-live.",
+        "Keep the old system's reports and exports in a secure archive for the period the restaurant needs. Confirm that the team can retrieve prior invoices, sales reports and customer records after the account closes. Check return dates for rented equipment and cancel or transfer any connected services that should no longer renew. Record the final access date and the person who owns the archive.",
+        "A careful restaurant POS migration gives the team a sequence to follow and a way to spot gaps early. For a vendor comparison, write down which migration tasks the provider will perform, which the restaurant must own and what each service costs. Close the restaurant POS migration only after the restaurant has reviewed access to old records, first-week reconciliations and unresolved issues. RestaBee publishes its Core scope and quoted options on the pricing page; ask for migration, data import and onboarding scope in writing rather than assuming they are included."
+      ],
+      "sourceIds": ["maple-migration", "trellis-migration", "restabee-pricing"]
+    }
+  ],
+  "faqs": [
+    { "question": "How long does a restaurant POS migration take?", "answer": "The schedule depends on outlet count, menu size, integrations, hardware, data access, contract terms and staff availability. Work backward from the current contract end date, then leave time for setup, testing, training and a rehearsal." },
+    { "question": "What data should a restaurant export before switching POS?", "answer": "List the records the restaurant needs, such as menu data, customer information, bills, sales and payment reports, refunds, gift card balances and open transactions. Confirm each export format and keep access to the old account until the restaurant has checked the files." },
+    { "question": "Can a restaurant switch POS systems without downtime?", "answer": "No plan can guarantee a disruption-free change for every venue. Reduce operational risk with a rehearsed cutover, tested devices, named decision owners and a recovery plan that matches the provider's documented behavior." },
+    { "question": "What should staff test before a new POS goes live?", "answer": "Practice the tasks they use: enter an order, send items to the kitchen, change an order, prepare and split a bill, record payment and close a shift. Test the actual printers and devices at their service stations." },
+    { "question": "Will my new restaurant POS software import all old records?", "answer": "Import support varies by provider and by data type. Ask for an exact list of supported records and fields, request a test import and agree how the restaurant will access records that stay in the old system." }
+  ],
+  "relatedLinks": [
+    { "title": "Restaurant POS pricing", "href": "/pricing/", "description": "Review the published single-outlet Core plan, optional add-ons and custom quote scope." },
+    { "title": "Restaurant order management", "href": "/features/restaurant-order-management/", "description": "See how dine-in, takeaway and delivery orders move through the restaurant POS." },
+    { "title": "Restaurant menu management", "href": "/features/restaurant-menu-management/", "description": "Review the central catalogue and outlet menu workflows to include in your migration checks." },
+    { "title": "Kitchen order ticket management", "href": "/features/kot-management/", "description": "Check how order details are routed to preparation stations." }
+  ],
+  "sources": [
+    { "id": "maple-migration", "title": "Maple: Switching Restaurant POS Systems", "url": "https://maple.inc/blog/switching-restaurant-pos", "accessedDate": "2026-12-01" },
+    { "id": "trellis-migration", "title": "Trellis: POS Migration Checklist", "url": "https://trellispos.com/resources/switching-pos-systems/", "accessedDate": "2026-12-01" },
+    { "id": "fleksa-migration", "title": "Fleksa: How to Switch POS Systems", "url": "https://fleksa.com/en/blog/how-to-switch-pos-systems-without-losing-a-service-day", "accessedDate": "2026-12-01" },
+    { "id": "restabee-menu", "title": "RestaBee: Restaurant Menu Management", "url": "https://restabee.com/features/restaurant-menu-management/", "accessedDate": "2026-12-01" },
+    { "id": "restabee-orders", "title": "RestaBee: Restaurant Order Management", "url": "https://restabee.com/features/restaurant-order-management/", "accessedDate": "2026-12-01" },
+    { "id": "restabee-pricing", "title": "RestaBee: Plans and Pricing", "url": "https://restabee.com/pricing/", "accessedDate": "2026-12-01" }
+  ]
+}

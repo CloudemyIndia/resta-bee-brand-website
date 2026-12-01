@@ -43,6 +43,9 @@ Use this guide to find the public product, feature and support pages. Product sc
 - [Best restaurant POS software in India](https://restabee.com/blog/best-restaurant-pos-software-india/): Dated comparison guide to vendor-published product scope, restaurant fit and pricing questions.
 - [KOT vs KDS in a restaurant](https://restabee.com/blog/kot-vs-kds/): Compare printed kitchen tickets, digital kitchen displays, device requirements and station workflows.
 - [Restaurant POS buying checklist](https://restabee.com/blog/restaurant-pos-buying-checklist/): Operational 10-point test framework before buying restaurant software.
+- [Restaurant GST bill format](https://restabee.com/blog/restaurant-gst-bill-format/): Review invoice fields, bill-of-supply differences, tax display and thermal receipt checks against official GST references.
+- [Restaurant POS migration](https://restabee.com/blog/how-to-switch-restaurant-pos/): Plan records, menu setup, devices, staff rehearsal, cutover and first-week reconciliation when changing POS systems.
+- [Restaurant menu management guide](https://restabee.com/blog/restaurant-menu-management-guide/): Set owners and review steps for menu items, variants, prices, tax profiles, availability and outlet publishing.
 
 ## Company and policies
 

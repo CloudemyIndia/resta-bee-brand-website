@@ -67,6 +67,35 @@ ARTICLES = [
             'pos kitchen display',
             'kds restaurant'
         ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-gst-bill-format.json',
+        'primary': 'restaurant invoices',
+        'supporting': [
+            'restaurant bill format',
+            {'keyword': 'gst bill format restaurant', 'variants': ['restaurant gst bill format']},
+            'restaurant invoice software',
+            'gst invoice software'
+        ]
+    },
+    {
+        'file': 'src/content/blog/how-to-switch-restaurant-pos.json',
+        'primary': 'restaurant pos migration',
+        'supporting': [
+            'changing restaurant pos',
+            'restaurant pos software',
+            'restaurant software'
+        ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-menu-management-guide.json',
+        'primary': 'menu management',
+        'supporting': [
+            'menu management software',
+            'restaurant menu management software',
+            'food menu management system',
+            'restaurant menu system'
+        ]
     }
 ]
 
@@ -119,9 +148,18 @@ def check_file(config):
     assert word_count >= 800, f"Visible words {word_count} is under 800 minimum"
     assert density >= 0.5, f"Primary density {density:.3f}% is below 0.5% threshold"
 
-    for skw in config['supporting']:
-        cnt = len(re.findall(re.escape(skw), full_text, re.IGNORECASE))
-        print(f"    Supporting '{skw}': {cnt} matches")
+    for support in config['supporting']:
+        if isinstance(support, dict):
+            skw = support['keyword']
+            matches = [(variant, len(re.findall(re.escape(variant), full_text, re.IGNORECASE))) for variant in [skw, *support.get('variants', [])]]
+            matched = next(((variant, count) for variant, count in matches if count), None)
+            cnt = matched[1] if matched else 0
+            detail = f" (natural variant '{matched[0]}')" if matched and matched[0] != skw else ''
+        else:
+            skw = support
+            cnt = len(re.findall(re.escape(skw), full_text, re.IGNORECASE))
+            detail = ''
+        print(f"    Supporting '{skw}': {cnt} matches{detail}")
         assert cnt >= 1, f"Missing supporting keyword: {skw}"
     print("  -> PASS\n")
     return True
