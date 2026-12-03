@@ -96,6 +96,37 @@ ARTICLES = [
             'food menu management system',
             'restaurant menu system'
         ]
+    },
+    {
+        'file': 'src/content/blog/free-vs-paid-restaurant-billing-software.json',
+        'primary': 'free restaurant billing software',
+        'supporting': [
+            'restaurant billing software free download',
+            'free restaurant pos software',
+            'restaurant billing software free',
+            'best free restaurant billing software'
+        ]
+    },
+    {
+        'file': 'src/content/blog/petpooja-alternative.json',
+        'primary': 'petpooja alternative',
+        'supporting': [
+            'petpooja software price',
+            'petpooja pos price',
+            'petpooja software',
+            'petpooja billing software price'
+        ]
+    },
+    {
+        'file': 'src/content/blog/qr-table-ordering-guide.json',
+        'primary': 'qr code restaurant menu',
+        'supporting': [
+            'restaurant qr code ordering system',
+            'qr code menu for restaurants',
+            'qr menu for restaurants',
+            'qr ordering',
+            'table ordering system'
+        ]
     }
 ]
 

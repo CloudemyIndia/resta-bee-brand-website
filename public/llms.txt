@@ -46,6 +46,9 @@ Use this guide to find the public product, feature and support pages. Product sc
 - [Restaurant GST bill format](https://restabee.com/blog/restaurant-gst-bill-format/): Review invoice fields, bill-of-supply differences, tax display and thermal receipt checks against official GST references.
 - [Restaurant POS migration](https://restabee.com/blog/how-to-switch-restaurant-pos/): Plan records, menu setup, devices, staff rehearsal, cutover and first-week reconciliation when changing POS systems.
 - [Restaurant menu management guide](https://restabee.com/blog/restaurant-menu-management-guide/): Set owners and review steps for menu items, variants, prices, tax profiles, availability and outlet publishing.
+- [Free restaurant billing software](https://restabee.com/blog/free-vs-paid-restaurant-billing-software/): Compare free plans, trials and paid options by eligibility limits, support, data access and total outlet cost.
+- [QR code restaurant menu guide](https://restabee.com/blog/qr-table-ordering-guide/): Distinguish menu browsing, table order requests and payment; review mobile usability, security, accessibility and kitchen handoff.
+- [Petpooja alternative guide](https://restabee.com/blog/petpooja-alternative/): Compare published product scope, plan modules, pricing caveats and demo questions using current vendor pages.
 
 ## Company and policies
 

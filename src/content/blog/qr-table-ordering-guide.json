@@ -1,0 +1,263 @@
+{
+  "slug": "qr-table-ordering-guide",
+  "seo": {
+    "title": "QR Code Restaurant Menu: Ordering, Setup & Access | RestaBee",
+    "description": "Plan a QR code restaurant menu that works at the table. Compare menu-only and ordering flows, mobile usability, security, kitchen handoff and rollout checks.",
+    "canonical": "https://restabee.com/blog/qr-table-ordering-guide/",
+    "keywords": [
+      "qr code restaurant menu",
+      "restaurant qr code ordering system",
+      "qr code menu for restaurants",
+      "qr menu for restaurants",
+      "qr ordering",
+      "table ordering system"
+    ]
+  },
+  "title": "QR Code Restaurant Menu: From Scan to a Clear Table Experience",
+  "subtitle": "Understand the difference between a menu link, an order request and payment, then plan a mobile-friendly, secure QR experience that fits your service style.",
+  "publishDate": "2026-12-03",
+  "updatedDate": "2026-12-03",
+  "author": {
+    "name": "RestaBee Editorial Team",
+    "role": "Restaurant Operations & Technology"
+  },
+  "category": "Restaurant technology guides",
+  "readTime": "10 min read",
+  "featured": false,
+  "excerpt": "A QR code can open a digital menu, start a table order or lead to a payment service. The restaurant's destination page and service workflow determine what happens after the scan.",
+  "tableOfContents": [
+    {
+      "id": "qr-menu-types",
+      "title": "Menu link, order request or payment?"
+    },
+    {
+      "id": "guest-experience",
+      "title": "Design the guest experience around the table"
+    },
+    {
+      "id": "order-workflow",
+      "title": "Connect a table order to the kitchen"
+    },
+    {
+      "id": "security",
+      "title": "Secure the code, link and guest data"
+    },
+    {
+      "id": "accessibility",
+      "title": "Make the menu usable for more guests"
+    },
+    {
+      "id": "setup-checklist",
+      "title": "Set up and test the QR menu"
+    },
+    {
+      "id": "measure-and-improve",
+      "title": "Review the experience after launch"
+    }
+  ],
+  "sections": [
+    {
+      "id": "qr-menu-types",
+      "heading": "A QR code restaurant menu can do more than one job",
+      "paragraphs": [
+        "A QR code opens a link. It might open a restaurant's digital menu, a menu PDF, a table-linked ordering page or a payment page. Ordering, POS handoff and payment happen when the destination connects to services built for those actions. A QR code restaurant menu may display information only; a connected service is needed to receive a table request.",
+        "Decide which experience the restaurant wants before printing table cards. A QR code menu for restaurants may only show categories, dishes, prices and dietary notes. A QR ordering system adds a way to submit items or a request. A payment link is another step and may use a separate provider. State those differences clearly on the sign and the page so guests know what they can complete on their phone."
+      ],
+      "table": {
+        "caption": "The destination determines what guests can do after scanning",
+        "headers": [
+          "Experience",
+          "Guest action",
+          "Restaurant setup to verify"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Menu view",
+            "column2": "Read menu details on a website or document.",
+            "column3": "Current prices, menu updates, readability, connection and printed alternative."
+          },
+          {
+            "rowHeader": "Table-linked request",
+            "column2": "Select items and submit an order request tied to a table.",
+            "column3": "Correct table identity, availability, review/acceptance step and order handoff."
+          },
+          {
+            "rowHeader": "Order and payment",
+            "column2": "Place an order and possibly pay through a supported checkout.",
+            "column3": "Payment provider, confirmation, refunds, order status, staff notification and reconciliation."
+          },
+          {
+            "rowHeader": "Information or promotion",
+            "column2": "Open hours, events, feedback or another restaurant page.",
+            "column3": "Accurate destination, privacy notices and a clear way back to the menu."
+          }
+        ]
+      }
+    },
+    {
+      "id": "guest-experience",
+      "heading": "Design the QR menu around how guests use a phone at the table",
+      "paragraphs": [
+        "A guest usually scans while seated, holding a phone in one hand and deciding what to order. The first screen should identify the restaurant and load the menu in a browser without requiring an app install or account for basic browsing. Keep category navigation visible, item names easy to scan and prices close to the item. Include the relevant size, spice, add-on and availability details before a guest commits to a choice. A well-organized QR code restaurant menu keeps categories, item names and prices easy to scan. A QR menu for restaurants should make the next action clear from the first screen.",
+        "Build the page for narrow screens and ordinary mobile data. A large fixed-width menu image or a multi-page PDF can make guests pinch and pan across a page designed for print. A structured web menu is easier to reflow, search and update. Test on a small phone, mid-size phone and tablet, with the browser zoomed in. Keep buttons and links separated, let guests return to the menu after viewing an item, and avoid losing a partly completed request when they navigate back. For a QR code restaurant menu, mobile speed and readable text matter more than a decorative landing screen.",
+        "A QR menu should support the restaurant's hospitality, not dictate it. Keep a simple path for guests who prefer a printed menu, need assistance, have no phone or do not want to scan. Train staff to explain the flow in one sentence and to take an order directly when that is easier for the guest."
+      ]
+    },
+    {
+      "id": "order-workflow",
+      "heading": "Connect a table order to the kitchen with a clear handoff",
+      "paragraphs": [
+        "A restaurant QR code ordering system needs a reliable connection between the guest's selections and the restaurant's order workflow. The request should preserve the table identifier, items, variants, quantity and guest notes. Staff should be able to tell whether it is new, reviewed, accepted or declined. If the restaurant uses separate preparation stations, accepted items need to reach the correct station with the details the kitchen team needs. When a QR code restaurant menu supports ordering, the order service should preserve table identity and item details.",
+        "Do not treat a scan as an order confirmation. The guest-facing page should explain whether the request is pending review, accepted or ready for collection. The POS or ordering system should return a clear status, and staff should have a way to resolve an unavailable item, duplicate request or network delay. If payment occurs in the same flow, check whether the order is accepted before the guest is charged and how refunds are handled when an item cannot be prepared.",
+        "For a kitchen order ticket (KOT) handoff, verify that a submitted request reaches the POS or order queue before a kitchen ticket is created. Check the table and order type, item options and notes on the ticket. Test a change after submission and confirm the kitchen sees the current instruction. A separate kitchen display system may add a digital queue, but the restaurant should confirm whether it is part of the selected service or a separately priced module."
+      ],
+      "checklist": [
+        {
+          "item": "Table identity",
+          "detail": "Scan codes from several tables and confirm each request is attached to the correct table and outlet."
+        },
+        {
+          "item": "Menu choices",
+          "detail": "Test portions, required choices, add-ons, sold-out items and special instructions."
+        },
+        {
+          "item": "Staff review",
+          "detail": "Confirm who accepts, declines or edits a request and how the guest sees the outcome."
+        },
+        {
+          "item": "Kitchen destination",
+          "detail": "Check the accepted order type, station, item details and notes on the KOT or KDS."
+        },
+        {
+          "item": "Payment and bill",
+          "detail": "Test whether payment is optional or required, how it maps to the bill and what happens after a declined item."
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "heading": "Secure the code, destination and information guests share",
+      "paragraphs": [
+        "A printed QR sticker can be covered or replaced, and a QR destination can lead somewhere other than the restaurant intends. The Canadian Centre for Cyber Security notes that malicious codes can imitate a legitimate destination, direct people to phishing sites or expose personal information. Use a domain controlled by the restaurant or its service provider, inspect the printed destination before distribution and check physical table signs regularly.",
+        "Keep the destination on HTTPS, minimize the information a guest must enter and explain why any personal details are requested. Do not request card information on a page that is not the restaurant's approved payment provider. If a code is damaged, an item is replaced or a table moves, update the destination or replace the physical sign through a controlled process. Staff should know how to report a suspicious sticker or unexpected redirect."
+      ],
+      "sourceIds": [
+        "cyber-centre-qr"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "heading": "Make a QR menu usable for more guests",
+      "paragraphs": [
+        "A phone-based menu can help some guests use larger text, screen magnification or speech tools, but the page must be built to work with them. Use HTML text instead of putting all menu content inside an image. Give links and buttons descriptive names, maintain readable contrast, support keyboard navigation and let text resize without clipping. W3C guidance for WCAG 2.2 includes a minimum target size of 24 by 24 CSS pixels or adequate spacing for many pointer targets; generous, consistently sized touch controls make a restaurant page easier to use. An accessible QR code restaurant menu keeps dish details in selectable text rather than embedding the information in an image.",
+        "Provide useful text alternatives for food images without making photos the only way to identify an item. Keep item names, prices and dietary details in text. Review allergen information with the restaurant's responsible food-safety owner rather than inferring it from a dish name. Offer a printed menu or staff assistance alongside the QR option. These choices help guests who cannot use a phone, have low vision, need a larger type size or simply prefer a physical menu."
+      ],
+      "sourceIds": [
+        "wcag-target-size",
+        "cyber-centre-qr"
+      ]
+    },
+    {
+      "id": "setup-checklist",
+      "heading": "Set up and test a QR menu before adding it to every table",
+      "paragraphs": [
+        "Start with a small pilot in one service area. Assign an owner for item names, prices, availability and any dietary details. Decide who updates the menu, who checks table codes and who responds when an order request is delayed. Record the approved domain, table mapping and fallback contact so the shift lead can correct a problem without guessing. Before publishing a QR code restaurant menu, scan each table sign and confirm its destination and table mapping."
+      ],
+      "checklist": [
+        {
+          "item": "Confirm the purpose",
+          "detail": "Choose menu browsing, order requests, payment or a clearly described combination."
+        },
+        {
+          "item": "Review the landing page",
+          "detail": "Check restaurant name, menu categories, prices, choices, availability and contact details."
+        },
+        {
+          "item": "Map the code",
+          "detail": "Scan each sample code and confirm the correct restaurant, outlet and table appear."
+        },
+        {
+          "item": "Test real devices",
+          "detail": "Check recent iPhone and Android browsers at common phone sizes, with mobile data and Wi-Fi."
+        },
+        {
+          "item": "Test the service flow",
+          "detail": "Submit a request, observe staff review, inspect the POS/KOT handoff and check the guest status."
+        },
+        {
+          "item": "Prepare a fallback",
+          "detail": "Keep a printed menu, staff-assisted ordering and a method to pause or replace a broken code."
+        },
+        {
+          "item": "Assign ongoing review",
+          "detail": "Set a schedule to check prices, item availability, code condition, links and privacy notices."
+        }
+      ]
+    },
+    {
+      "id": "measure-and-improve",
+      "heading": "Review the guest experience after launch",
+      "paragraphs": [
+        "Count scans, menu views, submitted requests, abandoned sessions and staff interventions only when the system provides reliable measurements and the restaurant has a clear reason to collect them. Compare scans with completed orders carefully: a scan is not a sale, and one guest may scan more than once. Ask staff which questions guests still ask and which items are difficult to find. Use those observations to improve category names, page load, item descriptions and table instructions.",
+        "Review the workflow during a busy period as well as a quiet test. Check for duplicate requests, missed notifications, out-of-stock items and a slow connection. Keep the first version small enough to understand, document changes and retest the full scan-to-service path when the menu or ordering provider changes. A QR menu works well when guests can choose how to interact and staff can see the next action. Review the QR code restaurant menu after every price or availability update."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between a QR menu and QR ordering?",
+      "answer": "A QR menu opens food and drink information. QR ordering adds a way for the guest to submit an item request; the restaurant's system determines how staff review, accept and prepare it. Payment may be a separate step."
+    },
+    {
+      "question": "Does every restaurant QR code restaurant menu support ordering?",
+      "answer": "No. The code only opens its destination. Some destinations display a menu; others connect to ordering or payment software. Scan the code and test the complete workflow before describing its capabilities to guests."
+    },
+    {
+      "question": "Should a QR code menu for restaurants be a PDF?",
+      "answer": "A PDF can be useful when it is easy to read on a phone, but a responsive web menu can reflow text, support search and make updates easier. Test the chosen format on small screens and with accessibility tools."
+    },
+    {
+      "question": "How can a restaurant protect table QR codes?",
+      "answer": "Use a controlled HTTPS destination, scan the printed code before placing it, inspect table signs during service, replace damaged codes through a defined process and tell staff how to report suspicious overlays."
+    },
+    {
+      "question": "Should restaurants remove printed menus when they add QR ordering?",
+      "answer": "That depends on the restaurant and its guests. Keep a staff-assisted or printed option available for people who cannot scan, do not have a device or prefer not to use a phone."
+    },
+    {
+      "question": "What should I test in a table ordering system?",
+      "answer": "Verify table mapping, item choices, availability, staff review, kitchen routing, bill and payment behavior, guest status, mobile usability and recovery when the network or code fails."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant POS buying checklist",
+      "href": "/blog/restaurant-pos-buying-checklist/",
+      "description": "Compare order intake, kitchen handoff and guest-facing workflows with the same test cases."
+    },
+    {
+      "title": "Restaurant table management",
+      "href": "/features/restaurant-table-management/",
+      "description": "See how table sections, states and service requests can be organized in a restaurant POS."
+    },
+    {
+      "title": "Kitchen order tickets",
+      "href": "/features/kot-management/",
+      "description": "Review the kitchen ticket details to test after an order is accepted."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cyber-centre-qr",
+      "title": "Canadian Centre for Cyber Security: Security considerations for QR codes",
+      "url": "https://www.cyber.gc.ca/sites/default/files/itsap00141-security-considerations-qr-codes-v2.pdf",
+      "accessedDate": "2026-12-03"
+    },
+    {
+      "id": "wcag-target-size",
+      "title": "W3C WAI: WCAG 2.2 Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum",
+      "accessedDate": "2026-12-03"
+    }
+  ]
+}
