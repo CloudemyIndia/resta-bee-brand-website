@@ -152,6 +152,18 @@ const pages = defineCollection({
       href: z.string().startsWith('/'),
       linkLabel: z.string(),
     })).optional(),
+    solutionWorkflowSteps: z.array(z.object({
+      title: z.string(),
+      description: z.string(),
+      href: z.string().startsWith('/'),
+      linkLabel: z.string(),
+    })).optional(),
+    solutionFitChecks: z.array(z.object({
+      title: z.string(),
+      description: z.string(),
+      href: z.string().startsWith('/'),
+      linkLabel: z.string(),
+    })).optional(),
     staffLists: z.object({
       roles: z.array(z.object({ title: z.string(), description: z.string() })),
       controls: z.array(z.object({ title: z.string(), description: z.string() })),
@@ -184,6 +196,9 @@ const pages = defineCollection({
     }
     if (page.pageId === 'solutions-index' && (!page.solutionDirectory || page.solutionDirectory.length < 1)) {
       ctx.addIssue({ code: 'custom', path: ['solutionDirectory'], message: 'Solutions directory requires at least one linked solution page.' });
+    }
+    if (page.pageId === 'solutions-index' && (!page.solutionWorkflowSteps || page.solutionWorkflowSteps.length < 4 || !page.solutionFitChecks || page.solutionFitChecks.length < 4)) {
+      ctx.addIssue({ code: 'custom', path: ['solutionWorkflowSteps'], message: 'Solutions directory requires a four-step workflow and four linked selection checks.' });
     }
     if (page.pageId === 'restaurant-staff-management' && (!page.staffLists || page.staffLists.roles.length < 4 || page.staffLists.controls.length < 3 || page.staffLists.faqs.length < 4)) {
       ctx.addIssue({ code: 'custom', path: ['staffLists'], message: 'Staff management page requires role, access-control and FAQ content.' });

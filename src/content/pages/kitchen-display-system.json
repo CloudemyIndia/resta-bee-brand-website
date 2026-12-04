@@ -2,7 +2,7 @@
   "pageId": "kitchen-display-system",
   "seo": {
     "title": "Kitchen Display System for Restaurants | RestaBee",
-    "description": "Kitchen display system for restaurant teams: route tickets by station, track item preparation and mark ready quantities. Explore RestaBee KDS.",
+    "description": "Kitchen display system for restaurant teams: route tickets by station, track preparation, review changes and mark ready quantities.",
     "canonical": "https://restabee.com/features/kitchen-display-system/",
     "keywords": [
       "kitchen display system",
@@ -80,12 +80,12 @@
     ]
   },
   "faqs": [
-    {"question":"What does a kitchen display system do?","answer":"A kitchen display system places incoming order items in a digital kitchen queue. Staff can view the assigned station, start preparation and update item readiness."},
-    {"question":"Can a kitchen display system for restaurant teams route tickets by station?","answer":"Yes. Menu items can be assigned to preparation stations. The kitchen queue can show all assigned stations or be filtered to a specific station."},
-    {"question":"Can staff mark only part of an item quantity ready?","answer":"Yes. Staff can record a partial ready quantity. The remaining quantity stays on the ticket until it is ready."},
-    {"question":"Can we keep printed kitchen tickets?","answer":"Yes. RestaBee includes a print queue alongside its kitchen display software. Printer setup depends on the chosen device and station configuration."},
-    {"question":"What happens when an order changes after it is sent?","answer":"The kitchen ticket marks the amendment or cancellation for acknowledgement. Staff can review the change before continuing with the ticket."},
-    {"question":"Does POS with kitchen display support item notes?","answer":"Kitchen tickets show item choices and notes entered with the order, alongside its station and quantity details."}
+    {"question":"What does a kitchen display system do?","answer":"A kitchen display system places incoming order items in a digital kitchen queue. Staff can see station and order context, start preparation, update ready quantities and review changes sent after a ticket reaches the kitchen. Each station gets a current view of its assigned work."},
+    {"question":"Can a kitchen display system for restaurant teams route tickets by station?","answer":"Yes. Assign menu items to the preparation stations responsible for them. Sent items appear in those station queues, and staff can review assigned stations together or filter the display to the station they handle. Test representative items at each outlet so the kitchen team can confirm routing matches its setup."},
+    {"question":"Can staff mark only part of an item quantity ready?","answer":"Yes. Staff can record a partial ready quantity when part of an item is prepared. The amount still waiting remains visible until the full quantity is ready, so the kitchen can communicate progress without treating the whole order as complete."},
+    {"question":"Can we keep printed kitchen tickets?","answer":"Yes. RestaBee includes a print queue alongside its kitchen display system. A kitchen may use the screen, printed tickets or both according to its station workflow. Printer setup depends on the chosen device and station configuration, so check the actual printer, paper size and connection during installation."},
+    {"question":"What happens when an order changes after it is sent?","answer":"An amendment or cancellation appears on the kitchen ticket for acknowledgement. Staff can review the change and affected prepared quantity before continuing. Include a changed item in the rehearsal so the kitchen lead can confirm the notification and acknowledgement steps."},
+    {"question":"Does POS with kitchen display support item notes?","answer":"Kitchen tickets show item choices and notes entered with the order, alongside station and quantity details. Test common variants and instructions from the restaurant's menu to check that staff can read them on the display or printed ticket."}
   ],
   "imageAlt": {
     "kitchenQueue": "RestaBee Kitchen Queue showing new, preparing and ready tickets, station assignments, item quantities and preparation controls. Sample restaurant data."

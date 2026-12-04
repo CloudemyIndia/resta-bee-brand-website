@@ -13,9 +13,11 @@
     "heroDescription": "Start with your service model. Explore how RestaBee supports order entry, preparation, billing and reporting across cafes, quick service counters, takeaway desks, cloud kitchens and bakeries.",
     "directoryKicker": "Choose your restaurant type",
     "directoryTitle": "Explore restaurant POS solutions.",
-    "directoryDescription": "Each solution page focuses on a service style and the work its team handles every day. Follow a route to see its menu setup, order handoffs and operating views.",
-    "workflowTitle": "The same connected workflow, shaped around service.",
-    "workflowDescription": "Teams can enter dine-in, takeaway and staff-entered delivery orders, send preparation details to the assigned station, and continue through bill preparation and collection. The pages below show how that workflow applies to different restaurant formats.",
+    "directoryDescription": "Compare the order types, menu choices and kitchen handoffs each team manages. Open a service-specific guide for examples of the setup and screens that fit that operating day.",
+    "workflowTitle": "Follow one order from entry to review.",
+    "workflowDescription": "A service type is a useful starting point. Then check how a real order moves through your own team: how it is entered, what choices it needs, where preparation begins and what managers review after collection.",
+    "selectionTitle": "Use your busiest service to check the fit.",
+    "selectionDescription": "Bring a familiar order and walk it through these decisions. The answers help you compare a workflow against your operation instead of choosing from a restaurant label alone.",
     "featuresLinkLabel": "Browse all product features",
     "ctaTitle": "See the workflow that fits your restaurant.",
     "ctaDescription": "Talk through your service style, outlet setup and the screens your team uses.",
@@ -56,6 +58,58 @@
       "description": "Handle counter sales, menu variants, cake notes and pickup details alongside preparation, billing and daily reporting.",
       "href": "/solutions/bakery-pos/",
       "linkLabel": "Explore Bakery POS"
+    }
+  ],
+  "solutionWorkflowSteps": [
+    {
+      "title": "Set up the menu choices",
+      "description": "Organise items into categories and configure the variants or modifier groups the cashier needs at order entry. Cafe drinks may need sizes and add-ons; a counter menu may use combos; bakery items can use the relevant menu variants.",
+      "href": "/features/restaurant-menu-management/",
+      "linkLabel": "See menu management"
+    },
+    {
+      "title": "Record the service type",
+      "description": "Staff can enter dine-in, takeaway and delivery orders. For delivery, the order is entered by the team in RestaBee. Table QR ordering lets a guest send a request for staff to review before it proceeds.",
+      "href": "/features/restaurant-order-management/",
+      "linkLabel": "See order management"
+    },
+    {
+      "title": "Send preparation details",
+      "description": "The selected items and their preparation details can move to the configured kitchen station, where the team works from its KOT queue. Kitchen Display System access is a separately quoted add-on.",
+      "href": "/features/kot-management/",
+      "linkLabel": "See kitchen order tickets"
+    },
+    {
+      "title": "Complete the bill and review sales",
+      "description": "Continue the order into billing and collection, then review sales views for the selected reporting period. The exact service setup differs by restaurant; the order, preparation and bill remain connected steps for the team.",
+      "href": "/features/restaurant-sales-reports/",
+      "linkLabel": "See restaurant sales reports"
+    }
+  ],
+  "solutionFitChecks": [
+    {
+      "title": "Where does each order start?",
+      "description": "List the ways guests order today: at a counter, at a dine-in table, for takeaway or through a delivery channel your staff handles. If you use Table QR, include the staff review step in the walkthrough.",
+      "href": "/features/restaurant-order-management/",
+      "linkLabel": "Review order workflows"
+    },
+    {
+      "title": "Which choices must be captured?",
+      "description": "Bring examples such as drink sizes, add-ons, meal combinations, cake notes or pickup details. Check that the team can find and record those choices in the menu and order flow it will use.",
+      "href": "/features/restaurant-menu-management/",
+      "linkLabel": "Review menu setup"
+    },
+    {
+      "title": "How does the kitchen receive work?",
+      "description": "Follow an order from send to station handoff and kitchen ticket. Confirm which stations prepare the items and whether your team wants printed tickets or needs a quote for the KDS add-on.",
+      "href": "/features/kitchen-display-system/",
+      "linkLabel": "Compare kitchen options"
+    },
+    {
+      "title": "What will the manager check later?",
+      "description": "Choose a familiar close-of-day question, such as which items or categories sold in a selected period. Use it to see whether the available reporting view answers the question your team needs to review.",
+      "href": "/features/restaurant-sales-reports/",
+      "linkLabel": "Review sales reports"
     }
   ]
 }

@@ -15,7 +15,7 @@
   "title": "Restaurant Invoices: A Practical GST Bill Format Guide",
   "subtitle": "Use this field-by-field guide to review a restaurant tax invoice, understand when a bill of supply applies and prepare clear print layouts for guests and business customers.",
   "publishDate": "2026-12-01",
-  "updatedDate": "2026-12-01",
+  "updatedDate": "2026-12-04",
   "author": {
     "name": "RestaBee Editorial Team",
     "role": "Restaurant Operations & Technology"
@@ -75,6 +75,17 @@
         { "item": "Tax setup", "detail": "Ask the CA to confirm the document type, tax treatment and fields for the outlet." },
         { "item": "FSSAI number", "detail": "Check that the bill displays the correct 14-digit outlet licence or registration number." }
       ],
+      "table": {
+        "caption": "Common restaurant invoice mismatches and where to investigate",
+        "headers": ["What looks wrong", "Check first", "Next review"],
+        "rows": [
+          { "rowHeader": "Document title does not match outlet setup", "column2": "Registration status and selected invoice profile.", "column3": "Confirm the document type and any required declarations with the outlet's CA." },
+          { "rowHeader": "Business customer's details are missing", "column2": "Recipient information captured before bill issue.", "column3": "Verify the requested name, address and GSTIN. If the bill was issued, follow the approved correction process." },
+          { "rowHeader": "Final amount differs from the accepted order", "column2": "Item quantities, approved prices, discount entry and configured tax profile.", "column3": "Trace the difference to the accepted order and the tax setup approved for that supply." },
+          { "rowHeader": "Printed copy is difficult to read", "column2": "Receipt width, line wrapping, font size and printer configuration.", "column3": "Print a test copy on the installed printer and inspect it at normal reading size." },
+          { "rowHeader": "Food licence number is incorrect", "column2": "The licence or registration record for the supplying outlet.", "column3": "Correct the outlet detail and inspect a fresh test bill before use." }
+        ]
+      },
       "sourceIds": ["cbic-invoice", "fssai-bill-number"]
     },
     {

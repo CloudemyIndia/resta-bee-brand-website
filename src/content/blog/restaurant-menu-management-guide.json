@@ -2,7 +2,7 @@
   "slug": "restaurant-menu-management-guide",
   "seo": {
     "title": "Restaurant Menu Management: A Practical Change Guide | RestaBee",
-    "description": "Build a restaurant menu management process for items, variants, modifiers, prices, tax profiles, availability and outlet review before publishing changes.",
+    "description": "Use this restaurant menu management guide and change template to review items, modifiers, prices, tax, availability and outlet updates before publishing.",
     "canonical": "https://restabee.com/blog/restaurant-menu-management-guide/",
     "keywords": [
       "menu management",
@@ -15,21 +15,22 @@
   "title": "Restaurant Menu Management: A Practical Guide to Accurate Menu Changes",
   "subtitle": "A menu change reaches the bill, kitchen and guest-facing menu. Use this operating guide to define the item, verify its options and tax profile, check outlet differences and review the published result.",
   "publishDate": "2026-12-01",
-  "updatedDate": "2026-12-01",
+  "updatedDate": "2026-12-04",
   "author": {
     "name": "RestaBee Editorial Team",
     "role": "Restaurant Operations & Technology"
   },
   "category": "Restaurant operations",
-  "readTime": "8 min read",
+  "readTime": "9 min read",
   "featured": false,
-  "excerpt": "A restaurant menu management guide for item records, variants, modifiers, tax settings, availability, outlet differences and post-publish checks.",
+  "excerpt": "A restaurant menu management guide with a practical change record for item details, approvals, outlet differences and post-publish checks.",
   "tableOfContents": [
     { "id": "menu-as-operating-data", "title": "Treat the menu as operating data" },
     { "id": "build-a-clear-item-record", "title": "Build a clear item record" },
     { "id": "price-tax-and-availability", "title": "Review price, tax and availability" },
     { "id": "manage-outlet-versions", "title": "Manage outlet versions" },
     { "id": "publish-and-verify", "title": "Publish and verify a menu change" },
+    { "id": "menu-change-record", "title": "Use a menu change record" },
     { "id": "menu-change-checklist", "title": "A menu change checklist" }
   ],
   "sections": [
@@ -108,6 +109,26 @@
         { "item": "After service begins", "detail": "Ask the responsible staff member to report any mismatch and record the correction." }
       ],
       "sourceIds": ["toast-menu-manager", "restabee-central-menu"]
+    },
+    {
+      "id": "menu-change-record",
+      "heading": "Use a menu change record to prevent service errors",
+      "paragraphs": [
+        "A short change record gives the menu owner, outlet manager and kitchen lead the same reference. Write down the current value and the requested value, then attach the source that authorizes the change. For a price update, that may be an approved price list. For an item edit, it may be the recipe or menu description supplied by the restaurant. Keep dietary and allergen details tied to information the restaurant has checked; do not infer them from an item name.",
+        "Before publishing, identify every place the change should appear. A shared catalogue, an outlet menu, a bill and a kitchen ticket may use the same item in different ways. Confirm which outlets receive the change, whether a local exception remains, when it takes effect and who will check the result after publication.",
+        "For example, when a restaurant changes one dish's price, the reviewer can compare the approved value with the active menu, place a test order, inspect the bill and check each affected outlet. The record should show who approved the price and who confirmed the published version. This makes a restaurant menu management process repeatable when staff hand the work to another person."
+      ],
+      "table": {
+        "caption": "Restaurant menu change template for review and publication",
+        "headers": ["Change record field", "What to enter", "Review before publish"],
+        "rows": [
+          { "rowHeader": "Requested change", "column2": "Item, field, current value and requested value.", "column3": "Check the request against the restaurant's approved source." },
+          { "rowHeader": "Scope and timing", "column2": "Affected outlet or outlets and effective date or service.", "column3": "Confirm local variations and the intended active version." },
+          { "rowHeader": "Menu details", "column2": "Name, category, variant, modifier, price, tax profile or availability.", "column3": "Review all dependent choices and the approved tax setup." },
+          { "rowHeader": "Preparation and guest view", "column2": "Station, item notes, description and restaurant-supplied dietary details.", "column3": "Ask the kitchen lead and designated content reviewer to verify their fields." },
+          { "rowHeader": "Approval and verification", "column2": "Approver, person publishing, test reference and completion time.", "column3": "Check order entry, kitchen handoff, bill and each affected outlet." }
+        ]
+      }
     },
     {
       "id": "menu-change-checklist",

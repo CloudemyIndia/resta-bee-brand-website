@@ -2,7 +2,7 @@
   "slug": "how-to-switch-restaurant-pos",
   "seo": {
     "title": "Restaurant POS Migration: A Practical Switch Plan | RestaBee",
-    "description": "Plan a restaurant POS migration with a record inventory, menu mapping, device tests, staff rehearsal, cutover checks and an agreed rollback point.",
+    "description": "Use this restaurant POS migration plan to map records, test kitchen and billing workflows, set cutover checks and reconcile the first week.",
     "canonical": "https://restabee.com/blog/how-to-switch-restaurant-pos/",
     "keywords": [
       "restaurant pos migration",
@@ -14,21 +14,22 @@
   "title": "Restaurant POS Migration: A Practical Plan for Switching Systems",
   "subtitle": "Move the restaurant's workflows in a controlled sequence. Inventory what must be retained, rebuild and check the menu, rehearse a full service, then review the first close before retiring the old records.",
   "publishDate": "2026-12-01",
-  "updatedDate": "2026-12-01",
+  "updatedDate": "2026-12-04",
   "author": {
     "name": "RestaBee Editorial Team",
     "role": "Restaurant Operations & Technology"
   },
   "category": "Restaurant operations",
-  "readTime": "9 min read",
+  "readTime": "10 min read",
   "featured": false,
-  "excerpt": "A restaurant POS migration checklist covering current-system records, menus, staff access, hardware, practice service, cutover and first-week reconciliation.",
+  "excerpt": "A restaurant POS migration plan with record inventory, workflow tests, a cutover acceptance sheet and first-week reconciliation.",
   "tableOfContents": [
     { "id": "treat-the-switch-as-a-project", "title": "Treat the switch as a project" },
     { "id": "inventory-the-current-setup", "title": "Inventory the current setup" },
     { "id": "map-records-and-workflows", "title": "Map records and service workflows" },
     { "id": "test-devices-and-printers", "title": "Test devices, printers and kitchen routes" },
     { "id": "rehearse-the-change", "title": "Rehearse before cutover" },
+    { "id": "cutover-acceptance-sheet", "title": "Set cutover acceptance checks" },
     { "id": "first-week-review", "title": "Review the first week" }
   ],
   "sections": [
@@ -117,6 +118,26 @@
         "text": "Proceed only after the restaurant has checked the menu, access, kitchen routing, bill output, payment recording and close process it depends on. Assign an owner and a recovery step to each unresolved item."
       },
       "sourceIds": ["maple-migration", "trellis-migration", "fleksa-migration"]
+    },
+    {
+      "id": "cutover-acceptance-sheet",
+      "heading": "Turn the rehearsal into a cutover acceptance sheet",
+      "paragraphs": [
+        "A practice shift is easier to assess when every test has an expected result and a named reviewer. Choose examples from the restaurant's real service: a table order with a modifier, an item sent to the kitchen, an amendment, a bill with the approved tax profile and a collection recorded against it. Record the test reference so the team can find the same transaction in each screen or report.",
+        "For each scenario, note what staff entered, what the next role received, what appeared on the bill and what record remained after close. Mark a test as passed only when the person who owns that task has checked the result. A list of completed setup steps is not enough if the order, kitchen ticket, bill and payment record do not agree.",
+        "Keep open issues visible through the launch decision. Give each issue an owner, due time and agreed response. Add the results to the restaurant POS migration plan so the person responsible for cutover can pause the change when a critical workflow is incomplete, instead of discovering the gap during a live service."
+      ],
+      "table": {
+        "caption": "Restaurant POS migration cutover checks and sign-off evidence",
+        "headers": ["Scenario", "Expected result", "Who signs it off"],
+        "rows": [
+          { "rowHeader": "Order entry", "column2": "The correct order type, items, choices and service context appear.", "column3": "The staff member who enters that order." },
+          { "rowHeader": "Kitchen handoff", "column2": "Items reach the assigned station with quantities, notes and later changes visible.", "column3": "The kitchen lead for that station." },
+          { "rowHeader": "Bill and collection", "column2": "The bill matches the order and approved configuration; recorded tenders match the test payment.", "column3": "The cashier or billing owner." },
+          { "rowHeader": "Access", "column2": "Each role can complete its assigned tasks and restricted actions follow the approved process.", "column3": "The manager responsible for access." },
+          { "rowHeader": "Shift close", "column2": "The test transactions appear in the expected close and report records, with differences explained.", "column3": "The person who reconciles the shift." }
+        ]
+      }
     },
     {
       "id": "first-week-review",

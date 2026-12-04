@@ -897,6 +897,12 @@ content:
           - name: workflowDescription
             label: Connected workflow description
             type: text
+          - name: selectionTitle
+            label: Solution selection heading
+            type: string
+          - name: selectionDescription
+            label: Solution selection introduction
+            type: text
           - name: workflowLinkLabel
             label: Connected workflow link
             type: string
@@ -2732,6 +2738,36 @@ content:
             type: text
           - name: href
             label: Existing solution page route
+            type: string
+          - name: linkLabel
+            type: string
+      - name: solutionWorkflowSteps
+        label: Solution workflow sequence
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: href
+            label: Existing feature route
+            type: string
+          - name: linkLabel
+            type: string
+      - name: solutionFitChecks
+        label: Demo fit questions
+        type: object
+        list:
+          collapsible: true
+        fields:
+          - name: title
+            type: string
+          - name: description
+            type: text
+          - name: href
+            label: Existing feature route
             type: string
           - name: linkLabel
             type: string
