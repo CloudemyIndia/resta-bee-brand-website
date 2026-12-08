@@ -49,6 +49,7 @@ Use this guide to find the public product, feature and support pages. Product sc
 - [Free restaurant billing software](https://restabee.com/blog/free-vs-paid-restaurant-billing-software/): Compare free plans, trials and paid options by eligibility limits, support, data access and total outlet cost.
 - [QR code restaurant menu guide](https://restabee.com/blog/qr-table-ordering-guide/): Distinguish menu browsing, table order requests and payment; review mobile usability, security, accessibility and kitchen handoff.
 - [Petpooja alternative guide](https://restabee.com/blog/petpooja-alternative/): Compare published product scope, plan modules, pricing caveats and demo questions using current vendor pages.
+- [Restaurant staff shift management guide](https://restabee.com/blog/restaurant-staff-shift-management-guide/): Plan team coverage and handovers; distinguish rosters, attendance, POS permissions, cashier close and payroll records.
 
 ## Company and policies
 

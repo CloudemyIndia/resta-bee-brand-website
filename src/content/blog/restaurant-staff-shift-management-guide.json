@@ -1,0 +1,198 @@
+{
+  "slug": "restaurant-staff-shift-management-guide",
+  "seo": {
+    "title": "Restaurant Staff Shift Management Guide | RestaBee",
+    "description": "Plan team coverage, separate rosters from attendance, and run clearer handovers. Use this guide to compare staff records, POS access and cashier shift close.",
+    "canonical": "https://restabee.com/blog/restaurant-staff-shift-management-guide/",
+    "keywords": [
+      "restaurant staff management software",
+      "restaurant employee management",
+      "restaurant staff scheduling",
+      "restaurant shift management software"
+    ]
+  },
+  "title": "Restaurant Staff Shift Management: Plan, Handover and Close",
+  "subtitle": "A useful shift plan connects expected service coverage with clear handovers and reliable records. Use this guide to separate rosters, attendance, POS permissions, cashier close and payroll when reviewing your team’s process.",
+  "publishDate": "2026-12-07",
+  "author": {
+    "name": "RestaBee Editorial Team",
+    "role": "Restaurant Operations & Technology"
+  },
+  "category": "Restaurant operations",
+  "readTime": "8 min read",
+  "featured": false,
+  "excerpt": "Plan restaurant team coverage, document shift handovers and compare roster, attendance, access and payroll records without mixing them together.",
+  "tableOfContents": [
+    { "id": "what-shift-management-covers", "title": "What shift management covers" },
+    { "id": "roles-rosters-and-records", "title": "Separate roles, rosters and records" },
+    { "id": "build-a-practical-roster", "title": "Build a practical roster" },
+    { "id": "planned-versus-actual", "title": "Compare planned and actual shifts" },
+    { "id": "make-handover-useful", "title": "Make handover useful" },
+    { "id": "permissions-and-cash-close", "title": "Keep access and cash close clear" },
+    { "id": "choose-shift-tools", "title": "Choose tools by record type" },
+    { "id": "shift-management-checklist", "title": "Shift planning checklist" }
+  ],
+  "sections": [
+    {
+      "id": "what-shift-management-covers",
+      "heading": "Restaurant shift management connects the plan to the handover",
+      "paragraphs": [
+        "A roster says who is expected to work, where and when. A shift process also needs to show what changed during service, what the next team should know and which records need a manager’s review. Keeping those steps clear helps a team prepare for service and finish its work without relying on a message thread or one person’s memory.",
+        "Start by naming the separate jobs involved. Scheduling assigns people to planned work periods. Attendance records who actually worked and any exceptions. POS permissions define which actions a signed-in employee can take. A cashier shift tracks assigned cash and payment activity. Payroll uses approved time and compensation rules to calculate pay. One tool may handle several of these jobs, but each record answers a different question.",
+        "This distinction matters when comparing restaurant staff management software. A staff account and role do not automatically provide a published roster, time clock, attendance report or payroll calculation. List the records your operation needs before comparing products, then confirm each workflow with the person who owns it."
+      ],
+      "callout": {
+        "title": "Keep the records distinct",
+        "text": "Roster: who was planned to work.\nAttendance: who actually worked.\nPOS access: which actions an account can perform.\nCashier shift: what happened to the assigned drawer.\nPayroll: how approved time and compensation are paid."
+      }
+    },
+    {
+      "id": "roles-rosters-and-records",
+      "heading": "Separate roles, rosters and records",
+      "paragraphs": [
+        "Use the same role names consistently, but keep the schedule assignment separate from the account’s permission setup. A person may be scheduled as a cashier on one shift and work a different permitted role on another. The roster helps the manager organize coverage; the access policy controls available actions in the POS.",
+        "A simple responsibility map shows what each record is for and who should check it. It also exposes gaps, such as a rota with no named handover owner or an attendance record that is never reviewed before payroll."
+      ],
+      "table": {
+        "caption": "Records to separate in a restaurant shift process",
+        "headers": ["Record", "Question it answers", "Typical review owner"],
+        "rows": [
+          { "rowHeader": "Roster", "column2": "Who is expected to work, at which outlet and in which role?", "column3": "Shift planner or manager" },
+          { "rowHeader": "Attendance", "column2": "Who worked, and which arrival, departure or absence changed the plan?", "column3": "Manager or attendance reviewer" },
+          { "rowHeader": "POS account and permissions", "column2": "Which workspaces and actions can this account use?", "column3": "Authorized account administrator" },
+          { "rowHeader": "Shift handover", "column2": "Which open tasks or service details need the next team?", "column3": "Outgoing and incoming shift leads" },
+          { "rowHeader": "Cashier shift", "column2": "What cash was assigned, moved, collected and counted?", "column3": "Cashier and authorized reviewer" },
+          { "rowHeader": "Payroll record", "column2": "Which approved hours and compensation inputs are used for pay?", "column3": "Payroll owner or provider" }
+        ]
+      }
+    },
+    {
+      "id": "build-a-practical-roster",
+      "heading": "Build a practical roster around service coverage",
+      "paragraphs": [
+        "Start with the work that must be covered. Map opening and closing tasks, expected service periods, kitchen stations, counter duties and any planned group bookings or local events. Use the restaurant’s own sales and service history as context, then have the manager adjust for known leave, training, menu changes and other current conditions. A past busy period is a planning reference, not a guarantee of what the next shift will require.",
+        "Assign a person to each responsibility that cannot be left unclear. Include a named lead for decisions, a backup for essential duties and a clear handover point when one team replaces another. If one employee covers more than one station, write down which task takes priority when demand rises. That makes a restaurant staff scheduling plan easier to follow during service.",
+        "Make changes visible. Record who approved a swap, absence cover or role change, when the plan changed and who needs to know. Tell the incoming team directly when a change affects a station, a key or a cash drawer. Keep any break planning aligned with the restaurant’s current policy and the rules that apply to its employees; use a qualified local adviser for questions about employment requirements."
+      ],
+      "checklist": [
+        { "item": "Map work by service period", "detail": "List opening, peak service, closing and handover tasks for each outlet or station." },
+        { "item": "Assign responsibility", "detail": "Name the shift lead and the people responsible for cashier, floor and kitchen duties." },
+        { "item": "Plan a backup", "detail": "Decide who can cover an essential task if the assigned person is unavailable." },
+        { "item": "Record changes", "detail": "Keep the reason, approver and people notified with each roster change." }
+      ]
+    },
+    {
+      "id": "planned-versus-actual",
+      "heading": "Compare planned shifts with actual attendance",
+      "paragraphs": [
+        "A roster is a plan; attendance is a record of what happened. When someone arrives late, leaves early, is absent or swaps a shift, capture the exception in the system the restaurant uses for actual time. Add the correction reason and reviewer where the workflow supports them. Avoid editing the original plan in a way that erases what was expected, because the manager may need to understand why coverage changed.",
+        "Choose an employee record system by checking who can enter and approve corrections, how an employee can review a record, and what is exported for payroll. Confirm that the business can distinguish scheduled hours from worked hours and that the person preparing pay knows which changes have been approved. Do not assume an employee management platform includes time tracking or payroll simply because it stores staff profiles.",
+        "For a small team that starts with a shared roster, set one owner for updates and one place where staff can check the current version. If a spreadsheet or noticeboard is used, restrict editing, record the last update and remove outdated copies from staff areas. The right method depends on team size and operating needs; the important point is that staff can identify the current plan and report a mismatch."
+      ]
+    },
+    {
+      "id": "make-handover-useful",
+      "heading": "Make the shift handover short and specific",
+      "paragraphs": [
+        "A useful handover tells the next team what remains open, who owns it and what action is due. Separate urgent work from background notes. For example, identify an order that needs a follow-up, a station that needs attention or a supply issue the manager should check. Give each item an owner and a status so the incoming lead can confirm whether it was completed.",
+        "Set a consistent handover point between the outgoing lead and the next lead. The outgoing person can summarize open work; the incoming person can repeat the priority and ask about anything unclear. For a change that affects food safety, guest service or a financial record, use the restaurant’s approved procedure and record the required detail in the right system rather than burying it in free-text notes.",
+        "Keep the handover focused on work the next shift needs. Do not include unnecessary personal details about staff or guests. If the restaurant uses a customer, order or incident record, follow its access rules and use that record for the detail instead of copying private information into a general shift note."
+      ],
+      "table": {
+        "caption": "A handover note the next shift can act on",
+        "headers": ["Field", "What to enter", "Example prompt"],
+        "rows": [
+          { "rowHeader": "Open item", "column2": "The task or issue still in progress.", "column3": "What remains to be done?" },
+          { "rowHeader": "Owner", "column2": "The person or role responsible next.", "column3": "Who will take it?" },
+          { "rowHeader": "Status", "column2": "What has already been checked or completed.", "column3": "What is the current state?" },
+          { "rowHeader": "Next action", "column2": "The next step and when it should be reviewed.", "column3": "What should happen next?" },
+          { "rowHeader": "Escalation", "column2": "Who to contact if the issue cannot be resolved.", "column3": "Who can make the decision?" }
+        ]
+      }
+    },
+    {
+      "id": "permissions-and-cash-close",
+      "heading": "Keep POS permissions and cashier close in their own workflows",
+      "paragraphs": [
+        "Access management answers a different question from shift scheduling: what may this account do in the restaurant system? Review the person’s role, outlet assignment and allowed actions when they join, change responsibilities or leave. Remove access through the approved account process when it is no longer needed. A rota entry should never be treated as proof that a person has the correct POS permissions.",
+        "RestaBee supports staff invitations, role and outlet assignments, permission controls and assignment history. It does not create employee rosters, record attendance or calculate payroll. Use the [staff management feature guide](/features/restaurant-staff-management/) for those account and access workflows.",
+        "The cashier’s cash shift is another separate record. RestaBee My Shift covers an opening float, recorded cash movements, collections and a closing count with expected cash and any variance for review. That workflow records cash handling; it is not an employee time clock or a payroll calculation. See [restaurant cash management](/features/restaurant-cash-management/) for the cashier close process."
+      ],
+      "callout": {
+        "title": "RestaBee capability boundary",
+        "text": "RestaBee staff access covers invitations, roles, outlet assignments and permissions. My Shift covers cashier cash activity and close. Staff rosters, attendance tracking and payroll are separate workflows and are not described as current RestaBee features."
+      }
+    },
+    {
+      "id": "choose-shift-tools",
+      "heading": "Choose shift tools by the records your restaurant needs",
+      "paragraphs": [
+        "When comparing restaurant shift management software, ask for a walkthrough using a realistic week: publish the roster, record a swap, capture an attendance exception, hand over unfinished work, close a cashier drawer and prepare the approved hours for payroll. Ask the provider to show which module owns each step and which fields move between them.",
+        "If payroll is handled separately, confirm the export format, approval owner and process for fixing a rejected record. For attendance, ask how missed punches and manager corrections are logged. For shift handover, check whether notes can be assigned and marked complete. For POS access, check role and outlet restrictions separately from who appears on the roster. The product demonstration should answer each of these questions using your team’s actual process.",
+        "A spreadsheet can work for a small operation if one person owns updates and the team has a clear way to find the latest version. Dedicated scheduling tools become useful when managers need several outlets, availability rules, swap approval or recurring rota patterns. Payroll and time records may need another system. Select tools by the work they actually perform and the handoffs your team can maintain."
+      ],
+      "checklist": [
+        { "item": "Roster", "detail": "Can staff see the current schedule, outlet, role and approved changes?" },
+        { "item": "Attendance", "detail": "Can the team record actual time and review corrections separately from planned hours?" },
+        { "item": "Handover", "detail": "Can the next shift identify open work, its owner and the next action?" },
+        { "item": "POS access", "detail": "Can an administrator assign roles, outlets and actions for each account?" },
+        { "item": "Cash close", "detail": "Can the cashier record drawer activity, submit a count and review any difference?" },
+        { "item": "Payroll", "detail": "Are approved time and compensation inputs exported to the payroll process your business uses?" }
+      ]
+    },
+    {
+      "id": "shift-management-checklist",
+      "heading": "A shift planning checklist for managers",
+      "paragraphs": [
+        "Use this short check before publishing the week and again when a team changes. Keep the roster, attendance record, POS access, handover and cashier close in the systems assigned to each task. If a step has no owner, assign one before the next service."
+      ],
+      "checklist": [
+        { "item": "Publish the plan", "detail": "Confirm dates, outlets, roles, shift leads and the current version." },
+        { "item": "Check coverage", "detail": "Make sure opening, busy periods, closing and essential stations have named coverage." },
+        { "item": "Record changes", "detail": "Document swaps, absence cover and approvals without erasing the original plan." },
+        { "item": "Review attendance", "detail": "Resolve exceptions through the designated reviewer before approved hours are sent to payroll." },
+        { "item": "Hand over open work", "detail": "Assign each unfinished task to a person or role on the next team." },
+        { "item": "Close the cashier shift", "detail": "Review opening cash, recorded movements, collections and the submitted closing count." },
+        { "item": "Review access", "detail": "Update account role and outlet permissions when responsibilities change." }
+      ],
+      "paragraphs_after": [
+        "A consistent restaurant employee management process gives staff a clear place to find the plan and a manager a clear place to review exceptions. Keep the checklist close to the operating routine, then remove steps that do not apply to your service."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the difference between a staff roster and attendance?",
+      "answer": "A roster records who was planned to work, where and when. Attendance records who actually worked and any approved changes or exceptions. Keep both so a manager can understand the difference between expected and actual coverage."
+    },
+    {
+      "question": "Does staff management software always include scheduling and payroll?",
+      "answer": "No. A staff directory or POS permission system may handle accounts and access without creating rosters, recording attendance or calculating pay. Ask the provider to demonstrate each function and explain any integrations or exports."
+    },
+    {
+      "question": "Does RestaBee create restaurant staff schedules?",
+      "answer": "RestaBee currently supports staff invitations, roles, outlet assignments and POS permissions. Staff scheduling, roster publication and attendance tracking are separate workflows and are not current RestaBee features."
+    },
+    {
+      "question": "Is a cashier shift the same as an employee work shift?",
+      "answer": "No. A cashier work shift is a planned period on the roster. A cashier cash shift tracks the assigned drawer, cash activity and closing count. The cash record does not replace a schedule or attendance record."
+    },
+    {
+      "question": "What should a restaurant shift handover include?",
+      "answer": "Record each open task, its current status, the person or role taking it, the next action and who can help if it needs escalation. Keep personal or guest details in the approved record for that work rather than copying them into a general handover note."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant staff management",
+      "href": "/features/restaurant-staff-management/",
+      "description": "See RestaBee staff invitations, roles, outlet assignments and permission controls."
+    },
+    {
+      "title": "Restaurant cash management",
+      "href": "/features/restaurant-cash-management/",
+      "description": "Review opening cash, drawer movements, cashier close and variance handling."
+    }
+  ],
+  "sources": []
+}
