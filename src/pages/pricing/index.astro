@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import AppAccessBadges from '../../components/AppAccessBadges.astro';
 import Mark from '../../components/Mark.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
@@ -65,7 +66,7 @@ const schema = {
 
     <section class="custom-options"><div class="container"><header><p class="pricing-kicker">{copy.customKicker}</p><h2>{copy.customTitle}</h2><p>{copy.customDescription}</p></header><div class="custom-options-grid">{pricingOptions.customOptions.map((option, index) => <article><span class="pricing-index">0{index + 1}</span><h3>{option.title}</h3><p>{option.description}</p><ul>{option.includes.map((item) => <li>{item}</li>)}</ul><a href="/#demo">Request a quote <Mark /></a></article>)}</div></div></section>
 
-    <section class="platform-support container" aria-label="Supported devices, onboarding and support"><article><p class="pricing-kicker">{copy.platformTitle}</p><p>{copy.platformDescription}</p><ul class="platform-list">{pricingOptions.platforms.map((platform) => <li>{platform}</li>)}</ul></article><article><p class="pricing-kicker">{copy.supportTitle}</p><p>{copy.supportDescription}</p></article></section>
+    <section class="platform-support container" aria-label="Supported devices, onboarding and support"><article><p class="pricing-kicker">{copy.platformTitle}</p><p>{copy.platformDescription}</p><ul class="platform-list">{pricingOptions.platforms.map((platform) => <li>{platform}</li>)}</ul><AppAccessBadges /></article><article><p class="pricing-kicker">{copy.supportTitle}</p><p>{copy.supportDescription}</p></article></section>
 
     <section class="pricing-faq container" aria-labelledby="pricing-faq-title"><div><p class="pricing-kicker">Clear plan details</p><h2 id="pricing-faq-title">{copy.faqTitle}</h2><p>Compare what comes with one outlet and what can be added for a larger or more specialized setup.</p></div><div class="pricing-faq-list">{pricingOptions.faqs.map(({question, answer}) => <details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 

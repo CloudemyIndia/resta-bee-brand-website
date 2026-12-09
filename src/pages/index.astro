@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import AppAccessBadges from '../components/AppAccessBadges.astro';
 import Mark from '../components/Mark.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -22,7 +23,7 @@ const apiBaseUrl = (import.meta.env.PUBLIC_API_BASE_URL || (import.meta.env.DEV 
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-intro">
-        <div><p class="hero-kicker"><span></span>{copy.heroKicker}</p><h1 id="hero-title">{copy.heroTitleLead}<br/> <span>{copy.heroTitleEnd}</span></h1></div>
+        <div class="hero-title-block"><p class="hero-kicker"><span></span>{copy.heroKicker}</p><h1 id="hero-title">{copy.heroTitleLead}<br/> <span>{copy.heroTitleEnd}</span></h1><AppAccessBadges placement="hero" /></div>
         <div class="hero-pitch"><p>{copy.heroDescription}</p><div class="hero-actions"><a class="button button-orange" href="#demo">{copy.heroCta} <Mark /></a><a class="text-link" href="#workflow">{copy.workflowCta} <Mark name="down" /></a></div></div>
       </div>
       <div class="service-stage" id="workflow" aria-label="Sample restaurant order">
@@ -122,6 +123,7 @@ const apiBaseUrl = (import.meta.env.PUBLIC_API_BASE_URL || (import.meta.env.DEV 
           <h2 id="device-showcase-title">{headingParts(copy.devicesTitle)[0]}<br/><span>{headingParts(copy.devicesTitle)[1]}</span></h2>
           <p>{copy.devicesDescription}</p>
           <p class="device-showcase-note">{copy.deviceShowcaseNote}</p>
+          <AppAccessBadges />
         </div>
         <div class="device-stage" role="group" aria-label="RestaBee POS menu screens on desktop, tablet and phone">
           <figure class="device-laptop"><div class="device-laptop-bezel"><img src="/pos-images/restabee-restaurant-pos-menu-desktop.webp" width="2910" height="1656" alt={imageAlt.deviceDesktop} loading="lazy" decoding="async"/></div><div class="device-laptop-base"></div><figcaption>{copy.deviceDesktopCaption}</figcaption></figure>

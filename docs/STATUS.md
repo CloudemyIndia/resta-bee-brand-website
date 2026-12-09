@@ -1,5 +1,10 @@
 # Implementation state
 
+## Google Play download badge placements — verified 2026-12-09
+| Claim | Scope and executed falsification command |
+| --- | --- |
+| The official Google Play badge and a matching black “Available as a / Web App” badge link to the RestaBee POS listing and `https://app.restabee.com`. The web badge uses a globe-and-cursor icon. Both appear below the homepage H1, beside the device showcase, and in pricing's supported-device section. Each keeps a 56px clickable target; the web badge's 38px black face matches the visible Play badge. | Local verification on 2026-12-09: `npm run check && npm run build && git diff --check` → 0 Astro diagnostics; 42 static pages built; CMS parity matches 27 page and 13 blog entries; build verifier checks two Play Store links and two web-app links on the homepage, one of each on pricing, placement beneath the H1, accessible names, destinations, 56px target height, reference label and published badge asset. The Play Store artwork remains unmodified. Local changes only; not deployed. |
+
 ## Solutions hub content expansion — verified 2026-12-04
 | Claim | Scope and executed falsification command |
 | --- | --- |
@@ -120,6 +125,7 @@ Visual review, dev scope, 2026-10-27: `cat .impeccable/review/finish-verdict.md`
 Production scope: homepage deployment and the SEO endpoints listed above were verified live on 2026-11-03. No GitHub Pages setting change, push, DNS change, Firebase association, email send or CRM write was performed by this agent. Search Console verification and sitemap submission remain pending owner action.
 
 ## Unresolved
+- The 2026-12-09 homepage and pricing badge placements pass source, build and HTTP checks, but rendered desktop/mobile review is still unverified because the browser access host was unavailable.
 - Phase 2B route visual review remains pending. Live HTTP 200 responses were verified for the named public routes on 2026-12-04; responsive browser captures, keyboard/screen-reader checks, Lighthouse/Speed Index and field Core Web Vitals remain unverified.
 - Navigation conflict resolved by the user on 2026-11-12: Blog is added to desktop and mobile main navigation, overriding the scope in [decision 0042](decisions/0042-features-directory-and-main-navigation.md); recorded in [decision 0057](decisions/0057-blog-navigation-and-related-guide-links.md).
 - Google Search Console URL Inspection after the 2026-12-01 crawls and after any later deployment is not available in this workspace; indexing/canonical outcomes after the local content revisions remain unknown.

@@ -1,0 +1,133 @@
+---
+type Props = {
+  placement?: 'hero' | 'standard';
+};
+
+const { placement = 'standard' } = Astro.props;
+---
+
+<div class:list={['app-access-badges', `app-access-badges--${placement}`]}>
+  <a
+    class:list={['google-play-badge', `google-play-badge--${placement}`]}
+    href="https://play.google.com/store/apps/details?id=com.restabee.pos"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Get the RestaBee POS app on Google Play (opens in a new tab)"
+  >
+    <img src="/images/google-play-badge-en.png" alt="" width="646" height="250" />
+  </a>
+  <a
+    class="web-app-badge"
+    href="https://app.restabee.com"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Open the RestaBee web app (opens in a new tab)"
+  >
+    <span class="web-app-badge-face">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none">
+        <circle cx="15" cy="18" r="12.5" />
+        <path d="M2.5 18h25M15 5.5c-4 3.4-6 7.5-6 12.5s2 9.1 6 12.5M15 5.5c4 3.4 6 7.5 6 12.5 0 2.3-.4 4.5-1.1 6.5M5 11.5h20M4.5 24.5h15" />
+        <path class="web-app-cursor" d="m11.5 11.5 11 9.3-4.3.7-2 4.1z" />
+      </svg>
+      <span class="web-app-badge-copy"><span>Available as a</span><strong>Web App</strong></span>
+    </span>
+  </a>
+</div>
+
+<style>
+  .app-access-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .google-play-badge,
+  .web-app-badge {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    border-radius: 9px;
+    transition: transform 160ms ease;
+  }
+
+  .google-play-badge {
+    width: auto;
+    max-width: 100%;
+  }
+
+  .google-play-badge img {
+    display: block;
+    width: auto;
+    height: 56px;
+    max-width: 100%;
+  }
+
+  .web-app-badge {
+    color: #fffefa;
+    text-decoration: none;
+  }
+
+  .web-app-badge-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    gap: 7px;
+    padding-inline: 10px;
+    border-radius: 8px;
+    background: #000;
+    color: #fffefa;
+    white-space: nowrap;
+  }
+
+  .web-app-badge svg {
+    width: 29px;
+    height: 29px;
+    flex: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.45;
+  }
+
+  .web-app-badge .web-app-cursor {
+    fill: #000;
+    stroke: #fffefa;
+    stroke-width: 1.3;
+  }
+
+  .web-app-badge-copy {
+    display: grid;
+    gap: 2px;
+    line-height: 1;
+  }
+
+  .web-app-badge-copy>span {
+    font-size: 9px;
+    font-weight: 500;
+  }
+
+  .web-app-badge-copy>strong {
+    font: 700 17px/1 var(--body);
+    letter-spacing: -.025em;
+  }
+
+  .google-play-badge:hover,
+  .web-app-badge:hover {
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 600px) {
+    .app-access-badges {
+      gap: 10px;
+    }
+
+    .app-access-badges--hero {
+      margin-top: 16px;
+    }
+  }
+</style>
