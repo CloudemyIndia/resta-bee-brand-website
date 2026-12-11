@@ -3,6 +3,7 @@ import '../../styles/home.css';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import BlogParagraph from '../../components/BlogParagraph.astro';
 import Mark from '../../components/Mark.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
@@ -49,7 +50,7 @@ const schema = {
   ...(featuredImage ? {
     image: {
       '@type': 'ImageObject',
-      url: `https://restabee.com${featuredImage.src}`,
+      url: new URL(featuredImage.src, Astro.site).href,
       width: featuredImage.width,
       height: featuredImage.height
     }
@@ -65,7 +66,7 @@ const schema = {
 };
 ---
 
-<SiteLayout title={seo.title} description={seo.description} canonical={seo.canonical} schema={schema}>
+<SiteLayout title={seo.title} description={seo.description} canonical={seo.canonical} schema={schema} socialImage={featuredImage}>
   <SiteHeader />
   <main id="main" class="article-page">
     <nav class="article-breadcrumb container" aria-label="Breadcrumb">
@@ -159,7 +160,7 @@ const schema = {
             <h2>{section.heading}</h2>
 
             {section.paragraphs.map(para => (
-              <p>{para}</p>
+              <BlogParagraph value={para} />
             ))}
 
             {section.callout && (
@@ -218,13 +219,13 @@ const schema = {
               <div class="article-subsection">
                 <h3>{sub.heading}</h3>
                 {sub.paragraphs.map(para => (
-                  <p>{para}</p>
+                  <BlogParagraph value={para} />
                 ))}
               </div>
             ))}
 
             {section.paragraphs_after && section.paragraphs_after.map(para => (
-              <p>{para}</p>
+              <BlogParagraph value={para} />
             ))}
 
             {section.sourceIds && section.sourceIds.length > 0 && (
@@ -576,7 +577,9 @@ const schema = {
   margin-bottom: 18px;
   padding-top: 8px;
 }
-.content-block p {
+.content-block p,
+.content-block :global(.blog-paragraph),
+.content-block :global(.blog-rich-block) {
   color: #42473e;
   font-size: 16px;
   line-height: 1.78;

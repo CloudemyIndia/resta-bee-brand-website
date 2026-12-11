@@ -4,6 +4,10 @@
 
 Use Node 22.12+ and `npm ci`. Run `npm run dev` for local development, `npm run check` for Astro/TypeScript validation, `npm run build` for production static files and `npm run preview` to serve that output.
 
+### Pricing country lookup
+
+Use Astro dev or preview for local country detection. Request `/cdn-cgi/trace` on that local server to check the connection’s `loc` value. Astro forwards the request to the live Cloudflare endpoint. For VPN testing, run the local server through the VPN connection whose country you want to check.
+
 ### Demo request API
 
 The form posts JSON to `/api/public/leads` on `PUBLIC_API_BASE_URL` (production default: `https://api.restabee.com`). For local backend integration, create `.env` from `.env.example` and restart Astro; the example targets `http://127.0.0.1:3007`. Add the Astro origin in use (for example `http://localhost:4321` or `http://127.0.0.1:4321`) to the backend `CORS_ORIGINS` allowlist. The frontend reads the API body's `success` field because HTTP 200 can contain either success or failure. Validation `errors` are attached to matching form controls; other failures preserve values and provide the email fallback. Keep production builds on `https://api.restabee.com` and never put backend credentials in this static site. Backend rollout and CRM delivery are tracked separately in [BACKLOG](BACKLOG.md).

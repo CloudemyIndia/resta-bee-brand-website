@@ -1,0 +1,178 @@
+---
+import Mark from "./Mark.astro";
+
+interface Props {
+  rates: {
+    coreAnnualPrice: number;
+    coreInrRegularAnnualPrice: number;
+    coreLaunchOfferLabel: string;
+    coreLaunchOfferNote: string;
+    coreUsdAnnualPrice: number;
+    coreUsdRegularAnnualPrice: number;
+  };
+  annualTerm: string;
+  highlights: string[];
+}
+
+const { rates, annualTerm, highlights } = Astro.props;
+const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const markets = [
+  { id: 'india', regular: inr.format(rates.coreInrRegularAnnualPrice), offer: inr.format(rates.coreAnnualPrice), savings: inr.format(rates.coreInrRegularAnnualPrice - rates.coreAnnualPrice) },
+  { id: 'international', regular: usd.format(rates.coreUsdRegularAnnualPrice), offer: usd.format(rates.coreUsdAnnualPrice), savings: usd.format(rates.coreUsdRegularAnnualPrice - rates.coreUsdAnnualPrice) },
+];
+---
+<div data-core-pricing class="core-pricing">
+  {markets.map(({ id, regular, offer, savings }) => (
+    <article aria-label="Launch offer pricing" data-market={id} class="launch-offer" hidden={id !== 'international'}>
+      <header class="launch-banner">
+        <div class="launch-badges">
+          <span class="launch-label"><span aria-hidden="true" class="sparkle">✦</span>{rates.coreLaunchOfferLabel}</span>
+          <span class="launch-savings">Save {savings}</span>
+        </div>
+        <svg aria-hidden="true" class="launch-wave" preserveAspectRatio="none" viewBox="0 0 460 32">
+          <path d="M0,28 C140,6 320,0 460,8 L460,32 L0,32 Z" fill="currentColor" />
+        </svg>
+      </header>
+      <div class="launch-details">
+        <p class="offer-prices">
+          <strong>{offer}</strong>
+          <span class="visually-hidden">Regular price</span>
+          <s>{regular}</s>
+        </p>
+        <p class="annual-term">{annualTerm}</p>
+        <ul class="offer-highlights">
+          {highlights.map(highlight => <li><span aria-hidden="true">✓</span>{highlight}</li>)}
+        </ul>
+        <a class="claim-offer" href="/#demo">Claim Launch Offer <Mark /></a>
+        <p class="rate-note">{rates.coreLaunchOfferNote}</p>
+      </div>
+    </article>
+  ))}
+</div>
+
+<script>
+  async function showIndiaPricing() {
+    try {
+      const response = await fetch('/cdn-cgi/trace', {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(2500),
+      });
+      if (!response.ok || !/^loc=IN\r?$/m.test(await response.text())) return;
+
+      for (const panel of document.querySelectorAll<HTMLElement>('[data-core-pricing] [data-market]')) {
+        panel.hidden = panel.dataset.market !== 'india';
+      }
+    } catch {
+      // The published USD price remains visible when the lookup is unavailable.
+    }
+  }
+
+  void showIndiaPricing();
+</script>
+
+<style>
+  .core-pricing { margin-block: 24px 0; color: var(--ink); }
+  [hidden] { display: none; }
+  .launch-offer {
+    --offer-paper: #fffdf9;
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid #e6cbb0;
+    border-radius: 24px;
+    background: var(--offer-paper);
+    box-shadow: 0 24px 48px -12px #4a25111f, 0 10px 20px -8px #4a25110f;
+  }
+  .launch-banner {
+    position: relative;
+    padding: clamp(16px, 6cqi, 28px) clamp(14px, 7cqi, 32px) clamp(42px, 12cqi, 56px);
+    background: radial-gradient(circle at 98% 0%, #ffffff40, transparent 32%),
+      radial-gradient(circle at 35% 100%, #ffe8b359, transparent 34%),
+      linear-gradient(115deg, #fcd277, #fb9f49 50%, #f97828);
+  }
+  .launch-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 32px; color: var(--offer-paper); }
+  .launch-badges { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .launch-label, .launch-savings {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px clamp(9px, 3cqi, 14px);
+    border-radius: 999px;
+    font-size: clamp(.75rem, 3.25cqi, .875rem);
+    line-height: 1.25;
+    font-weight: 700;
+    box-shadow: 0 1px 2px #4a25111f;
+  }
+  .launch-label { color: #fff; background: #4a2511; }
+  .sparkle { color: #fcd277; font-size: 1rem; }
+  .launch-savings { border: 1px solid #4a251133; color: #4a2511; background: #fff4d6; font-variant-numeric: tabular-nums; }
+  .launch-details { padding: 12px clamp(14px, 7cqi, 32px) clamp(24px, 8cqi, 36px); }
+  .offer-prices {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(8px, 3.5cqi, 16px);
+    margin: 0;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .offer-prices strong {
+    color: #762107;
+    font-size: clamp(1.875rem, 13cqi, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.035em;
+  }
+  .offer-prices s {
+    color: #805d48;
+    font-size: clamp(1.125rem, 6.5cqi, 1.875rem);
+    font-weight: 700;
+    text-decoration-color: #b85128;
+    text-decoration-thickness: 2.5px;
+  }
+  .annual-term { margin: 10px 0 0; color: #6e4730; font-size: .9375rem; font-weight: 500; }
+  .offer-highlights {
+    display: grid;
+    gap: 12px;
+    margin: 24px 0 0;
+    padding: 22px 0 0;
+    border-top: 1px solid #e6cbb099;
+    list-style: none;
+  }
+  .offer-highlights li { display: flex; align-items: center; gap: 12px; color: #4a2511; font-size: .9375rem; font-weight: 500; }
+  .offer-highlights li span {
+    display: grid;
+    flex: 0 0 20px;
+    height: 20px;
+    place-items: center;
+    border-radius: 50%;
+    color: #762107;
+    background: #fde8c8;
+    font-size: .8125rem;
+  }
+  .claim-offer {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+    padding: 12px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #582f16, #4a2511);
+    color: #fff;
+    text-align: center;
+    font-weight: 650;
+    box-shadow: 0 4px 8px #4a251122;
+  }
+  .claim-offer:hover { background: #3a1c0c; }
+  .claim-offer:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .rate-note { margin: 12px 0 0; color: #805d48; text-align: center; font-size: .8125rem; }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>

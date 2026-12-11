@@ -1,8 +1,8 @@
 {
   "pageId": "pricing",
   "seo": {
-    "title": "Restaurant POS Software Price from {{corePrice}} | RestaBee",
-    "description": "See the restaurant POS software price for one outlet: {{corePrice}} per year. Add KDS or table QR ordering, or request a multi-outlet quote.",
+    "title": "Restaurant POS Software Price | RestaBee",
+    "description": "See the restaurant POS software price for one outlet in India and internationally. Add KDS or table QR ordering, or request a multi-outlet quote.",
     "canonical": "https://restabee.com/pricing/",
     "keywords": [
       "restaurant POS software price",
@@ -14,14 +14,13 @@
   },
   "copy": {
     "heroKicker": "Restaurant POS plans",
-    "heroTitle": "Restaurant POS software price, from {{corePrice}}.",
-    "heroDescription": "For one outlet, the restaurant POS software price is {{corePrice}} per year with RestaBee Core. Add kitchen display or table QR ordering as your service needs them, and request a custom quote for multiple outlets or advanced operations. Restaurant teams comparing POS software price in India can start with a clear annual amount and a defined set of daily workflows.",
+    "heroTitle": "Restaurant POS software price for one outlet",
+    "heroDescription": "See the annual Core subscription price for one outlet. Kitchen Display System and Table QR ordering are available as add-ons. Request a custom quote for multiple outlets or advanced operations.",
     "heroCta": "Book a demo",
     "coreKicker": "For one restaurant outlet",
     "coreTitle": "RestaBee Core",
     "coreDescription": "The restaurant POS software price for Core covers one outlet’s day-to-day service: order entry, kitchen handoff, floor service, billing and shift close. The plan includes unlimited users and terminals across supported devices, so the team can use the screens it needs through service.",
     "priceLabel": "per outlet / year",
-    "priceNote": "{{corePrice}} is the complete annual subscription amount. GST is not added separately.",
     "coreSectionTitle": "What the Core plan includes at this restaurant POS software price",
     "addonsKicker": "Add the tools your service needs",
     "addonsTitle": "Optional modules for your restaurant",
@@ -42,6 +41,11 @@
   },
   "pricingOptions": {
     "coreAnnualPrice": 6999,
+    "coreInrRegularAnnualPrice": 9999,
+    "coreLaunchOfferLabel": "Launch offer",
+    "coreLaunchOfferNote": "Limited-time launch pricing",
+    "coreUsdAnnualPrice": 480,
+    "coreUsdRegularAnnualPrice": 599,
     "coreFeatures": [
       "Cloud POS billing and order entry",
       "Kitchen order tickets (KOT)",
@@ -84,10 +88,10 @@
     "faqs": [
       {
         "question": "What is the RestaBee restaurant POS software price for one outlet?",
-        "answer": "The Core plan starts at {{corePrice}} per outlet per year for one restaurant outlet. It includes the listed standard POS workflows, unlimited users and terminals, online onboarding and training, and support from 10 am to 10 pm IST."
+        "answer": "The POS software price in India is billed annually per outlet, with no GST added separately. The international Core rate is also billed annually per outlet. See the Core plan above for your market’s launch price."
       },
       {
-        "question": "What is included in the {{corePrice}} Core plan?",
+        "question": "What is included in the Core plan?",
         "answer": "Core includes cloud POS billing, KOT, table and floor management, cash shifts, outlet menu management, offers and coupons, split bills, restaurant GST billing, menu item tax profiles, reports, basic inventory, roles, unlimited users and terminals, and online onboarding."
       },
       {
@@ -100,7 +104,7 @@
       },
       {
         "question": "What should I compare in a restaurant billing software price?",
-        "answer": "Compare the restaurant billing software price against the same outlet count, annual term, supported devices and required workflows. RestaBee Core lists its single-outlet price and inclusions together, while add-ons and multi-outlet scope are quoted separately."
+        "answer": "Compare the restaurant billing software price for the same outlet count, subscription term, supported devices and required workflows. RestaBee Core lists its single-outlet rates and inclusions, while add-ons and multi-outlet scope are quoted separately."
       },
       {
         "question": "Which devices are supported?",

@@ -60,7 +60,7 @@
     "devicesTitle": "The right screen|for every part of service.",
     "devicesDescription": "Use the same restaurant POS software on desktop, tablet or phone. Menu items and active orders adapt to each screen.",
     "pricingTitle": "Affordable, fast POS|for restaurants.",
-    "pricingDescription": "Start with RestaBee Core for one outlet at ₹6,999 per year. Add KDS or table QR ordering when you need them, or request a custom quote for multiple outlets and advanced operations.",
+    "pricingDescription": "Start with RestaBee Core for one outlet. Add KDS or table QR ordering when you need them, or request a custom quote for multiple outlets and advanced operations.",
     "demoIntroTitle": "Make the demo|about your restaurant.",
     "demoIntroDescription": "You know where service gets complicated. Bring those moments to the conversation.",
     "faqTitle": "A few useful|details.",
@@ -184,7 +184,6 @@
     ]
   },
   "homePricing": {
-    "priceLabel": "₹6,999 / outlet / year",
     "coreFeatures": [
       "Cloud POS, KOT and table service",
       "Billing, split bills and GST setup",

@@ -53,6 +53,10 @@ const schema = {
     {featuredArticle && (
       <section class="blog-featured container" aria-labelledby="featured-heading">
         <div class="featured-card">
+          {featuredArticle.data.featuredImage && (
+            <img class="blog-card-image" src={featuredArticle.data.featuredImage.src} alt={featuredArticle.data.featuredImage.alt}
+              width={featuredArticle.data.featuredImage.width} height={featuredArticle.data.featuredImage.height} loading="lazy" decoding="async" />
+          )}
           <div class="featured-content">
             <div class="featured-meta">
               <span class="category-badge">{featuredArticle.data.category}</span>
@@ -87,7 +91,11 @@ const schema = {
       <div class="articles-grid">
         {sortedArticles.map(article => (
           <article class="article-card">
-            <div class="card-meta">
+            {article.data.featuredImage && (
+            <img class="blog-card-image" src={article.data.featuredImage.src} alt={article.data.featuredImage.alt}
+              width={article.data.featuredImage.width} height={article.data.featuredImage.height} loading="lazy" decoding="async" />
+          )}
+          <div class="card-meta">
               <span class="category-badge">{article.data.category}</span>
               <span class="read-time">{article.data.readTime}</span>
             </div>
@@ -428,4 +436,8 @@ const schema = {
     justify-content: space-between;
   }
 }
+</style>
+
+<style>
+  .blog-card-image { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 0.75rem; margin-bottom: 1rem; }
 </style>

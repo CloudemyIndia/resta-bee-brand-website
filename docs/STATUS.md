@@ -1,5 +1,43 @@
 # Implementation state
 
+## Regional Core launch pricing — verified 2026-12-11
+
+| Claim | Scope and executed falsification command |
+| --- | --- |
+| The homepage and pricing route use the same annual offer card, adapted from the supplied HTML, with a curved gradient banner, calculated savings, the launch price followed by the struck-through regular price, three Core highlights, and a CTA to the demo form with the CMS-managed launch timing note immediately below. The homepage pricing header and CTA use consistent alignment and spacing. On the pricing page, the Core introduction and inclusions sit left of the top-aligned offer on desktop and stack above it on narrow screens. The inclusions use a divider and size to their content. | Local built preview. `node /tmp/layer-browser-smoke/restabee-pricing-layout.cjs` checked both routes at 320, 390, 768 and 1440 px, including launch-first same-row amounts, strikethrough, three highlights, CTA destination, desktop column alignment, mobile stacking, all 14 pricing inclusions, and heading and CTA spacing, and reflow at half the desktop CSS viewport width. Reviewed the captured mobile and desktop sections. `node scripts/report-pricing-contrast.mjs` passed all pairs, with offer text at 5.78:1 or higher. |
+| USD is the default displayed and structured offer. The same-origin lookup switches the card to INR for India. [Decision 0074](decisions/0074-usd-default-and-automatic-india-pricing.md). | Local. `npm run check && npm run build && git diff --check` passed with zero Astro diagnostics, 42 static pages, 27 page and 13 blog CMS entries, and static assertions for both markets and the default USD offer. `node /tmp/layer-browser-smoke/restabee-pricing.cjs` passed for India, US, Thailand, unknown country and failed lookups on both routes at all four widths. It also verified the savings labels, the absence of the dropdown and USD with JavaScript disabled. `python3 scripts/report-pricing-keywords.py` reported 5 primary matches in 887 words (0.564%) and all mapped supporting phrases. `python3 scripts/report-homepage-keyword-density.py` reported 14 primary matches in 1,233 words (1.135%) and all mapped supporting phrases. |
+| Astro dev and build preview use the real connection country on localhost. | Local dev on port 4321 and preview on port 8796. `curl -fsS http://127.0.0.1:4321/cdn-cgi/trace` and the same request on 8796 returned `loc=IN`. `node /tmp/layer-browser-smoke/restabee-local-country.cjs` then verified the real HTTP lookup, INR price and timing note on both pages on both servers. Production endpoint separately returned `loc=IN` via `curl -fsS https://restabee.com/cdn-cgi/trace` from this connection. [Local runbook](runbook.md#pricing-country-lookup). |
+| Only the launch timing note appears below the offer button in both currencies. | Local, 2026-12-11. `npm run check && npm run build && git diff --check` passed. A Python inspection of all four offer cards in `dist/index.html` and `dist/pricing/index.html` confirmed that the timing note directly follows the button and that the previous annual amount note is absent. |
+| The homepage offer card sits directly on the pricing section background. Three compact tiles sit alongside it and stack below on narrow screens. All three tiles share a neutral background and border. | Local, 2026-12-11. `npm run check && npm run build && git diff --check` passed. `node /tmp/layer-browser-smoke/restabee-pricing-layout.cjs` passed at 320, 390, 768 and 1440 px. Reviewed the desktop homepage capture. |
+
+## Blog links — verified 2026-12-11
+
+- Local/dev: Native Astro article prose links and links inside rich blocks use the same brown as article source links and show an underline. A disposable fixture with a Layer rich-text article passed `npm run build` (42 pages and 109 files), and `node /tmp/layer-browser-smoke/all-inline-links.cjs` verified the rendered color and underline in Chromium.
+
+## Blog featured images — verified 2026-12-11
+
+| Claim | Scope and executed falsification command |
+| --- | --- |
+| A post’s featured image drives the article cover, blog listing, Open Graph, Twitter and BlogPosting schema. | Disposable local copy with an image selected through the CMS. `bash /tmp/layer-restabee-featured-build.sh` ran `npm run check` and `npm run build` and checked all five outputs. The build produced 42 pages and passed static verification. |
+
+## Blog publishing and discovery — verified 2026-12-11
+
+| Claim | Scope and executed falsification command |
+| --- | --- |
+| The Astro collection drives article routes, listing, sitemap, and llms.txt. | Disposable local copy. `npm run check && npm run build` passed with the exact JSON captured from the CMS pull-request fixture. Clean, added, revised and removed builds verified presence and absence across all four outputs. The added build produced 43 pages and verified 14 blog entries. [Decision 0072](decisions/0072-blog-discovery-from-astro-collection.md). |
+
+## Blog rich blocks — verified 2026-12-10
+
+| Claim | Scope and executed falsification command |
+| --- | --- |
+| The Astro article renderer supports Layer-authored block content inside the existing article layout. Paragraph fields retain their string type. | Local disposable copy with a CMS-generated edit. `npm run check && npm run build` passed with zero diagnostics and 42 pages. The build verifier matched 13 blog entries to Pages CMS fields. Generated HTML contained the expected lists, quote, code, divider, image and heading. No production deployment. |
+
+## Blog inline formatting — verified 2026-12-10
+
+| Claim | Scope and executed falsification command |
+| --- | --- |
+| The Astro blog validates and renders Layer inline paragraph content inside the existing article layout. Paragraph fields retain their string type for Pages CMS and legacy articles remain valid. | Local disposable copy with the CMS-generated article. `npm run check && npm run build` passed with zero Astro diagnostics and 42 pages. The build verifier matched all 13 blog entries to Pages CMS fields. HTML inspection found the expected strong, emphasis, code, strike, and relative link elements. No production deployment. |
+
 ## Google Play download badge placements — verified 2026-12-09
 | Claim | Scope and executed falsification command |
 | --- | --- |
@@ -125,6 +163,7 @@ Visual review, dev scope, 2026-10-27: `cat .impeccable/review/finish-verdict.md`
 Production scope: homepage deployment and the SEO endpoints listed above were verified live on 2026-11-03. No GitHub Pages setting change, push, DNS change, Firebase association, email send or CRM write was performed by this agent. Search Console verification and sitemap submission remain pending owner action.
 
 ## Unresolved
+- 2026-12-11, production pricing: `curl -fsS --max-time 10 https://restabee.com/cdn-cgi/trace | awk -F= '$1=="loc" {print "loc=" $2}'` returned `loc=IN` from this connection. The refreshed offer has not been deployed, so production market switching remains unverified.
 - The 2026-12-09 homepage and pricing badge placements pass source, build and HTTP checks, but rendered desktop/mobile review is still unverified because the browser access host was unavailable.
 - Phase 2B route visual review remains pending. Live HTTP 200 responses were verified for the named public routes on 2026-12-04; responsive browser captures, keyboard/screen-reader checks, Lighthouse/Speed Index and field Core Web Vitals remain unverified.
 - Navigation conflict resolved by the user on 2026-11-12: Blog is added to desktop and mobile main navigation, overriding the scope in [decision 0042](decisions/0042-features-directory-and-main-navigation.md); recorded in [decision 0057](decisions/0057-blog-navigation-and-related-guide-links.md).

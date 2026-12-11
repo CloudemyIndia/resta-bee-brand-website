@@ -183,9 +183,6 @@ content:
           - name: priceLabel
             label: Core annual price cadence
             type: string
-          - name: priceNote
-            label: Price and tax note
-            type: text
           - name: coreSectionTitle
             label: Core inclusions heading
             type: string
@@ -2022,9 +2019,6 @@ content:
         label: Homepage plan summary
         type: object
         fields:
-          - name: priceLabel
-            label: Starting price label
-            type: string
           - name: coreFeatures
             label: Homepage Core features
             type: string
@@ -2055,7 +2049,22 @@ content:
         type: object
         fields:
           - name: coreAnnualPrice
-            label: Single-outlet Core annual price in INR
+            label: Single-outlet Core annual launch price in INR
+            type: number
+          - name: coreInrRegularAnnualPrice
+            label: Single-outlet Core regular annual price in INR
+            type: number
+          - name: coreLaunchOfferLabel
+            label: Core launch offer label
+            type: string
+          - name: coreLaunchOfferNote
+            label: Core launch offer note
+            type: string
+          - name: coreUsdAnnualPrice
+            label: Single-outlet Core annual launch price in USD
+            type: number
+          - name: coreUsdRegularAnnualPrice
+            label: Single-outlet Core regular annual price in USD
             type: number
           - name: coreFeatures
             label: Core plan inclusions

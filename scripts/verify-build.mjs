@@ -164,7 +164,14 @@ const solutionsDescription = solutionsIndex.match(/<meta name="description" cont
 assert(solutionsDescription.length >= 50 && solutionsDescription.length <= 170, 'Solutions description meets the configured SEO length limits');
 assert(solutionsIndex.includes('<a href="/solutions/" aria-current="page">Solutions</a>') && solutionsIndex.includes('aria-label="Mobile navigation"'), 'Solutions directory is active in the shared navigation, including its mobile menu');
 for (const route of ['/solutions/cafe-pos/','/solutions/qsr-pos/','/solutions/takeaway-pos/','/solutions/cloud-kitchen-pos/','/solutions/bakery-pos/']) assert(solutionsIndex.includes(`href="${route}"`), `Solutions directory links to existing route ${route}`);
-assert.deepEqual(sitemapUrls, ['https://restabee.com/', 'https://restabee.com/features/', 'https://restabee.com/features/restaurant-billing-software/','https://restabee.com/features/split-billing/','https://restabee.com/features/restaurant-gst-billing/', 'https://restabee.com/pricing/', 'https://restabee.com/features/kitchen-display-system/', 'https://restabee.com/features/kot-management/', 'https://restabee.com/features/restaurant-menu-management/', 'https://restabee.com/features/multi-outlet-restaurant-management/', 'https://restabee.com/features/restaurant-order-management/','https://restabee.com/features/restaurant-table-management/','https://restabee.com/features/qr-code-table-ordering/','https://restabee.com/features/restaurant-cash-management/','https://restabee.com/features/restaurant-sales-reports/','https://restabee.com/features/restaurant-staff-management/','https://restabee.com/solutions/','https://restabee.com/solutions/cafe-pos/','https://restabee.com/solutions/qsr-pos/','https://restabee.com/solutions/takeaway-pos/','https://restabee.com/solutions/cloud-kitchen-pos/','https://restabee.com/solutions/bakery-pos/','https://restabee.com/restaurant-management-software/','https://restabee.com/contact/','https://restabee.com/about/','https://restabee.com/privacy-policy/','https://restabee.com/blog/','https://restabee.com/blog/what-is-kot-in-restaurant/','https://restabee.com/blog/restaurant-pos-buying-checklist/','https://restabee.com/blog/restaurant-pos-cost-india/','https://restabee.com/blog/what-is-restaurant-pos/','https://restabee.com/blog/best-restaurant-pos-software-india/','https://restabee.com/blog/kot-vs-kds/','https://restabee.com/blog/restaurant-gst-bill-format/','https://restabee.com/blog/how-to-switch-restaurant-pos/','https://restabee.com/blog/restaurant-menu-management-guide/','https://restabee.com/blog/free-vs-paid-restaurant-billing-software/','https://restabee.com/blog/qr-table-ordering-guide/','https://restabee.com/blog/petpooja-alternative/','https://restabee.com/blog/restaurant-staff-shift-management-guide/'], 'Sitemap contains canonical public routes and all blog articles');
+const publishedBlogEntries = readdirSync('src/content/blog')
+  .filter((name) => name.endsWith('.json'))
+  .map((name) => JSON.parse(readFileSync(`src/content/blog/${name}`, 'utf8')));
+const blogUrls = publishedBlogEntries.map(({ slug }) => `https://restabee.com/blog/${slug}/`);
+const staticSitemap = readFileSync('src/content/discovery/sitemap.xml', 'utf8');
+const staticSitemapUrls = [...staticSitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
+assert.deepEqual([...sitemapUrls].sort(), [...staticSitemapUrls, ...blogUrls].sort(), 'Sitemap contains every canonical public route exactly once');
+for (const url of blogUrls) assert(llms.includes(`](${url})`), `llms.txt links to ${url}`);
 const billing = readFileSync('dist/features/restaurant-billing-software/index.html', 'utf8');
 const splitBilling = readFileSync('dist/features/split-billing/index.html', 'utf8');
 const restaurantGstBilling = readFileSync('dist/features/restaurant-gst-billing/index.html', 'utf8');
@@ -537,22 +544,17 @@ assert(billing.includes('billing-order') && billing.includes('billing-services')
 assert((billing.match(/<details\b/g) || []).length >= 7, 'Billing page answers common billing and collection questions');
 const pricingContent = JSON.parse(readFileSync('src/content/pages/pricing.json', 'utf8'));
 const expectedCorePrice = pricingContent.pricingOptions.coreAnnualPrice;
-const expectedCorePriceLabel = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(expectedCorePrice);
-const interpolateCorePrice = value => typeof value === 'string'
-  ? value.replaceAll('{{corePrice}}', `₹${expectedCorePriceLabel}`)
-  : Array.isArray(value) ? value.map(interpolateCorePrice)
-    : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, interpolateCorePrice(item)]))
-      : value;
-const expectedPricingTitle = interpolateCorePrice(pricingContent.seo.title);
-const expectedPricingDescription = interpolateCorePrice(pricingContent.seo.description);
+const expectedCorePriceLabel = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(expectedCorePrice);
+const expectedPricingTitle = pricingContent.seo.title;
+const expectedPricingDescription = pricingContent.seo.description;
 assert.equal((pricing.match(/<h1[\s>]/g) || []).length, 1, 'Pricing page has exactly one H1');
-assert(pricing.includes(`<title>${expectedPricingTitle}</title>`), 'Pricing title reflects the CMS-managed single-outlet starting price');
+assert(pricing.includes(`<title>${expectedPricingTitle}</title>`), 'Pricing title reflects the CMS-managed pricing page title');
 const pricingTitle = pricing.match(/<title>(.*?)<\/title>/)?.[1] || '';
 const pricingDescription = pricing.match(/<meta name="description" content="([^"]*)"/)?.[1] || '';
 assert(pricingTitle.length <= 65 && pricingDescription.length >= 50 && pricingDescription.length <= 170, 'Pricing title and description meet configured SEO limits');
-assert.equal(pricingDescription, expectedPricingDescription, 'Pricing meta description uses the CMS-managed Core price');
+assert.equal(pricingDescription, expectedPricingDescription, 'Pricing meta description is CMS-managed');
 assert(pricing.includes('<link rel="canonical" href="https://restabee.com/pricing/"') && pricing.includes('<meta name="robots" content="index,follow"'), 'Pricing page has a self-canonical and is indexable');
-assert(pricing.includes('restaurant POS software price') && pricing.includes(`₹${expectedCorePriceLabel}`) && pricing.includes('Core') && pricing.includes('Table QR ordering') && pricing.includes('Kitchen Display System') && pricing.includes('Basic inventory management'), 'Pricing page publishes CMS-managed Core price, included scope and paid add-ons');
+assert(pricing.includes('restaurant POS software price') && pricing.includes(expectedCorePriceLabel) && pricing.includes('Core') && pricing.includes('Table QR ordering') && pricing.includes('Kitchen Display System') && pricing.includes('Basic inventory management'), 'Pricing page publishes CMS-managed Core price, included scope and paid add-ons');
 assert(!pricing.includes('{{corePrice}}'), 'Pricing page renders every CMS price token before publication');
 assert(pricing.includes('10:00 am to 10:00 pm IST') && pricing.includes('Web') && pricing.includes('Android') && pricing.includes('iOS') && pricing.includes('Mac') && pricing.includes('Windows'), 'Pricing page lists supported platforms and support hours');
 assert.equal((pricing.match(/https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.restabee\.pos/g) || []).length, 1, 'Pricing page includes one Play Store badge in the supported-devices section');
@@ -568,9 +570,20 @@ assert.equal(pricingSchema['@type'], 'WebPage', 'Pricing route uses WebPage sche
 assert.equal(pricingSchema.breadcrumb['@type'], 'BreadcrumbList', 'Pricing schema describes its visible breadcrumb');
 assert.equal(pricingSchema.mainEntity['@type'], 'Service', 'Pricing page identifies the Core subscription as a service');
 assert.equal(pricingSchema.mainEntity.offers['@type'], 'Offer', 'Core subscription has an Offer entity');
-assert.equal(pricingSchema.mainEntity.offers.price, expectedCorePrice, 'Structured offer price matches the CMS-managed single-outlet Core price');
-assert.equal(pricingSchema.mainEntity.offers.priceCurrency, 'INR', 'Structured offer uses the INR currency code');
-assert(new RegExp(`<strong[^>]*>${expectedCorePriceLabel}<\\/strong>[\\s\\S]*?per outlet \/ year`).test(pricing), 'Visible Core price and term match the structured offer');
+assert.equal(pricingSchema.mainEntity.offers.price, pricingContent.pricingOptions.coreUsdAnnualPrice, 'Structured offer price matches the default USD Core launch price');
+assert.equal(pricingSchema.mainEntity.offers.priceCurrency, 'USD', 'Structured offer uses the default USD currency code');
+const usdFormat = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const inrFormat = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
+for (const page of [home, pricing]) {
+  const unscopedMarkup = page.replace(/ data-astro-cid-[\w-]+/g, '');
+  assert(unscopedMarkup.includes('data-market="international" class="launch-offer"') && unscopedMarkup.includes('data-market="india" class="launch-offer" hidden'), 'Both routes show USD by default and hide INR until detection');
+  assert.equal(unscopedMarkup.split(pricingContent.pricingOptions.coreLaunchOfferNote).length - 1, 2, 'Each market renders the CMS-managed launch offer note');
+  assert(!page.includes('Pricing market'), 'Market detection requires no currency dropdown');
+  assert(unscopedMarkup.includes(`<strong>${expectedCorePriceLabel}</strong>`), 'Both routes render the CMS-managed INR launch price');
+  assert(page.includes(pricingContent.pricingOptions.coreLaunchOfferLabel) && unscopedMarkup.includes(`<s>${inrFormat.format(pricingContent.pricingOptions.coreInrRegularAnnualPrice)}</s>`), 'Both routes render the regular INR price and offer label');
+  assert(unscopedMarkup.includes(`<strong>${usdFormat.format(pricingContent.pricingOptions.coreUsdAnnualPrice)}</strong>`), 'Both routes render the CMS-managed annual USD launch price');
+  assert(unscopedMarkup.includes(`<s>${usdFormat.format(pricingContent.pricingOptions.coreUsdRegularAnnualPrice)}</s>`), 'Both routes strike through the regular USD price');
+}
 assert(pricing.includes('<main id="main"') && pricing.includes('aria-label="Breadcrumb"'), 'Pricing page has labelled landmarks');
 assert.equal((kitchen.match(/<h1[\s>]/g) || []).length, 1, 'Kitchen display page has exactly one H1');
 assert(kitchen.includes('<title>Kitchen Display System for Restaurants | RestaBee</title>'), 'Kitchen display title targets the workbook primary query');
@@ -606,6 +619,12 @@ assert(kot.includes('/features/kitchen-display-system/') && kot.includes('/featu
 assert(kitchen.includes('/features/kot-management/'), 'Kitchen display page links to KOT management');
 
 const blogIndex = readFileSync('dist/blog/index.html', 'utf8');
+for (const { slug } of publishedBlogEntries) {
+  const path = `/blog/${slug}/`;
+  assert(blogIndex.includes(`href="${path}"`), `Blog index links to ${path}`);
+  assert(files.includes(`dist${path}index.html`), `Build emits ${path}`);
+}
+
 const blogIndexTemplate = readFileSync('src/pages/blog/index.astro', 'utf8');
 assert(blogIndexTemplate.includes("getCollection('blog')") && !blogIndexTemplate.includes('publish !== false'), 'Blog listing includes every blog collection entry without a publication exception');
 assert.equal((blogIndex.match(/<h1[\s>]/g) || []).length, 1, 'Blog index page has exactly one H1');
@@ -698,7 +717,7 @@ assert(staffShiftGuide.includes('BlogPosting') && staffShiftGuide.includes('Brea
 assert(staffShiftGuide.includes('href="/features/restaurant-staff-management/"') && staffShiftGuide.includes('href="/features/restaurant-cash-management/"'), 'Restaurant staff shift guide links to supported staff-access and cash-close workflows');
 assert(staffShiftGuide.includes('does not create employee rosters') && staffShiftGuide.includes('not an employee time clock or a payroll calculation'), 'Restaurant staff shift guide states current capability boundaries');
 const builtBlogPages = [kotArticle, checklistArticle, costArticle, posExplainer, vendorComparison, kotVsKds, gstBillGuide, posMigrationGuide, menuManagementGuide, freeVsPaidGuide, petpoojaAlternativeGuide, qrTableOrderingGuide, staffShiftGuide];
-assert(builtBlogPages.every(page => !page.includes('/pos-images/') && !page.includes('product-screen-frame') && !page.includes('article-featured-image')), 'Blog articles do not use POS screenshots or device frames');
+assert(builtBlogPages.every(page => !page.includes('/pos-images/') && !page.includes('product-screen-frame')), 'Blog articles do not use POS screenshots or device frames');
 assert(builtBlogPages.every(page => !page.includes('print-checklist') && !page.includes('printable-checklist') && !page.includes('data-print-checklist')), 'Blog articles do not include print-only checklist controls');
 const blogArticleTemplate = readFileSync('src/pages/blog/[slug].astro', 'utf8');
 assert(!blogArticleTemplate.includes('isPublished') && !blogArticleTemplate.includes('publish !== false'), 'Blog article template uses the same indexable publication path for every article');

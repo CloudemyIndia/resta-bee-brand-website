@@ -1,0 +1,52 @@
+---
+import { readBlogParagraph, safeBlogLink } from '../content/blog-paragraph';
+import { readAstroRichBlock, renderAstroRichBlock } from '../content/blog-rich-block';
+
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+const runs = readBlogParagraph(value);
+const block = readAstroRichBlock(value);
+---
+{block ? (
+  <div class="blog-rich-block" set:html={renderAstroRichBlock(block)} />
+) : (
+<p class="blog-paragraph">{!runs ? value : runs.map((run) => {
+  const href = safeBlogLink(run.href);
+  const Link = href ? 'a' : Fragment;
+  const Strong = run.bold ? 'strong' : Fragment;
+  const Emphasis = run.italic ? 'em' : Fragment;
+  const Code = run.code ? 'code' : Fragment;
+  const Strike = run.strike ? 's' : Fragment;
+  return run.text === '\n'
+    ? <br />
+    : <Link {...(href ? { href } : {})}><Strong><Emphasis><Code><Strike>{run.text}</Strike></Code></Emphasis></Strong></Link>;
+})}</p>
+)}
+
+<style>
+  a[href], .blog-rich-block :global(a[href]) {
+    color: #78320f;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .blog-rich-block {
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+  }
+  .blog-rich-block :global(pre),
+  .blog-rich-block :global(table) {
+    max-width: 100%;
+    overflow: auto;
+  }
+  .blog-rich-block :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  .blog-rich-block :global(ul),
+  .blog-rich-block :global(ol) {
+    padding-inline-start: 1.5rem;
+  }
+</style>

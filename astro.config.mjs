@@ -1,2 +1,18 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({ site: 'https://restabee.com', output: 'static' });
+
+const site = 'https://restabee.com';
+const localTraceProxy = {
+  '/cdn-cgi/trace': {
+    target: site,
+    changeOrigin: true,
+  },
+};
+
+export default defineConfig({
+  site,
+  output: 'static',
+  vite: {
+    server: { proxy: localTraceProxy },
+    preview: { proxy: localTraceProxy },
+  },
+});

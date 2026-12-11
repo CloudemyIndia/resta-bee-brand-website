@@ -2,6 +2,10 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// Layer CMS capability: blog-paragraph-inline-v1
+// Layer CMS capability: blog-paragraph-block-v1
+import { blogParagraph } from './content/blog-paragraph';
+
 const pages = defineCollection({
   loader: glob({ base: './src/content/pages', pattern: '*.json' }),
   schema: z.object({
@@ -47,17 +51,27 @@ const pages = defineCollection({
     }).optional(),
     pricingOptions: z.object({
       coreAnnualPrice: z.number().int().positive(),
+      coreInrRegularAnnualPrice: z.number().int().positive(),
+      coreLaunchOfferLabel: z.string().min(1),
+      coreLaunchOfferNote: z.string().min(1),
+      coreUsdAnnualPrice: z.number().int().positive(),
+      coreUsdRegularAnnualPrice: z.number().int().positive(),
       coreFeatures: z.array(z.string()),
       addOns: z.array(z.object({ title: z.string(), description: z.string() })),
       customOptions: z.array(z.object({ title: z.string(), description: z.string(), includes: z.array(z.string()) })),
       platforms: z.array(z.string()),
       faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
+    }).refine(rates => rates.coreInrRegularAnnualPrice > rates.coreAnnualPrice, {
+      path: ['coreInrRegularAnnualPrice'],
+      message: 'The regular INR price must exceed the launch offer.',
+    }).refine(rates => rates.coreUsdRegularAnnualPrice > rates.coreUsdAnnualPrice, {
+      path: ['coreUsdRegularAnnualPrice'],
+      message: 'The regular USD price must exceed the launch offer.',
     }).optional(),
     homePricing: z.object({
       coreFeatures: z.array(z.string()),
       addOns: z.array(z.object({ title: z.string(), description: z.string() })),
       customOptions: z.array(z.object({ title: z.string(), description: z.string() })),
-      priceLabel: z.string(),
     }).optional(),
     kitchenLists: z.object({
       workflowSteps: z.array(z.object({ number: z.string(), title: z.string(), description: z.string() })),
@@ -362,12 +376,12 @@ const blog = defineCollection({
     sections: z.array(z.object({
       id: z.string(),
       heading: z.string(),
-      paragraphs: z.array(z.string()).default([]),
+      paragraphs: z.array(blogParagraph).default([]),
       sourceIds: z.array(z.string()).optional(),
-      paragraphs_after: z.array(z.string()).optional(),
+      paragraphs_after: z.array(blogParagraph).optional(),
       subsections: z.array(z.object({
         heading: z.string(),
-        paragraphs: z.array(z.string()).default([]),
+        paragraphs: z.array(blogParagraph).default([]),
       })).optional(),
       callout: z.object({
         title: z.string(),
