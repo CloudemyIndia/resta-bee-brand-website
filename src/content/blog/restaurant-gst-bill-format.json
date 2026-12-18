@@ -17,12 +17,10 @@
   "publishDate": "2026-12-01",
   "updatedDate": "2026-12-04",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Billing & tax",
   "readTime": "8 min read",
-  "featured": false,
   "excerpt": "A field-by-field restaurant invoice guide covering tax invoices, bills of supply, item lines, discounts, FSSAI numbers and print checks.",
   "tableOfContents": [
     { "id": "invoice-layout", "title": "A restaurant invoice layout" },

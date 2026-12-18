@@ -3,6 +3,8 @@ import '../../styles/home.css';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import SiteHeader from '../../components/SiteHeader.astro';
 import SiteFooter from '../../components/SiteFooter.astro';
+import RecipeCostCalculator from '../../components/RecipeCostCalculator.astro';
+import FoodCostCalculator from '../../components/FoodCostCalculator.astro';
 import BlogParagraph from '../../components/BlogParagraph.astro';
 import Mark from '../../components/Mark.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
@@ -20,7 +22,7 @@ interface Props {
 }
 
 const { article } = Astro.props;
-const { seo, title, subtitle, publishDate, updatedDate, author, category, readTime, featuredImage, tableOfContents, sections, faqs, relatedLinks, sources } = article.data;
+const { seo, title, subtitle, publishDate, updatedDate, author, category, readTime, featuredImage, tableOfContents, sections, faqs, relatedLinks, sources, foodCostCalculator, recipeCostCalculator } = article.data;
 
 const schema = {
   '@context': 'https://schema.org',
@@ -81,33 +83,35 @@ const schema = {
       <div class="article-hero-inner">
         <div class="article-meta-top">
           <span class="category-badge">{category}</span>
-          <span class="read-time">{readTime}</span>
         </div>
         <h1>{title}</h1>
         <p class="article-lede">{subtitle}</p>
-        <div class="article-author-bar">
-          <div class="author-info">
-            <span class="author-name">{author.name}</span>
-            <span class="author-role">{author.role}</span>
-          </div>
-          <div class="article-dates">
-            <span>Published: <time datetime={publishDate}>{new Date(publishDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
-            {updatedDate && updatedDate !== publishDate && (
-              <span>Updated: <time datetime={updatedDate}>{new Date(updatedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
-            )}
-          </div>
+      </div>
+      <div class="article-author-bar">
+        <div class="author-info">
+          <svg class="byline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="6.25" r="3.25" />
+            <path d="M3.5 17c.55-3.05 2.86-4.75 6.5-4.75s5.95 1.7 6.5 4.75" />
+          </svg>
+          <span class="author-name">{author.name}</span>
+        </div>
+        <span class="read-time">
+          <svg class="byline-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.25" />
+            <path d="M10 5.75v4.5l3 1.75" />
+          </svg>
+          {readTime}
+        </span>
+        <div class="article-dates">
+          <span>Published: <time datetime={publishDate}>{new Date(publishDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
+          {updatedDate && updatedDate !== publishDate && (
+            <span>Updated: <time datetime={updatedDate}>{new Date(updatedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
+          )}
         </div>
       </div>
     </header>
 
-    {featuredImage && (
-      <figure class="article-featured-image container">
-        <img src={featuredImage.src} alt={featuredImage.alt} width={featuredImage.width} height={featuredImage.height} loading="lazy" decoding="async" />
-        {featuredImage.caption && (
-          <figcaption>{featuredImage.caption}</figcaption>
-        )}
-      </figure>
-    )}
+    {recipeCostCalculator && <RecipeCostCalculator copy={recipeCostCalculator} />}
 
     <div class="article-layout container">
       <aside class="article-sidebar" aria-label="Table of contents">
@@ -155,9 +159,17 @@ const schema = {
           </ol>
         </details>
 
+        {featuredImage && (
+          <figure class="article-featured-image article-featured-image-body">
+            <img src={featuredImage.src} alt={featuredImage.alt} width={featuredImage.width} height={featuredImage.height} loading="lazy" decoding="async" />
+            {featuredImage.caption && <figcaption>{featuredImage.caption}</figcaption>}
+          </figure>
+        )}
+
         {sections.map(section => (
           <section id={section.id} class="content-block">
             <h2>{section.heading}</h2>
+            {foodCostCalculator && section.id === 'calculate' && <FoodCostCalculator copy={foodCostCalculator} />}
 
             {section.paragraphs.map(para => (
               <BlogParagraph value={para} />
@@ -271,9 +283,20 @@ const schema = {
         {sources.length > 0 && (
           <section class="article-sources" aria-labelledby="sources-heading">
             <h2 id="sources-heading">Sources and further reading</h2>
-            <ol>
-              {sources.map(source => (
-                <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a><span> · Checked {new Date(source.accessedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span></li>
+            <ol class="source-list">
+              {sources.map((source, index) => (
+                <li class="source-item">
+                  <span class="source-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <div class="source-detail">
+                    <a href={source.url} target="_blank" rel="noopener noreferrer">
+                      {source.title}
+                      <svg class="source-external" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M5 11 11.5 4.5M6 4.5h5.5V10" />
+                      </svg>
+                    </a>
+                    <span class="source-date">Checked {new Date(source.accessedDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                  </div>
+                </li>
               ))}
             </ol>
           </section>
@@ -319,18 +342,21 @@ const schema = {
 }
 
 .article-hero {
-  padding-top: 42px;
-  padding-bottom: 36px;
+  padding-top: 32px;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
 .article-hero-inner {
   max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
 }
 .article-meta-top {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 .category-badge {
   display: inline-block;
@@ -354,34 +380,47 @@ const schema = {
   color: var(--ink);
 }
 .article-lede {
-  margin-top: 18px;
+  margin-top: 14px;
   color: #51574e;
   font-size: 18px;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 .article-author-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  justify-content: center;
+  gap: 8px 24px;
   flex-wrap: wrap;
-  margin-top: 28px;
-  padding-top: 18px;
-  border-top: 1px solid #eeeee6;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
   font-size: 13px;
   color: #62665d;
 }
 .author-info {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.byline-icon {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .author-name {
   font-weight: 700;
   color: var(--ink);
 }
-.author-role {
-  color: #73776d;
+.read-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .article-dates {
   display: flex;
@@ -401,12 +440,26 @@ const schema = {
   margin-inline: auto;
   object-fit: contain;
 }
+.article-featured-image-body {
+  width: 80%;
+  margin: 0 0 28px;
+  justify-self: start;
+}
+.article-featured-image-body img {
+  max-width: 100%;
+  max-height: none;
+  margin-inline: 0;
+  border-radius: 16px;
+}
 .article-featured-image figcaption {
   margin-top: 13px;
   color: #51574e;
   font-size: 12px;
   line-height: 1.5;
   text-align: center;
+}
+.article-featured-image-body figcaption {
+  text-align: left;
 }
 .source-note {
   margin-top: 12px;
@@ -421,20 +474,99 @@ const schema = {
   text-underline-offset: 3px;
 }
 .article-sources {
-  margin-top: 48px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f6f5ef;
 }
-.article-sources h2 { margin-bottom: 14px; }
-.article-sources ol { padding-left: 22px; }
-.article-sources li { margin: 8px 0; line-height: 1.6; }
-.article-sources li span { color: #62665d; font-size: 13px; }
+.article-sources h2 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+.source-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.source-item {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 13px 15px;
+  border: 1px solid #e7e4d9;
+  border-radius: 11px;
+  background: #fffefa;
+}
+.source-index {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 9px;
+  background: #ffe7cf;
+  color: #963b18;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.source-detail {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.article-sources a {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  color: #78320f;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+.article-sources a:hover {
+  text-decoration: underline;
+}
+.article-sources a:focus-visible {
+  border-radius: 3px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.source-external {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.source-date {
+  flex: 0 0 auto;
+  color: #62665d;
+  font-size: 12px;
+  line-height: 1.4;
+}
 
 .article-layout {
   display: grid;
-  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
-  gap: clamp(36px, 6vw, 72px);
-  padding-top: 48px;
+  grid-template-columns: minmax(220px, 0.34fr) minmax(0, 1fr);
+  gap: clamp(32px, 4vw, 56px);
+  max-width: 1156px;
+  padding-top: 40px;
+  margin-inline: auto;
   align-items: start;
   min-width: 0;
 }
@@ -504,7 +636,7 @@ const schema = {
 
 .mobile-toc {
   display: none;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   padding: 16px 20px;
   min-width: 0;
   max-width: 100%;
@@ -566,7 +698,7 @@ const schema = {
   width: 100%;
 }
 .content-block {
-  margin-bottom: 48px;
+  margin-bottom: 40px;
   min-width: 0;
 }
 .content-block h2 {
@@ -574,20 +706,20 @@ const schema = {
   line-height: 1.18;
   letter-spacing: -0.03em;
   color: var(--ink);
-  margin-bottom: 18px;
-  padding-top: 8px;
+  margin-bottom: 14px;
+  padding-top: 4px;
 }
 .content-block p,
 .content-block :global(.blog-paragraph),
 .content-block :global(.blog-rich-block) {
   color: #42473e;
   font-size: 16px;
-  line-height: 1.78;
-  margin-bottom: 16px;
+  line-height: 1.7;
+  margin-bottom: 12px;
 }
 
 .article-callout {
-  margin-block: 28px;
+  margin-block: 22px;
   padding: 24px 28px;
   background: #f1eee5;
   border: 1px solid #dedacd;
@@ -616,14 +748,14 @@ const schema = {
 .article-checklist {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-block: 24px;
+  gap: 12px;
+  margin-block: 20px;
 }
 .checklist-item {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 16px 20px;
+  gap: 12px;
+  padding: 13px 16px;
   background: #fffefa;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -660,7 +792,7 @@ const schema = {
   max-width: 100%;
   min-width: 0;
   overscroll-behavior-x: contain;
-  margin-block: 28px;
+  margin-block: 22px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fffefa;
@@ -715,8 +847,8 @@ const schema = {
 }
 
 .article-faqs {
-  margin-top: 56px;
-  padding-top: 36px;
+  margin-top: 40px;
+  padding-top: 28px;
   border-top: 1px solid var(--line);
   min-width: 0;
 }
@@ -769,8 +901,8 @@ const schema = {
 }
 
 .related-features-box {
-  margin-top: 56px;
-  padding: 34px 38px;
+  margin-top: 40px;
+  padding: 28px 32px;
   background: #f1eee5;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -784,7 +916,7 @@ const schema = {
 .related-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 .related-card {
   padding: 20px;
@@ -819,7 +951,7 @@ const schema = {
 }
 
 .bottom-article-cta {
-  margin-top: 48px;
+  margin-top: 40px;
 }
 .cta-card {
   display: flex;
@@ -876,6 +1008,7 @@ const schema = {
   .article-content,
   .content-block,
   .article-faqs,
+  .article-sources,
   .related-features-box,
   .bottom-article-cta {
     min-width: 0;
@@ -900,10 +1033,37 @@ const schema = {
   .article-lede {
     font-size: 16px;
   }
+  .article-sources {
+    padding: 18px 14px;
+  }
+  .article-sources h2 {
+    margin-bottom: 14px;
+    font-size: 24px;
+  }
+  .source-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    padding: 12px;
+  }
+  .source-index {
+    width: 28px;
+    height: 28px;
+  }
+  .source-detail {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
   .article-author-bar {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
+  }
+  .author-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
   }
   .cta-card {
     flex-direction: column;

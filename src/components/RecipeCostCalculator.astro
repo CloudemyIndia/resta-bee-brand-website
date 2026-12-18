@@ -1,0 +1,295 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  copy: NonNullable<CollectionEntry<'blog'>['data']['recipeCostCalculator']>;
+}
+
+const { copy } = Astro.props;
+const resultNames = ['ingredientCost', 'percentage', 'fullCost', 'remaining', 'targetPrice', 'batchCost'] as const;
+---
+
+<section class="recipe-tool container" aria-labelledby="recipe-tool-title">
+  <h2 id="recipe-tool-title">{copy.heading}</h2>
+  <noscript><p>{copy.noScript}</p></noscript>
+  <div class="recipe-workspace" data-recipe-tool hidden>
+    <form class="recipe-inputs" data-recipe-form>
+      <div class="recipe-actions">
+        <button type="button" data-example="plate">{copy.plateExample}</button>
+        <button type="button" data-example="batch">{copy.batchExample}</button>
+        <button type="reset">{copy.clear}</button>
+        <a class="recipe-jump" href="#recipe-results">{copy.results}</a>
+      </div>
+
+      <div class="recipe-setup">
+      <label class="recipe-field">{copy.dish}<input name="dish" type="text" maxlength="100" /></label>
+      <div class="recipe-mode">
+        <label><input type="radio" name="mode" value="plate" checked /> {copy.plate}</label>
+        <label><input type="radio" name="mode" value="batch" /> {copy.batch}</label>
+      </div>
+      <label class="recipe-field" data-portions hidden>
+        {copy.portions}<input name="portions" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="1" />
+      </label>
+
+      </div>
+
+      <p class="recipe-help" id="ingredient-units">{copy.unitHelp}</p>
+      <div class="recipe-ingredients" data-ingredients></div>
+      <button class="button button-orange add-ingredient" type="button" data-add>{copy.add}</button>
+
+      <div class="recipe-field-grid">
+        <label class="recipe-field">{copy.selling}<input name="selling" type="number" inputmode="decimal" min="0.01" max="1000000000" step="0.01" /></label>
+        <label class="recipe-field">{copy.target}<input name="target" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" /></label>
+        {(['packaging', 'fuel', 'labour'] as const).map(name => (
+          <label class="recipe-field">{copy[name]}<input name={name} type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" /></label>
+        ))}
+      </div>
+
+      <template data-ingredient-template>
+        <fieldset class="ingredient-row">
+          <legend data-label={copy.ingredient}>{copy.ingredient}</legend>
+          <div class="ingredient-fields">
+            <label class="recipe-field ingredient-name"><span class="ingredient-caption">{copy.ingredient}</span><input name="ingredient" type="text" maxlength="100" /></label>
+            <label class="recipe-field"><span class="ingredient-caption">{copy.quantity}</span><input name="quantity" type="number" inputmode="decimal" min="0.001" max="1000000000" step="any" required /></label>
+            <label class="recipe-field"><span class="ingredient-caption">{copy.unit}</span><select name="unit" aria-describedby="ingredient-units"><option>g</option><option>kg</option><option>ml</option><option>L</option><option>pieces</option></select></label>
+            <label class="recipe-field"><span class="ingredient-caption">{copy.pack}</span><input name="pack" type="number" inputmode="decimal" min="0.001" max="1000000000" step="any" required /></label>
+            <label class="recipe-field"><span class="ingredient-caption">{copy.price}</span><input name="price" type="number" inputmode="decimal" min="0" max="1000000000" step="0.01" required /></label>
+            <label class="recipe-field"><span class="ingredient-caption">{copy.yield}</span><input name="yield" type="number" inputmode="decimal" min="0.01" max="100" step="0.01" value="100" required /></label>
+            <p class="ingredient-cost"><span class="ingredient-caption">{copy.lineCost}</span> <span data-line-cost>—</span></p>
+            <button type="button" data-remove aria-label={copy.remove} title={copy.remove}>×</button>
+          </div>
+        </fieldset>
+      </template>
+    </form>
+
+    <aside class="recipe-results" id="recipe-results" aria-labelledby="recipe-results-title">
+      <h3 id="recipe-results-title">{copy.results}</h3>
+      <div role="status" aria-atomic="true">
+        <p data-recipe-message data-initial={copy.initial} data-row-invalid={copy.rowInvalid} data-portions-invalid={copy.portionsInvalid} data-pricing-invalid={copy.pricingInvalid}>{copy.initial}</p>
+        <dl>
+          {resultNames.map(name => (
+            <div data-result-card={name} hidden={name === 'batchCost'}>
+              <dt>{copy[name]}</dt><dd data-recipe-result={name}>—</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const examples = {
+    plate: {
+      dish: 'Paneer wrap', portions: '1', selling: '150', target: '35', packaging: '6', fuel: '2', labour: '4',
+      rows: [
+        ['Paneer', '80', 'g', '1000', '400'],
+        ['Flatbread', '1', 'pieces', '1', '12'],
+        ['Chutney', '40', 'g', '1000', '200'],
+        ['Vegetables', '22', 'g', '1000', '100'],
+      ],
+    },
+    batch: {
+      dish: 'Dal', portions: '10', selling: '90', target: '30', packaging: '', fuel: '', labour: '',
+      rows: [
+        ['Lentils', '1200', 'g', '1000', '120'],
+        ['Tomatoes', '750', 'g', '1000', '40'],
+        ['Oil', '200', 'ml', '1000', '200'],
+        ['Spices', '60', 'g', '1000', '600'],
+      ],
+    },
+  };
+
+  const workspace = document.querySelector<HTMLElement>('[data-recipe-tool]');
+  const form = workspace?.querySelector<HTMLFormElement>('[data-recipe-form]');
+  const ingredients = form?.querySelector<HTMLElement>('[data-ingredients]');
+  const template = form?.querySelector<HTMLTemplateElement>('[data-ingredient-template]');
+  const message = workspace?.querySelector<HTMLElement>('[data-recipe-message]');
+  const portions = form?.querySelector<HTMLElement>('[data-portions]');
+  if (workspace && form && ingredients && template && message && portions) {
+    const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 });
+    const rate = new Intl.NumberFormat('en-IN', { style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fields = (root: ParentNode, name: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`[name="${name}"]`)!;
+    const input = (root: ParentNode, name: string) => fields(root, name) as HTMLInputElement;
+    const outputs = [...workspace.querySelectorAll<HTMLElement>('[data-recipe-result]')];
+    const batchCard = workspace.querySelector<HTMLElement>('[data-result-card="batchCost"]')!;
+    const addButton = form.querySelector<HTMLButtonElement>('[data-add]')!;
+
+    const getNumber = (root: ParentNode, name: string) => {
+      const field = input(root, name);
+      return field.value && field.validity.valid ? field.valueAsNumber : null;
+    };
+
+    const addRow = (values: string[] = []) => {
+      const row = template.content.firstElementChild!.cloneNode(true) as HTMLFieldSetElement;
+      ['ingredient', 'quantity', 'unit', 'pack', 'price'].forEach((name, index) => {
+        if (values[index] !== undefined) fields(row, name).value = values[index];
+      });
+      ingredients.append(row);
+      return row;
+    };
+
+    const render = () => {
+      const batch = form.querySelector<HTMLInputElement>('[name="mode"]:checked')?.value === 'batch';
+      portions.hidden = !batch;
+      batchCard.hidden = !batch;
+      const count = batch ? getNumber(form, 'portions') : 1;
+      let incomplete = false;
+      let invalid = false;
+      let total = 0;
+      for (const [index, row] of [...ingredients.querySelectorAll('fieldset')].entries()) {
+        const legend = row.querySelector('legend')!;
+        legend.textContent = `${legend.dataset.label} ${index + 1}`;
+        const quantity = getNumber(row, 'quantity');
+        const pack = getNumber(row, 'pack');
+        const price = getNumber(row, 'price');
+        const yieldPercent = getNumber(row, 'yield');
+        const line = row.querySelector<HTMLElement>('[data-line-cost]')!;
+        if (quantity === null || pack === null || price === null || yieldPercent === null) {
+          incomplete = true;
+          invalid ||= [...row.querySelectorAll('input')].some(field => field.validity.badInput || (field.value !== '' && !field.validity.valid));
+          line.textContent = '—';
+          continue;
+        }
+        const cost = quantity / (pack * yieldPercent / 100) * price;
+        total += cost;
+        line.textContent = money.format(cost);
+      }
+      const plateCost = !incomplete && count !== null ? total / count : null;
+      workspace.dataset.ready = String(plateCost !== null);
+      const selling = getNumber(form, 'selling');
+      const target = getNumber(form, 'target');
+      const invalidPricing = ['selling', 'target', 'packaging', 'fuel', 'labour'].some(name => !input(form, name).validity.valid);
+      const extras = ['packaging', 'fuel', 'labour'].map(name =>
+        input(form, name).value === '' && !input(form, name).validity.badInput ? 0 : getNumber(form, name));
+      const full = plateCost === null || extras.some(value => value === null) ? null
+        : plateCost + extras.reduce<number>((sum, value) => sum + (value ?? 0), 0);
+      const values: Record<string, string> = {
+        ingredientCost: plateCost === null ? '—' : money.format(plateCost),
+        percentage: plateCost === null || selling === null ? '—' : rate.format(plateCost / selling),
+        fullCost: full === null ? '—' : money.format(full),
+        remaining: full === null || selling === null ? '—' : money.format(selling - full),
+        targetPrice: plateCost === null || target === null ? '—' : money.format(plateCost / (target / 100)),
+        batchCost: plateCost === null ? '—' : money.format(total),
+      };
+      const feedback = invalid ? message.dataset.rowInvalid : count === null ? message.dataset.portionsInvalid
+        : invalidPricing ? message.dataset.pricingInvalid : incomplete ? message.dataset.initial : '';
+      if (message.textContent !== feedback) message.textContent = feedback ?? '';
+      message.hidden = !feedback;
+      for (const output of outputs) {
+        const value = values[output.dataset.recipeResult ?? ''] ?? '—';
+        if (output.textContent !== value) output.textContent = value;
+      }
+    };
+
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', render);
+    form.addEventListener('reset', () => {
+      ingredients.replaceChildren();
+      addRow();
+      queueMicrotask(render);
+    });
+    addButton.addEventListener('click', () => {
+      input(addRow(), 'ingredient').focus();
+      render();
+    });
+    form.addEventListener('click', event => {
+      if (!(event.target instanceof HTMLButtonElement)) return;
+      const example = event.target.dataset.example;
+      if (example === 'plate' || example === 'batch') {
+        const sample = examples[example];
+        for (const key of ['dish', 'portions', 'selling', 'target', 'packaging', 'fuel', 'labour'] as const) {
+          input(form, key).value = sample[key];
+        }
+        form.querySelector<HTMLInputElement>(`[name="mode"][value="${example}"]`)!.checked = true;
+        ingredients.replaceChildren();
+        sample.rows.forEach(addRow);
+        render();
+      }
+      if (event.target.hasAttribute('data-remove')) {
+        const row = event.target.closest('fieldset');
+        const next = row?.nextElementSibling ?? row?.previousElementSibling;
+        row?.remove();
+        if (!ingredients.childElementCount) addRow();
+        if (next) input(next, 'ingredient').focus();
+        else addButton.focus();
+        render();
+      }
+    });
+    addRow();
+    render();
+    workspace.hidden = false;
+  }
+</script>
+
+<style>
+  .recipe-tool { margin-block: 12px 64px; color: var(--ink); }
+  .recipe-tool h2 { margin-bottom: 18px; font-size: clamp(24px, 2.7vw, 34px); }
+  .recipe-workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(240px, .85fr); gap: 16px; align-items: start; }
+  .recipe-tool [hidden] { display: none; }
+  .recipe-inputs, .recipe-results { min-width: 0; padding: clamp(14px, 2.4vw, 25px); border-radius: 16px; }
+  .recipe-inputs { container-type: inline-size; border: 1px solid #dcd8cf; background: #fffefa; }
+  .recipe-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-bottom: 14px; border-bottom: 1px solid #e9e3d9; }
+  .recipe-actions button, .recipe-jump {
+    display: inline-flex; align-items: center; min-height: 42px; padding: 6px 10px; border: 1px solid #dcd8cf;
+    border-radius: 7px; color: #453b31; background: #faf8f3; font: inherit; font-size: .8125rem; font-weight: 650; cursor: pointer;
+  }
+  .recipe-actions button[type="reset"] { margin-inline-start: auto; border-color: transparent; background: transparent; }
+  .recipe-actions button:hover, .recipe-jump:hover { background: #efe8db; }
+  .recipe-jump { display: none; }
+  .recipe-setup { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; align-items: end; margin-top: 16px; }
+  .recipe-mode { display: flex; gap: 2px; padding: 3px; border: 1px solid #e2dcd2; border-radius: 9px; background: #f4f1eb; }
+  .recipe-mode label { position: relative; display: flex; align-items: center; min-height: 38px; padding: 4px 10px; border: 1px solid transparent; border-radius: 6px; font-size: .8125rem; cursor: pointer; }
+  .recipe-mode label:has(:checked) { border-color: #d7a277; color: #763411; background: #fff4e8; font-weight: 750; }
+  .recipe-mode input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .recipe-mode label:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .recipe-field { display: grid; gap: 4px; min-width: 0; font-size: .8125rem; font-weight: 650; color: #383b33; }
+  .recipe-field :is(input, select) { width: 100%; min-height: 44px; min-width: 0; padding: 6px 8px; color: var(--ink); border: 1px solid #a0988a; border-radius: 7px; background-color: #fff; font: inherit; }
+  .recipe-field select { appearance: none; padding-right: 34px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3 6 5 5 5-5' stroke='%2357341b' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 11px center; background-size: 16px; }
+  .recipe-field input:user-invalid { border-color: #a3311b; }
+  .recipe-tool :is(input, select, button, summary, a):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .recipe-help { margin: 16px 0 10px; color: #51574e; font-size: .8125rem; line-height: 1.5; }
+  .recipe-ingredients { display: grid; gap: 0; border-block: 1px solid #e4ded2; }
+  .ingredient-row { min-inline-size: 0; margin: 0; padding: 12px 0; border: 0; }
+  .ingredient-row + .ingredient-row { border-top: 1px solid #e4ded2; }
+  .ingredient-row legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ingredient-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 8px; }
+  .ingredient-fields label { grid-template-rows: 1fr auto; align-self: stretch; }
+  .ingredient-name { grid-column: 1 / -1; }
+  .ingredient-cost { display: grid; gap: 4px; margin: 0; color: #57321b; font-size: .75rem; font-weight: 700; }
+  .ingredient-cost [data-line-cost] { display: flex; align-items: center; min-height: 44px; padding: 5px 7px; border-radius: 6px; background: #f4eee3; overflow-wrap: anywhere; font-size: .875rem; font-variant-numeric: tabular-nums; }
+  [data-remove] { justify-self: start; min-width: 44px; min-height: 44px; padding: 0; border: 1px solid #ddd6c9; border-radius: 7px; background: #faf8f3; color: #713713; font: inherit; font-size: 1.25rem; cursor: pointer; }
+  [data-remove]:hover { background: #f3e5d8; }
+  .add-ingredient { margin-top: 12px; min-height: 44px; border: 0; color: #242820; cursor: pointer; }
+  .recipe-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 10px; margin-top: 14px; }
+  .recipe-results { position: sticky; top: 100px; scroll-margin-top: 105px; background: #282c24; color: #fff9ee; }
+  .recipe-results h3 { margin: 0 0 12px; color: inherit; font-size: 20px; }
+  .recipe-results p { margin: 0 0 10px; color: #e2dccf; font-size: .8125rem; }
+  .recipe-results dl { display: grid; gap: 0; margin: 0; }
+  .recipe-results dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px; min-width: 0; padding: 10px 0; border-bottom: 1px solid #565649; }
+  .recipe-results dl div:last-child { border-bottom: 0; }
+  .recipe-results dl div:first-child { display: block; padding: 12px; border: 0; border-radius: 9px; background: #fff1df; color: #57321b; }
+  .recipe-results dt { font-size: .8125rem; }
+  .recipe-results dd { margin: 0; overflow-wrap: anywhere; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .recipe-results dl div:first-child dd { margin-top: 3px; font-size: clamp(27px, 3.2vw, 42px); line-height: 1.1; }
+  .recipe-workspace[data-ready="false"] .recipe-results dl div:not(:first-child) { display: none; }
+  @container (min-width: 640px) {
+    .ingredient-fields { grid-template-columns: minmax(90px, 1.55fr) minmax(55px, .85fr) minmax(51px, .65fr) repeat(3, minmax(60px, .9fr)) minmax(62px, .9fr) auto; }
+    .ingredient-name { grid-column: auto; }
+    .ingredient-cost { align-self: stretch; grid-template-rows: 1fr auto; }
+    .ingredient-row + .ingredient-row .ingredient-caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .ingredient-row + .ingredient-row :is(.recipe-field, .ingredient-cost) { grid-template-rows: auto; }
+  }
+  @container (max-width: 545px) { .recipe-setup { grid-template-columns: 1fr; } .recipe-mode { justify-self: start; } }
+  @media (max-width: 900px) {
+    .recipe-workspace { grid-template-columns: 1fr; }
+    .recipe-results { position: static; }
+    .recipe-jump { display: inline-flex; }
+  }
+</style>

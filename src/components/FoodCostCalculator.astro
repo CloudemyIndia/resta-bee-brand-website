@@ -1,0 +1,156 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Mark from './Mark.astro';
+
+interface Props {
+  copy: NonNullable<CollectionEntry<'blog'>['data']['foodCostCalculator']>;
+}
+
+const { copy } = Astro.props;
+const fields = [
+  { name: 'opening', minimum: 0, example: 62000 },
+  { name: 'purchases', minimum: 0, example: 38000 },
+  { name: 'closing', minimum: 0, example: 48000 },
+  { name: 'sales', minimum: 0.01, example: 160000 },
+] as const;
+const results = ['percentage', 'foodCost', 'afterFood'] as const;
+---
+
+<div class="food-calculator">
+  <noscript><p>{copy.noScript}</p></noscript>
+  <form class="food-calculator-form" data-food-cost hidden>
+    <div class="food-fields">
+      {fields.map(({ name, minimum, example }) => (
+        <label class="food-field">
+          <span>{copy[name]}</span>
+          <input name={name} type="number" inputmode="decimal" step="0.01" min={minimum} max="1000000000" data-example={example} required />
+        </label>
+      ))}
+    </div>
+    <div class="food-actions">
+      <button class="button button-orange" type="submit">{copy.calculate}<Mark /></button>
+      <button class="food-example" type="button">{copy.example}</button>
+    </div>
+    <div class="food-result" role="status" aria-atomic="true">
+      <p data-message data-initial={copy.initial} data-invalid-stock={copy.invalidStock}>{copy.initial}</p>
+      <dl hidden>
+        {results.map(name => (
+          <div><dt>{copy[name]}</dt><dd data-result={name}></dd></div>
+        ))}
+      </dl>
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-food-cost]');
+  const message = form?.querySelector<HTMLElement>('[data-message]');
+  const results = form?.querySelector('dl');
+
+  if (form && message && results) {
+    const fields = [...form.querySelectorAll<HTMLInputElement>('input[data-example]')];
+    const rupees = new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 2,
+    });
+    const percent = new Intl.NumberFormat('en-IN', {
+      style: 'percent',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
+    const showMessage = (text: string) => {
+      results.hidden = true;
+      message.textContent = text;
+      message.hidden = false;
+    };
+
+    form.addEventListener('input', () => showMessage(message.dataset.initial ?? ''));
+    form.querySelector('.food-example')?.addEventListener('click', () => {
+      for (const field of fields) field.value = field.dataset.example ?? '';
+      form.requestSubmit();
+    });
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const [opening, purchases, closing, sales] = fields.map(field => Math.round(field.valueAsNumber * 100));
+      const foodCost = opening + purchases - closing;
+      if (foodCost < 0) {
+        showMessage(message.dataset.invalidStock ?? '');
+        return;
+      }
+      const values = {
+        percentage: percent.format(foodCost / sales),
+        foodCost: rupees.format(foodCost / 100),
+        afterFood: rupees.format((sales - foodCost) / 100),
+      };
+      for (const result of results.querySelectorAll<HTMLElement>('[data-result]')) {
+        const name = result.dataset.result as keyof typeof values;
+        result.textContent = values[name];
+      }
+      message.hidden = true;
+      results.hidden = false;
+    });
+
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .food-calculator {
+    margin-block: 20px 24px;
+    padding: clamp(16px, 4vw, 28px);
+    border: 1px solid #ddd5c9;
+    border-radius: 18px;
+    background: #fffefa;
+    color: var(--ink);
+  }
+  .food-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+  .food-field { display: grid; gap: 6px; min-width: 0; font-size: .875rem; font-weight: 650; }
+  .food-field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 8px 10px;
+    border: 1px solid #787266;
+    border-radius: 6px;
+    color: var(--ink);
+    background: #fff;
+    font: inherit;
+  }
+  .food-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 18px; }
+  .food-actions .button { border: 0; color: #242820; cursor: pointer; }
+  .food-example {
+    min-height: 44px;
+    padding: 4px 2px;
+    border: 0;
+    color: #85310e;
+    background: transparent;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .food-calculator :is(input, button):focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .food-result {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #fff1df;
+    color: #482610;
+  }
+  .food-result p { margin: 0; font-size: .875rem; color: #482610; }
+  .food-result dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+  .food-result dl[hidden] { display: none; }
+  .food-result dt { font-size: .8rem; }
+  .food-result dd { margin: 4px 0 0; overflow-wrap: anywhere; font-size: clamp(1rem, 2.3vw, 1.45rem); font-weight: 750; line-height: 1.2; }
+  @media (max-width: 480px) {
+    .food-fields, .food-result dl { grid-template-columns: 1fr; }
+  }
+</style>

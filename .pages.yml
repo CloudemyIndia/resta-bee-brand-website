@@ -225,8 +225,6 @@ content:
           - name: ctaDescription
             label: Closing call to action copy
             type: text
-          - name: featuredHeading
-            type: string
           - name: latestHeading
             type: string
           - name: filterAll
@@ -2827,17 +2825,12 @@ content:
         fields:
           - name: name
             type: string
-          - name: role
-            type: string
       - name: category
         label: Category
         type: string
       - name: readTime
         label: Reading time
         type: string
-      - name: featured
-        label: Featured article
-        type: boolean
       - name: featuredImage
         label: Custom editorial image
         type: object
@@ -2860,6 +2853,110 @@ content:
       - name: excerpt
         label: Short excerpt
         type: text
+      - name: recipeCostCalculator
+        label: Recipe cost calculator labels
+        type: object
+        fields:
+          - name: heading
+            type: string
+          - name: plate
+            type: string
+          - name: batch
+            type: string
+          - name: portions
+            type: string
+          - name: dish
+            type: string
+          - name: ingredient
+            type: string
+          - name: quantity
+            type: string
+          - name: unit
+            type: string
+          - name: pack
+            type: string
+          - name: price
+            type: string
+          - name: yield
+            type: string
+          - name: lineCost
+            type: string
+          - name: remove
+            type: string
+          - name: add
+            type: string
+          - name: unitHelp
+            type: string
+          - name: selling
+            type: string
+          - name: target
+            type: string
+          - name: extras
+            type: string
+          - name: packaging
+            type: string
+          - name: fuel
+            type: string
+          - name: labour
+            type: string
+          - name: plateExample
+            type: string
+          - name: batchExample
+            type: string
+          - name: clear
+            type: string
+          - name: results
+            type: string
+          - name: batchCost
+            type: string
+          - name: ingredientCost
+            type: string
+          - name: percentage
+            type: string
+          - name: fullCost
+            type: string
+          - name: remaining
+            type: string
+          - name: targetPrice
+            type: string
+          - name: initial
+            type: string
+          - name: rowInvalid
+            type: string
+          - name: portionsInvalid
+            type: string
+          - name: pricingInvalid
+            type: string
+          - name: noScript
+            type: string
+      - name: foodCostCalculator
+        label: Food cost calculator labels
+        type: object
+        fields:
+          - name: opening
+            type: string
+          - name: purchases
+            type: string
+          - name: closing
+            type: string
+          - name: sales
+            type: string
+          - name: calculate
+            type: string
+          - name: example
+            type: string
+          - name: initial
+            type: string
+          - name: invalidStock
+            type: string
+          - name: noScript
+            type: string
+          - name: foodCost
+            type: string
+          - name: percentage
+            type: string
+          - name: afterFood
+            type: string
       - name: tableOfContents
         label: Table of contents
         type: object

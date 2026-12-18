@@ -10,10 +10,16 @@
   "subtitle":"A KOT carries preparation details. A KDS organizes those details on a kitchen screen and lets staff update progress. Here is how the two approaches differ, where they can work together and what to check before choosing.",
   "publishDate":"2026-11-29",
   "updatedDate":"2026-11-29",
-  "author":{"name":"RestaBee Editorial Team","role":"Restaurant Operations & Technology"},
+  "author":{"name":"RestaBee Editorial Team"},
   "category":"Operations & kitchen",
   "readTime":"8 min read",
-  "featured":false,
+  "featuredImage":{
+    "src":"/images/kot-vs-kds-paper-meets-digital.webp",
+    "alt":"Illustration comparing a printed kitchen order ticket for Table 08 with ticket cards on a kitchen display system.",
+    "width":1672,
+    "height":941,
+    "caption":"Illustrative comparison of a printed kitchen order ticket and a digital kitchen display."
+  },
   "excerpt":"Understand printed kitchen tickets, digital KDS queues, their equipment needs and how to choose a setup for each preparation station.",
   "tableOfContents":[
     {"id":"ticket-and-display","title":"The ticket and the display"},

@@ -17,12 +17,10 @@
   "publishDate": "2026-11-12",
   "updatedDate": "2026-11-12",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Pricing & purchasing",
   "readTime": "8 min read",
-  "featured": false,
   "excerpt": "Calculate a restaurant POS system price with published subscription terms, hardware quotations, setup fees and recurring charges.",
   "tableOfContents": [
     {

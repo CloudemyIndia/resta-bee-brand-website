@@ -10,10 +10,9 @@
   "subtitle": "A restaurant POS connects order entry, kitchen preparation and billing. This guide explains the parts of the system, the information they share and the questions to ask before choosing one.",
   "publishDate": "2026-11-29",
   "updatedDate": "2026-11-29",
-  "author": {"name": "RestaBee Editorial Team", "role": "Restaurant Operations & Technology"},
+  "author": {"name": "RestaBee Editorial Team"},
   "category": "Restaurant technology",
   "readTime": "8 min read",
-  "featured": false,
   "excerpt": "Understand restaurant POS software, the hardware it runs on and how an order moves through service, preparation and billing.",
   "tableOfContents": [
     {"id":"what-a-restaurant-pos-does","title":"What is a POS in restaurant service?"},

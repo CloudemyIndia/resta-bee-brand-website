@@ -17,12 +17,10 @@
   "publishDate": "2026-12-01",
   "updatedDate": "2026-12-04",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Restaurant operations",
   "readTime": "9 min read",
-  "featured": false,
   "excerpt": "A restaurant menu management guide with a practical change record for item details, approvals, outlet differences and post-publish checks.",
   "tableOfContents": [
     { "id": "menu-as-operating-data", "title": "Treat the menu as operating data" },
@@ -158,6 +156,11 @@
     { "question": "How can a team check a menu change before service?", "answer": "Verify the saved and published version, search for the item, select its variants, send a test order to the correct preparation station, review the bill and check each affected outlet or guest-facing menu." }
   ],
   "relatedLinks": [
+    {
+      "title": "Food cost calculator",
+      "href": "/blog/food-cost-calculator/",
+      "description": "Work out period food cost from inventory, purchases and net food sales."
+    },
     { "title": "Restaurant menu management", "href": "/features/restaurant-menu-management/", "description": "Review RestaBee's central catalogue, outlet menu and publish-review workflows." },
     { "title": "Multi-outlet restaurant management", "href": "/features/multi-outlet-restaurant-management/", "description": "See how outlet access, shared menu management and group reporting are organized." },
     { "title": "Central menu management", "href": "/#capabilities", "description": "Explore how a shared restaurant workspace connects menu and service operations." }

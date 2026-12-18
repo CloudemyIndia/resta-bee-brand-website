@@ -1,4 +1,6 @@
 # RestaBee public website
+
+The [workspace engineering and review gates](../AGENTS.md#mandatory-engineering-and-review-gates) are mandatory. Standalone checkouts must obtain the workspace rules before changing code.
 Public product marketing and demo acquisition for restaurant operators.
 ## Documentation index
 - Read [docs/STATUS.md](docs/STATUS.md) first on every task; it alone owns current implementation and verification state.
@@ -33,6 +35,7 @@ Public product marketing and demo acquisition for restaurant operators.
 - [Deferred SEO page batch](docs/decisions/0055-deferred-seo-page-batch.md): queues the next solution, feature and educational pages with evidence and CMS gates; implementation is deferred.
 - [Blog navigation and related guide links](docs/decisions/0057-blog-navigation-and-related-guide-links.md): records the user-approved main-navigation override and educational links from related feature and pricing pages.
 - [Blog imagery and print checklist](docs/decisions/0058-blog-images-and-print-checklist.md): keeps blog imagery custom, smaller and unframed, and removes the print-only checklist UI.
+- [Blog index article grid](docs/decisions/0078-blog-index-article-grid.md): removes the separate featured article card and keeps a single chronological article listing with existing card image positions.
 - [Solution pages expansion](docs/decisions/0059-solution-pages-expansion.md): Phase 2A vertical solution pages (QSR, Takeaway, Cloud Kitchen, Bakery) with SEO, CMS parity, and responsive screenshots.
 - [Phase 2B split billing](docs/decisions/0060-phase-2b-split-billing.md): separates draft item/quantity check allocation from mixed tender payment on one issued bill.
 - [Phase 2B restaurant GST billing](docs/decisions/0061-phase-2b-restaurant-gst-billing.md): distinguishes regular tax invoices and composition bills of supply using linked CBIC sources.
@@ -51,6 +54,9 @@ Public product marketing and demo acquisition for restaurant operators.
 - [Regional Core launch pricing](docs/decisions/0073-regional-core-launch-pricing.md): market pricing, launch offer and deferred Plus scope.
 - [USD default and automatic India pricing](docs/decisions/0074-usd-default-and-automatic-india-pricing.md): current market detection, fallback and structured offer.
 - [SERP-researched editorial guides](docs/decisions/0069-serp-researched-editorial-guides.md): records current search-result patterns and the differentiated scope for the GST bill, POS migration and menu management articles.
+- [Food cost calculator](docs/decisions/0075-food-cost-calculator.md): actual period food cost, search intent and menu-pricing boundary.
+- [Recipe-first food cost calculator](docs/decisions/0076-recipe-first-food-cost-calculator.md): dish and batch lead, with period cost retained on the same route.
+- [Restaurant opening and closing checklist](docs/decisions/0077-restaurant-opening-closing-checklist.md): researched daily-service checklist scope, keyword intent, competitor review and FSSAI reference boundaries.
 - [P2 researched editorial guides](docs/decisions/0070-p2-researched-editorial-guides.md): records free-versus-paid, Petpooja comparison and QR-menu SERP strategies and workbook targets; Petpooja publication handling is superseded by [decision 0071](docs/decisions/0071-petpooja-guide-for-owner-review.md).
 - [Petpooja guide for owner review](docs/decisions/0071-petpooja-guide-for-owner-review.md): treats the source-led comparison as a standard visible blog entry in the local preview; deployment waits for the owner's content review.
 - [Kitchen display system page](docs/decisions/0036-kitchen-display-system-page.md): maps the KDS keyword cluster, validated CMS content, supported workflow and responsive real product captures.

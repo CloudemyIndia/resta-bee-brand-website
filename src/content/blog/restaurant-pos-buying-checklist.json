@@ -17,12 +17,10 @@
   "publishDate": "2026-11-12",
   "updatedDate": "2026-11-12",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Pricing & purchasing",
   "readTime": "8 min read",
-  "featured": false,
   "excerpt": "Use this 10-point restaurant POS buying checklist to test order entry, kitchen routing, billing, devices, support and contract terms during a product demonstration.",
   "tableOfContents": [
     { "id": "why-a-checklist-matters", "title": "Why you need a hands-on buying checklist" },

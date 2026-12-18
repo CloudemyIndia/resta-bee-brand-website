@@ -17,12 +17,17 @@
   "publishDate": "2026-11-12",
   "updatedDate": "2026-11-12",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Operations & kitchen",
   "readTime": "7 min read",
-  "featured": true,
+  "featuredImage": {
+    "src": "/images/kitchen-order-ticket-explained.webp",
+    "alt": "Illustration of a kitchen order ticket for Table 08 listing Paneer Tikka, Dal Makhani with no onion, and naan.",
+    "width": 1672,
+    "height": 941,
+    "caption": "Illustrative kitchen order ticket example."
+  },
   "excerpt": "A kitchen order ticket (KOT) tells the kitchen crew what to cook, where to deliver it, and how to accommodate guest modifications. Here is how it functions in daily service.",
   "tableOfContents": [
     { "id": "what-is-a-kot", "title": "What is a kitchen order ticket?" },

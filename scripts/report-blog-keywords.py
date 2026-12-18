@@ -6,6 +6,15 @@ from pathlib import Path
 
 ARTICLES = [
     {
+        'file': 'src/content/blog/food-cost-calculator.json',
+        'primary': 'food cost calculator',
+        'supporting': [
+            'restaurant food cost calculator',
+            'food cost percentage calculator',
+            'restaurant food cost formula'
+        ]
+    },
+    {
         'file': 'src/content/blog/what-is-kot-in-restaurant.json',
         'primary': 'kitchen order ticket',
         'supporting': [
@@ -136,6 +145,16 @@ ARTICLES = [
             'restaurant employee management',
             'restaurant staff scheduling',
             'restaurant shift management software'
+        ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-opening-closing-checklist.json',
+        'primary': 'restaurant opening checklist',
+        'supporting': [
+            'restaurant opening and closing checklist',
+            'restaurant closing checklist',
+            'restaurant opening and closing checklist pdf',
+            'restaurant opening and closing checklist excel'
         ]
     }
 ]

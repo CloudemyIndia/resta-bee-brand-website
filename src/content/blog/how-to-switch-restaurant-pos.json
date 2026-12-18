@@ -16,12 +16,10 @@
   "publishDate": "2026-12-01",
   "updatedDate": "2026-12-04",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Restaurant operations",
   "readTime": "10 min read",
-  "featured": false,
   "excerpt": "A restaurant POS migration plan with record inventory, workflow tests, a cutover acceptance sheet and first-week reconciliation.",
   "tableOfContents": [
     { "id": "treat-the-switch-as-a-project", "title": "Treat the switch as a project" },

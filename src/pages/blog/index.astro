@@ -12,7 +12,6 @@ const { seo, copy } = indexEntry.data;
 
 const allArticles = await getCollection('blog');
 const sortedArticles = allArticles.sort((a, b) => new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime());
-const featuredArticle = sortedArticles.find(a => a.data.featured) || sortedArticles[0];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -49,38 +48,6 @@ const schema = {
       <h1>{copy.heroTitle}</h1>
       <p class="blog-lede">{copy.heroDescription}</p>
     </header>
-
-    {featuredArticle && (
-      <section class="blog-featured container" aria-labelledby="featured-heading">
-        <div class="featured-card">
-          {featuredArticle.data.featuredImage && (
-            <img class="blog-card-image" src={featuredArticle.data.featuredImage.src} alt={featuredArticle.data.featuredImage.alt}
-              width={featuredArticle.data.featuredImage.width} height={featuredArticle.data.featuredImage.height} loading="lazy" decoding="async" />
-          )}
-          <div class="featured-content">
-            <div class="featured-meta">
-              <span class="category-badge">{featuredArticle.data.category}</span>
-              <span class="featured-flag">{copy.featuredHeading}</span>
-              <span class="read-time">{featuredArticle.data.readTime}</span>
-            </div>
-            <h2 id="featured-heading">
-              <a href={`/blog/${featuredArticle.data.slug}/`}>{featuredArticle.data.title}</a>
-            </h2>
-            <p class="featured-excerpt">{featuredArticle.data.excerpt}</p>
-            <div class="featured-footer">
-              <span class="author-name">{featuredArticle.data.author.name}</span>
-              <span class="bullet" aria-hidden="true">·</span>
-              <time datetime={featuredArticle.data.publishDate}>
-                {new Date(featuredArticle.data.publishDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-              </time>
-              <a class="button button-orange featured-cta" href={`/blog/${featuredArticle.data.slug}/`}>
-                {copy.readGuide} <Mark />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-    )}
 
     <section class="blog-grid-section container" aria-labelledby="all-articles-heading">
       <div class="section-header">
@@ -186,29 +153,6 @@ const schema = {
   line-height: 1.75;
 }
 
-.blog-featured {
-  margin-top: 20px;
-  margin-bottom: 64px;
-}
-.featured-card {
-  padding: 38px 42px;
-  background: #f1eee5;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 16px 36px -24px #252a2430;
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-.featured-card:hover {
-  border-color: #c7c9bf;
-  transform: translateY(-2px);
-}
-.featured-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
 .category-badge {
   display: inline-block;
   padding: 4px 12px;
@@ -220,61 +164,12 @@ const schema = {
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-.featured-flag {
-  font-size: 12px;
-  font-weight: 700;
-  color: #62665d;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
 .read-time {
   font-size: 12px;
   color: #62665d;
 }
-.featured-card h2 {
-  font-size: clamp(28px, 3.4vw, 42px);
-  line-height: 1.15;
-  letter-spacing: -0.035em;
-  margin-bottom: 14px;
-}
-.featured-card h2 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-.featured-card h2 a:hover {
-  color: #963b18;
-}
-.featured-excerpt {
-  max-width: 820px;
-  color: #51574e;
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 26px;
-}
-.featured-footer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  color: #62665d;
-  padding-top: 18px;
-  border-top: 1px solid #dedfd5;
-}
-.author-name {
-  font-weight: 600;
-  color: var(--ink);
-}
-.bullet {
-  color: #9a9e94;
-}
-.featured-cta {
-  margin-left: auto;
-  padding: 10px 20px;
-  font-size: 13px;
-}
-
 .blog-grid-section {
+  margin-top: 8px;
   margin-bottom: 80px;
 }
 .section-header {
@@ -303,6 +198,7 @@ const schema = {
 .article-card {
   display: flex;
   flex-direction: column;
+  align-self: start;
   padding: 26px;
   background: #fffefa;
   border: 1px solid var(--line);
@@ -414,19 +310,10 @@ const schema = {
     align-items: flex-start;
     padding: 32px 28px;
   }
-  .featured-footer .featured-cta {
-    width: 100%;
-    margin-left: 0;
-    margin-top: 8px;
-    justify-content: space-between;
-  }
 }
 @media (max-width: 700px) {
   .blog-hero h1 {
     font-size: clamp(34px, 9vw, 44px);
-  }
-  .featured-card {
-    padding: 24px 20px;
   }
   .articles-grid {
     grid-template-columns: 1fr;

@@ -17,12 +17,10 @@
   "publishDate": "2026-12-03",
   "updatedDate": "2026-12-03",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "POS comparisons",
   "readTime": "10 min read",
-  "featured": false,
   "excerpt": "Compare restaurant POS providers by outlet workflow, module scope, integrations, support and the written quote. This guide separates verified public information from items that need a live demo or current proposal.",
   "tableOfContents": [
     {

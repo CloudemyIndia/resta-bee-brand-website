@@ -15,12 +15,10 @@
   "subtitle": "A useful shift plan connects expected service coverage with clear handovers and reliable records. Use this guide to separate rosters, attendance, POS permissions, cashier close and payroll when reviewing your team’s process.",
   "publishDate": "2026-12-07",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Restaurant operations",
   "readTime": "8 min read",
-  "featured": false,
   "excerpt": "Plan restaurant team coverage, document shift handovers and compare roster, attendance, access and payroll records without mixing them together.",
   "tableOfContents": [
     { "id": "what-shift-management-covers", "title": "What shift management covers" },
@@ -144,7 +142,7 @@
       "id": "shift-management-checklist",
       "heading": "A shift planning checklist for managers",
       "paragraphs": [
-        "Use this short check before publishing the week and again when a team changes. Keep the roster, attendance record, POS access, handover and cashier close in the systems assigned to each task. If a step has no owner, assign one before the next service."
+        "Use this short check before publishing the week and again when a team changes. Keep the roster, attendance record, POS access, handover and cashier close in the systems assigned to each task. If a step has no owner, assign one before the next service. For task-by-task opening and closing duties around each service, see the related restaurant opening checklist."
       ],
       "checklist": [
         { "item": "Publish the plan", "detail": "Confirm dates, outlets, roles, shift leads and the current version." },
@@ -192,6 +190,11 @@
       "title": "Restaurant cash management",
       "href": "/features/restaurant-cash-management/",
       "description": "Review opening cash, drawer movements, cashier close and variance handling."
+    },
+    {
+      "title": "Restaurant opening and closing checklist",
+      "href": "/blog/restaurant-opening-closing-checklist/",
+      "description": "Review the daily station-by-station checks for service opening and close."
     }
   ],
   "sources": []

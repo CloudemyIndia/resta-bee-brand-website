@@ -1,0 +1,230 @@
+{
+  "slug": "restaurant-opening-closing-checklist",
+  "seo": {
+    "title": "Restaurant Opening Checklist for Daily Service | RestaBee",
+    "description": "Use a station-by-station restaurant opening and closing checklist for kitchen, front of house and manager tasks. Adapt each check to your outlet.",
+    "canonical": "https://restabee.com/blog/restaurant-opening-closing-checklist/",
+    "keywords": [
+      "restaurant opening checklist",
+      "restaurant opening and closing checklist",
+      "restaurant closing checklist",
+      "restaurant opening and closing checklist pdf",
+      "restaurant opening and closing checklist excel"
+    ]
+  },
+  "title": "Restaurant Opening Checklist for Daily Service",
+  "subtitle": "A practical opening and closing routine for the kitchen, front of house and manager. Assign an owner to each task, record checks your procedures require, and leave a clear handover for the next service.",
+  "publishDate": "2026-12-18",
+  "author": {
+    "name": "RestaBee Editorial Team"
+  },
+  "category": "Restaurant operations",
+  "readTime": "8 min read",
+  "excerpt": "A station-by-station restaurant opening checklist and closing routine for daily service, with practical sign-off and handover steps.",
+  "tableOfContents": [
+    { "id": "use-the-checklist", "title": "Set up a repeatable routine" },
+    { "id": "shared-opening-checks", "title": "Before service starts" },
+    { "id": "kitchen-opening-checklist", "title": "Kitchen opening checklist" },
+    { "id": "front-of-house-opening", "title": "Front-of-house opening" },
+    { "id": "manager-opening", "title": "Manager and cashier opening" },
+    { "id": "kitchen-closing-checklist", "title": "Kitchen closing checklist" },
+    { "id": "front-of-house-closing", "title": "Front-of-house closing" },
+    { "id": "manager-closing", "title": "Manager close and handover" },
+    { "id": "adapt-the-checklist", "title": "Adapt and review the checklist" }
+  ],
+  "sections": [
+    {
+      "id": "use-the-checklist",
+      "heading": "Use the restaurant opening checklist as a station routine",
+      "paragraphs": [
+        "A restaurant opening checklist is a working list for each service day. It helps the incoming team see what must be ready, who owns each check and what needs a manager’s attention before guests arrive. Use this restaurant opening checklist for recurring service duties. A new restaurant’s setup, permits and launch planning need a separate project plan.",
+        "Write the outlet name, date, service and shift lead at the top of your copy. Give each task one owner, then name a person who can take over if that owner is unavailable. Leave space for the time completed and a note when something needs repair, restocking or follow-up. A checkmark records completion; it should not replace a temperature, count or other measurement your procedure requires.",
+        "Keep one current restaurant opening checklist at each station, with the same revision date, so staff are working from the same routine.",
+        "Use the list as a starting point for your own service. A café, bar, takeaway counter and full-service dining room use different equipment and guest areas, so keep only the tasks that apply and add the checks your approved procedures require."
+      ],
+      "table": {
+        "caption": "Give each restaurant opening and closing checklist task a clear owner",
+        "headers": ["Area", "Opening owner", "Closing owner"],
+        "rows": [
+          { "rowHeader": "Kitchen", "column2": "Kitchen lead or assigned cook", "column3": "Kitchen lead or assigned cook" },
+          { "rowHeader": "Dining room and service stations", "column2": "Floor lead or assigned server", "column3": "Floor lead or assigned server" },
+          { "rowHeader": "Cash and final review", "column2": "Manager and assigned cashier", "column3": "Manager and assigned cashier" }
+        ]
+      }
+    },
+    {
+      "id": "shared-opening-checks",
+      "heading": "Before service starts, check the shared areas",
+      "paragraphs": [
+        "Begin with a walk through the areas staff and guests will use. Record a problem while it is visible and assign the follow-up. If an issue affects safe food handling, equipment operation, building access or guest service, follow the outlet’s escalation process before opening that area."
+      ],
+      "checklist": [
+        { "item": "Unlock and inspect the premises", "detail": "Check the entrance, exits and staff access points. Note damage, water leaks, unusual odours or other issues that need attention." },
+        { "item": "Check utilities and equipment status", "detail": "Confirm the equipment needed for service is operating according to its instructions. Keep faulty equipment out of use and tell the manager." },
+        { "item": "Review the day’s service notes", "detail": "Share reservations, planned events, specials, unavailable items and any guest-service notes with the people who need them." },
+        { "item": "Confirm cleaning supplies and waste points", "detail": "Make sure the assigned stations have the supplies and waste containers they need for the shift." },
+        { "item": "Name the shift lead and escalation contact", "detail": "Tell the team who can resolve a service issue, approve a change or arrange maintenance." }
+      ]
+    },
+    {
+      "id": "kitchen-opening-checklist",
+      "heading": "Kitchen opening checklist: prepare the back of house",
+      "paragraphs": [
+        "The kitchen opening checklist should follow the order your team uses to bring each station into service. Keep food-safety checks tied to the outlet’s current food safety management procedures. FSSAI publishes catering guidance and inspection checklists; use the relevant official material alongside your local procedures rather than treating a general restaurant checklist as a compliance certificate.",
+        "Before prep begins, confirm the record owner knows which readings or observations must be logged, where they are recorded and what to do when a result is outside the outlet’s approved range. FSSAI’s inspection checklists and food safety guidance documents are useful references for reviewing the food-safety portion of your process."
+      ],
+      "checklist": [
+        { "item": "Inspect cold storage and record required readings", "detail": "Check each unit using your approved limits and log the result in the designated record. Report an out-of-range reading before using affected food." },
+        { "item": "Check food condition and labels", "detail": "Review date labels, storage condition and the stock needed for today’s menu. Set aside anything that needs a manager’s decision." },
+        { "item": "Set up clean prep stations", "detail": "Confirm work surfaces, utensils and hand-wash supplies are ready under the kitchen’s cleaning and sanitation procedure." },
+        { "item": "Bring required equipment into service", "detail": "Follow the equipment instructions and site safety procedure. Report a fault instead of improvising a repair." },
+        { "item": "Prepare against the day’s prep list", "detail": "Check expected quantities, recipe versions and station priorities. Note missing ingredients before service begins." },
+        { "item": "Review allergens and special preparation notes", "detail": "Make sure the team can find the current menu information and knows how to route a question to the person responsible." }
+      ],
+      "sourceIds": ["fssai-guidance", "fssai-inspection"]
+    },
+    {
+      "id": "front-of-house-opening",
+      "heading": "Prepare the dining room and front-of-house stations",
+      "paragraphs": [
+        "Front-of-house checks bring the guest route from the entrance to the table or counter into a ready state. Add separate tasks for a bar, waiting area, outdoor seating or takeaway pickup point when the outlet uses them."
+      ],
+      "checklist": [
+        { "item": "Walk the entrance, dining area and restrooms", "detail": "Check cleanliness, lighting, visible damage and the supplies your team is expected to replenish." },
+        { "item": "Set tables and service stations", "detail": "Arrange menus, cutlery, napkins and condiments to the outlet’s setup standard. Remove anything damaged or out of place." },
+        { "item": "Check menu and item availability", "detail": "Confirm the displayed menu and specials match what the kitchen can serve. Tell the team how to handle an unavailable item." },
+        { "item": "Prepare takeaway and collection supplies", "detail": "Restock the bags, containers, labels and utensils used by your service." },
+        { "item": "Check guest-facing equipment", "detail": "Confirm the POS terminal, receipt printer or other service device is ready. Replace supplies and report faults before the first order." },
+        { "item": "Review service flow with the team", "detail": "Confirm how staff will identify tables, pass order changes and ask for help during the shift." }
+      ]
+    },
+    {
+      "id": "manager-opening",
+      "heading": "Manager and cashier opening checks",
+      "paragraphs": [
+        "The manager’s part of a restaurant opening checklist brings the station checks together. Keep cash handling assigned to the cashier or authorized reviewer, and keep any opening count in the restaurant’s designated record. The related restaurant cash management guide covers drawer movements and closing counts."
+      ],
+      "checklist": [
+        { "item": "Confirm who is on duty and each station owner", "detail": "Review the day’s coverage and name who takes responsibility for each opening check. Scheduling and attendance records remain in their designated process." },
+        { "item": "Count and record the opening float", "detail": "The assigned cashier counts the drawer against the restaurant’s cash procedure and reports any difference before service." },
+        { "item": "Check billing and order entry", "detail": "Confirm the current menu, prices and tax setup used by the outlet. Run the checks your billing process calls for before taking a live order." },
+        { "item": "Confirm payment methods and network access", "detail": "Check the payment devices and connections your outlet uses. Give staff a clear fallback contact if a service becomes unavailable." },
+        { "item": "Share a short pre-service briefing", "detail": "Cover specials, unavailable items, bookings or expected rushes, station assignments and the escalation contact." },
+        { "item": "Review incomplete opening tasks", "detail": "The shift lead checks each area’s sign-off and decides whether an unresolved issue can be addressed before service." }
+      ]
+    },
+    {
+      "id": "kitchen-closing-checklist",
+      "heading": "Restaurant closing checklist for the kitchen",
+      "paragraphs": [
+        "Start the kitchen close when the outlet’s service plan allows it. Follow the approved procedures for cooling, storage, cleaning and equipment shutdown; this checklist does not replace the steps or limits set for your kitchen. Record exceptions and hand any unfinished work to a named person."
+      ],
+      "checklist": [
+        { "item": "Store food using the kitchen’s approved procedure", "detail": "Label and place items in their assigned storage. Record any required details and set aside food whose condition needs review." },
+        { "item": "Record required end-of-day checks", "detail": "Complete the temperature, cleaning or other logs required by the outlet’s food safety management process." },
+        { "item": "Clean and reset each station", "detail": "Use the approved cleaning products and sequence for equipment, utensils, surfaces and floors." },
+        { "item": "Shut down equipment safely", "detail": "Follow the manufacturer and premises instructions for each appliance. Leave equipment that needs repair tagged or reported under the site process." },
+        { "item": "Remove waste and check drains", "detail": "Clear assigned bins and food waste, then leave waste areas in the condition required for the next service." },
+        { "item": "Write tomorrow’s prep and stock notes", "detail": "List shortages, items to prepare, maintenance issues and anything the next kitchen lead needs to review." }
+      ],
+      "sourceIds": ["fssai-guidance"]
+    },
+    {
+      "id": "front-of-house-closing",
+      "heading": "Front-of-house closing checklist",
+      "paragraphs": [
+        "A clear restaurant closing checklist for the guest area leaves the next shift with a usable room and a record of anything that still needs attention. Divide the work by area so each person can finish and sign off their own station."
+      ],
+      "checklist": [
+        { "item": "Clear and reset tables", "detail": "Remove used service items, clean the surfaces and arrange the room for the next opening." },
+        { "item": "Restock service points", "detail": "Return menus, condiments, napkins and takeaway supplies to their assigned places." },
+        { "item": "Clean guest areas and restrooms", "detail": "Complete the outlet’s cleaning tasks, replenish supplies and report anything that needs maintenance." },
+        { "item": "Close guest-facing devices", "detail": "Secure or shut down terminals and printers according to the outlet’s device procedure. Record any service issue for follow-up." },
+        { "item": "Collect lost property and incident notes", "detail": "Use the outlet’s designated process to record an item or incident and hand it to the manager." },
+        { "item": "Check doors, windows and guest access", "detail": "Complete the assigned security walk and report a lock, alarm or access issue before leaving." }
+      ]
+    },
+    {
+      "id": "manager-closing",
+      "heading": "Manager close: reconcile, review and hand over",
+      "paragraphs": [
+        "The manager closes the loop across the kitchen, floor and cash desk. A restaurant opening and closing checklist is useful only when an unfinished task has a next owner. Use the cashier’s designated close process for the drawer, then note who will follow up on each exception."
+      ],
+      "checklist": [
+        { "item": "Review station sign-offs", "detail": "Check for missed tasks, missing records and items marked for follow-up. Ask the responsible person about unclear entries." },
+        { "item": "Complete the cashier close", "detail": "Compare the submitted count with the restaurant’s records and document any variance through the approved process." },
+        { "item": "Record unresolved service or maintenance issues", "detail": "Write what happened, the current status, who owns the next action and when it should be reviewed." },
+        { "item": "Confirm food and equipment handover", "detail": "Check that the kitchen’s closing procedure is complete and that any exception has been passed to the next lead." },
+        { "item": "Secure the premises", "detail": "Complete the assigned final walk, check the required access points and set security systems according to site procedure." },
+        { "item": "Leave a concise next-shift note", "detail": "Include the outstanding task, its owner, the next action and the escalation contact. Keep personal or guest details in the appropriate record." }
+      ]
+    },
+    {
+      "id": "adapt-the-checklist",
+      "heading": "Adapt and review the restaurant opening checklist",
+      "paragraphs": [
+        "Walk through the list with the people who perform each task. Remove steps that do not apply, add equipment and rooms specific to the outlet, and use the names your team uses for stations. Have the team test the restaurant opening checklist during a normal shift, then revise steps that are unclear or belong to a different role. A restaurant opening and closing checklist PDF can be made from this page with your browser’s print function. If you need a restaurant opening and closing checklist Excel version, copy the task names into your shared sheet and add columns for owner, completion time, result and follow-up so the record is useful after a check fails.",
+        "Review the list when the menu, equipment, layout or operating procedure changes. Check that staff know where required logs are kept and who reviews them. FSSAI’s official inspection matrices are for food safety inspections; they are a reference for reviewing relevant checks alongside your own approved procedures and local requirements.",
+        "Keep formal shift planning and attendance in the systems your business uses. The restaurant staff shift management guide covers roster and handover records, while this page focuses on work to complete around each service."
+      ],
+      "callout": {
+        "title": "When a check fails",
+        "text": "Record the result and the time.\nTell the person responsible for the area.\nFollow the outlet’s escalation procedure before affected equipment, food or guest areas are used.\nAssign the next action and confirm who will review it."
+      },
+      "sourceIds": ["fssai-inspection"]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What should a restaurant opening checklist include?",
+      "answer": "Include the checks your outlet needs before service: a premises walk, kitchen readiness and records, guest-area setup, menu availability, working service devices, an opening cash count where applicable, and a manager review. Assign each task to a role and record exceptions." 
+    },
+    {
+      "question": "What belongs on a restaurant closing checklist?",
+      "answer": "Cover food storage and required logs, station and guest-area cleaning, equipment shutdown, waste removal, cashier close, security checks and a handover for unresolved work. Follow your own approved procedures for food, equipment and cash." 
+    },
+    {
+      "question": "Does this restaurant opening checklist cover opening a new business?",
+      "answer": "No. It covers recurring daily service routines. A new restaurant’s launch plan, local registrations, permits, fit-out and hiring are a separate project with requirements that depend on the location and business." 
+    },
+    {
+      "question": "Can I print this restaurant opening and closing checklist as a PDF?",
+      "answer": "Yes. Use your browser’s print command and choose Save as PDF. The page contains the checklist; it does not include a separate Excel download." 
+    },
+    {
+      "question": "How often should a restaurant opening and closing checklist be updated?",
+      "answer": "Review it whenever the menu, equipment, layout or operating procedure changes, and after a missed check exposes a gap. Confirm the current version with the people who complete and review the tasks." 
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant cash management",
+      "href": "/features/restaurant-cash-management/",
+      "description": "See the cashier workflow for opening float, recorded movements, closing count and review."
+    },
+    {
+      "title": "Restaurant staff shift management guide",
+      "href": "/blog/restaurant-staff-shift-management-guide/",
+      "description": "Keep roster planning, attendance, handover and POS permissions in their respective workflows."
+    },
+    {
+      "title": "Restaurant menu management",
+      "href": "/features/restaurant-menu-management/",
+      "description": "Review menu items, outlet availability and the publishing process."
+    }
+  ],
+  "sources": [
+    {
+      "id": "fssai-guidance",
+      "title": "FSSAI: Food Safety Management System Guidance Documents",
+      "url": "https://fssai.gov.in/business/guidance",
+      "accessedDate": "2026-12-18"
+    },
+    {
+      "id": "fssai-inspection",
+      "title": "FSSAI: Food Safety Inspection Checklists",
+      "url": "https://fssai.gov.in/inspection/inspection-matrices",
+      "accessedDate": "2026-12-18"
+    }
+  ]
+}

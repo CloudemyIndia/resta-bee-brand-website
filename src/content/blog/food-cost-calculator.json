@@ -1,0 +1,201 @@
+{
+  "slug": "food-cost-calculator",
+  "seo": {
+    "title": "Food Cost Calculator for Dishes and Batches | RestaBee",
+    "description": "Calculate food cost per plate or batch in INR. Enter ingredients, purchase prices, yield and portions to compare food cost percentage, extras and target price.",
+    "canonical": "https://restabee.com/blog/food-cost-calculator/",
+    "keywords": [
+      "food cost calculator",
+      "restaurant food cost calculator",
+      "food cost percentage calculator",
+      "restaurant food cost formula",
+      "food cost per plate",
+      "recipe costing calculator"
+    ]
+  },
+  "title": "Food Cost Calculator for Restaurants",
+  "subtitle": "Use this restaurant food cost calculator to work out what one plate costs to make. Enter your ingredients and purchase prices for a single serving or a whole batch, then compare the result with your selling price.",
+  "publishDate": "2026-12-18",
+  "author": {
+    "name": "RestaBee Editorial Team"
+  },
+  "category": "Restaurant operations",
+  "readTime": "5 min read",
+  "excerpt": "Cost a single dish or batch from ingredient quantities, purchase prices and usable yield. See ingredient cost per plate, food cost percentage and your target selling price.",
+  "foodCostCalculator": {
+    "opening": "Opening inventory (₹)",
+    "purchases": "Net food purchases (₹)",
+    "closing": "Closing inventory (₹)",
+    "sales": "Net food sales (₹)",
+    "calculate": "Calculate food cost",
+    "example": "Load period example",
+    "initial": "Enter the four amounts to see your results.",
+    "invalidStock": "Closing inventory exceeds the stock available. Check your amounts and any transfers before calculating.",
+    "noScript": "The calculator needs JavaScript. Use the formula and example below to calculate by hand.",
+    "foodCost": "Food cost (COGS)",
+    "percentage": "Food cost percentage",
+    "afterFood": "Sales after food cost"
+  },
+  "tableOfContents": [
+    {
+      "id": "recipe-formula",
+      "title": "Restaurant food cost formula for a dish"
+    },
+    {
+      "id": "purchase-yield",
+      "title": "Enter purchase prices and account for trim"
+    },
+    {
+      "id": "batch-cost",
+      "title": "Work out the cost per plate for batch cooking"
+    },
+    {
+      "id": "calculate",
+      "title": "Check actual food cost for a week or month"
+    },
+    {
+      "id": "example",
+      "title": "Worked example for the period calculator"
+    }
+  ],
+  "sections": [
+    {
+      "id": "recipe-formula",
+      "heading": "Restaurant food cost formula for a dish",
+      "paragraphs": [
+        "Add the cost of each ingredient used in the recipe and divide the total by the usable portions. Divide the ingredient cost per plate by the selling price before GST, then multiply by 100. That is the food cost percentage for the dish.",
+        "A paneer wrap costs ₹54.20 in ingredients and sells for ₹150 before GST. Its food cost percentage is 36.13%. With ₹6 for packaging, ₹2 for fuel and ₹4 for labour, the entered costs total ₹66.20 per plate. Subtract them from ₹150 and ₹83.80 is left to cover costs you did not enter, including rent or delivery commissions.",
+        "If your ingredient cost target is 35%, divide ₹54.20 by 0.35 to get a starting menu price of ₹154.86 before GST. Check that the price covers your other costs and makes sense for the customer. The target calculation uses ingredients only."
+      ]
+    },
+    {
+      "id": "purchase-yield",
+      "heading": "Enter purchase prices and account for trim",
+      "paragraphs": [
+        "Use a common unit for the quantity used and the purchase quantity. If you use 80 g of paneer from a 1 kg pack priced at ₹400, enter 80 g used and 1,000 g bought. The food cost calculator assigns ₹32 to the paneer.",
+        "Use the usable yield field when you weigh the ingredient after cleaning or trimming. If you buy 1,000 g of peppers for ₹120 and 80% is usable, you are paying ₹120 for 800 g of usable pepper. A recipe using 100 g costs ₹15 for that ingredient. If you already measured the raw ingredient going into the batch, leave yield at 100% to avoid counting the same loss twice.",
+        "Measure oil, spice mixes, garnishes and sauces as well as the main ingredient. For a house-made chutney, cost the full batch, divide by its usable weight and enter that cost for the quantity your dish uses. Include the chutney once in the dish costing."
+      ],
+      "sourceIds": [
+        "cia"
+      ]
+    },
+    {
+      "id": "batch-cost",
+      "heading": "Work out the cost per plate for batch cooking",
+      "paragraphs": [
+        "Choose batch cooking when the kitchen weighs ingredients for a whole pot of dal, curry or rice. Enter the whole recipe, then count the portions you can actually serve at the intended portion size. Use that count as the divisor.",
+        "The dal example uses ₹144 in lentils, ₹30 in tomatoes, ₹40 in oil and ₹36 in spices. At 10 usable portions, the ₹250 batch costs ₹25 per plate. If it yields eight portions instead, the same batch costs ₹31.25 per plate.",
+        "The food cost calculator uses the serving count you enter. Enter fewer usable servings if some of the batch cannot be sold. Keep ingredient trim in the yield fields and finished batch loss in the servings count."
+      ],
+      "sourceIds": [
+        "cia"
+      ]
+    },
+    {
+      "id": "calculate",
+      "heading": "Check actual food cost for a week or month",
+      "paragraphs": [
+        "Use the period food cost calculator after a stock count. Add opening inventory and net food purchases, subtract closing inventory, then divide by net food sales for the same outlet and dates. The difference between actual stock usage and recipe cost can point you toward pricing changes, waste, portion differences or stock records that need checking.",
+        "Value both counts at ingredient cost and reconcile transfers and supplier returns to the same reporting window. If a delivery arrives before the count, account for both the receipt and the stock on hand. Keep the scope consistent when you compare food sales with kitchen inventory."
+      ],
+      "sourceIds": [
+        "nchm"
+      ]
+    },
+    {
+      "id": "example",
+      "heading": "Worked example for the period calculator",
+      "paragraphs": [
+        "A restaurant starts the week with ₹62,000 in ingredient inventory, buys ₹38,000 of food and counts ₹48,000 in stock at week-end. It records ₹1,60,000 in net food sales. Choose Load period example to check these figures.",
+        "Food cost is ₹62,000 + ₹38,000 − ₹48,000 = ₹52,000. Dividing ₹52,000 by ₹1,60,000 gives a food cost percentage of 32.50%. That leaves ₹1,08,000 after food cost, before expenses such as labour, rent and delivery commissions."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What should I include in food cost per plate?",
+      "answer": "Include the edible ingredients used in that portion, including oil, garnishes and bought or house-made sauces. Record packaging, fuel and labour separately to see how they affect the amount left after the costs you entered."
+    },
+    {
+      "question": "How do I cost rice, curry or biryani cooked in bulk?",
+      "answer": "Use batch cooking and enter the full recipe. Divide the total ingredient cost by the portions the kitchen can serve. If portions vary in size, cost each size from the usable batch weight."
+    },
+    {
+      "question": "What is a good food cost percentage?",
+      "answer": "Use a target that fits the dish, its selling price and the costs your restaurant has to cover. Review the ratio alongside rupees left per serving and the number of servings sold."
+    },
+    {
+      "question": "Why does the period calculator give a different answer?",
+      "answer": "The recipe tool estimates what a plate should cost at the quantities and prices entered. Period food cost reflects inventory consumed across the outlet. Waste, portions, transfers, purchase prices and sales mix can move that figure."
+    },
+    {
+      "question": "Can I calculate a dish before setting its selling price?",
+      "answer": "Yes. Enter the ingredients and portion count to see the cost per plate. Add a target food cost percentage for a starting price. Enter a selling price in the food cost percentage calculator to compare the share of revenue each dish spends on ingredients."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant sales reports",
+      "href": "/features/restaurant-sales-reports/",
+      "description": "See how sales and collections are reported by date and outlet."
+    },
+    {
+      "title": "Restaurant menu management guide",
+      "href": "/blog/restaurant-menu-management-guide/",
+      "description": "Review item and price changes before they reach the bill or kitchen."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nchm",
+      "title": "NCHMCT training material on daily food cost and inventory transfers",
+      "url": "https://nchm.gov.in/sites/default/files/2026-05/E%20book%20Advance%20Food%20%26%20Beverage%20Management%20II.pdf#page=140",
+      "accessedDate": "2026-12-18"
+    },
+    {
+      "id": "cia",
+      "title": "Culinary Institute of America kitchen calculations and edible yield",
+      "url": "https://www.ciachef.edu/wp-content/uploads/2024/07/kitchen-calculations.pdf#page=14",
+      "accessedDate": "2026-12-18"
+    }
+  ],
+  "recipeCostCalculator": {
+    "heading": "Recipe and batch costing",
+    "plate": "Single plate",
+    "batch": "Batch cooking",
+    "portions": "Usable portions",
+    "dish": "Dish name (optional)",
+    "ingredient": "Ingredient",
+    "quantity": "Quantity used",
+    "unit": "Unit",
+    "pack": "Purchase quantity",
+    "price": "Purchase price (₹)",
+    "yield": "Usable yield (%)",
+    "lineCost": "Ingredient cost",
+    "remove": "Remove ingredient",
+    "add": "Add ingredient",
+    "unitHelp": "Use the same unit for quantity used and purchase quantity. For 1 kg bought and 150 g used, select g and enter 1,000 as the purchase quantity.",
+    "selling": "Selling price per plate (₹, before GST)",
+    "target": "Target ingredient cost (%)",
+    "extras": "Other costs per plate (optional)",
+    "packaging": "Packaging (₹)",
+    "fuel": "Fuel (₹)",
+    "labour": "Labour and other direct costs (₹)",
+    "plateExample": "Load paneer wrap example",
+    "batchExample": "Load dal batch example",
+    "clear": "Start over",
+    "results": "Cost per plate",
+    "batchCost": "Total ingredients",
+    "ingredientCost": "Ingredients per plate",
+    "percentage": "Food cost percentage",
+    "fullCost": "Cost with extras per plate",
+    "remaining": "Amount left per plate",
+    "targetPrice": "Price at your food cost target",
+    "initial": "Complete the ingredient rows to see your costs.",
+    "rowInvalid": "Check the ingredient quantities, purchase prices and usable yields.",
+    "portionsInvalid": "Enter the number of usable portions the batch makes.",
+    "pricingInvalid": "Check the selling price, target percentage or extra costs. You can leave those fields blank.",
+    "noScript": "Use the worked examples and formulas below to calculate by hand when JavaScript is unavailable."
+  }
+}

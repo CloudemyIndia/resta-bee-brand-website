@@ -18,12 +18,10 @@
   "publishDate": "2026-12-03",
   "updatedDate": "2026-12-03",
   "author": {
-    "name": "RestaBee Editorial Team",
-    "role": "Restaurant Operations & Technology"
+    "name": "RestaBee Editorial Team"
   },
   "category": "Restaurant technology guides",
   "readTime": "10 min read",
-  "featured": false,
   "excerpt": "A QR code can open a digital menu, start a table order or lead to a payment service. The restaurant's destination page and service workflow determine what happens after the scan.",
   "tableOfContents": [
     {
