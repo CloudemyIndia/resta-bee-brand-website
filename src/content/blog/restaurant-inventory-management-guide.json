@@ -1,0 +1,284 @@
+{
+  "slug": "restaurant-inventory-management-guide",
+  "seo": {
+    "title": "Restaurant Inventory Management Guide and Count Sheet | RestaBee",
+    "description": "Learn restaurant inventory management with a practical stock count sheet, variance formula and reorder review. Download a free inventory count CSV template.",
+    "canonical": "https://restabee.com/blog/restaurant-inventory-management-guide/",
+    "keywords": [
+      "restaurant inventory management",
+      "restaurant inventory management excel",
+      "restaurant inventory count sheet",
+      "restaurant stock count sheet template",
+      "restaurant inventory management excel free download"
+    ]
+  },
+  "title": "Restaurant Inventory Management: Count, Track and Reorder Stock",
+  "subtitle": "Use this restaurant inventory management guide to set up a count sheet, compare physical and book stock, investigate variance and review reorder needs. Includes a downloadable CSV template.",
+  "publishDate": "2026-12-20",
+  "author": {
+    "name": "RestaBee Editorial Team"
+  },
+  "category": "Restaurant operations",
+  "readTime": "8 min read",
+  "excerpt": "Learn restaurant inventory management with a practical stock count sheet, variance formula and reorder review. Download a free inventory count CSV template.",
+  "tableOfContents": [
+    {
+      "id": "what-inventory-management-means",
+      "title": "What inventory management covers"
+    },
+    {
+      "id": "set-up-inventory-count-sheet",
+      "title": "Set up a count sheet"
+    },
+    {
+      "id": "count-stock-consistently",
+      "title": "Run a stock count"
+    },
+    {
+      "id": "calculate-stock-variance",
+      "title": "Calculate stock variance"
+    },
+    {
+      "id": "set-reorder-review",
+      "title": "Review reorder needs"
+    },
+    {
+      "id": "review-count-patterns",
+      "title": "Review repeated differences"
+    },
+    {
+      "id": "keep-the-process-manageable",
+      "title": "Keep the process practical"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-inventory-management-means",
+      "heading": "What restaurant inventory management covers",
+      "paragraphs": [
+        "Restaurant inventory management is the routine of recording what a restaurant has, what it receives, what it uses and what remains. A clear process gives the team a shared stock record and makes unusual differences easier to review.",
+        "For a small outlet, the process can begin with a spreadsheet and a regular physical count. Record the same units each time, name one owner for each storage area and keep receipts or delivery notes available when a count needs checking. The goal is a consistent record that staff can explain, not a complicated stock system.",
+        "This guide covers manual stock counts and the follow-up after a count. Recipe costing, monthly food cost and purchasing approvals are separate workflows."
+      ],
+      "sourceIds": [
+        "nchm-stock-control"
+      ]
+    },
+    {
+      "id": "set-up-inventory-count-sheet",
+      "heading": "Set up a restaurant inventory count sheet",
+      "paragraphs": [
+        "A restaurant inventory count sheet works best when each row describes one item in one storage location. Do not combine the same ingredient from the dry store and cold room into one row if separate people count those areas.",
+        "Use these fields in a restaurant inventory management Excel sheet: item name, category, storage area, unit, opening quantity, received quantity, issued quantity, book closing quantity, physical count and variance. Add supplier, unit cost and reorder point only when someone will maintain those fields.",
+        "The downloadable restaurant inventory count sheet template includes sample rows and formulas. Replace the example values with your own items, units and counts. Keep a copy of the blank structure for each count date.",
+        "This restaurant stock count sheet template keeps one row per item and storage location, so the count can be checked against recorded movement.",
+        "The free restaurant inventory management Excel download is a comma-separated file that opens in spreadsheet apps and includes editable sample rows."
+      ],
+      "paragraphs_after": [
+        "[layer-inline-v1][{\"text\": \"Download the restaurant inventory count sheet CSV\", \"href\": \"/downloads/restaurant-inventory-count-sheet.csv\"}]"
+      ],
+      "table": {
+        "caption": "Fields for a restaurant stock count sheet",
+        "headers": [
+          "Field",
+          "What to enter",
+          "Example"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Item and location",
+            "column2": "Ingredient name and the storage area counted",
+            "column3": "Basmati rice, dry store"
+          },
+          {
+            "rowHeader": "Unit",
+            "column2": "One unit used consistently for the item",
+            "column3": "kg"
+          },
+          {
+            "rowHeader": "Opening and movement",
+            "column2": "Opening quantity, receipts and recorded issues",
+            "column3": "12 kg, 8 kg, 6 kg"
+          },
+          {
+            "rowHeader": "Physical count",
+            "column2": "Quantity observed at the count time",
+            "column3": "13 kg"
+          },
+          {
+            "rowHeader": "Variance",
+            "column2": "Physical count minus calculated book closing quantity",
+            "column3": "−1 kg"
+          }
+        ]
+      }
+    },
+    {
+      "id": "count-stock-consistently",
+      "heading": "How to run a restaurant stock count",
+      "paragraphs": [
+        "Schedule the count at a repeatable point, such as before receiving or after service, and note the cut-off time. If deliveries or issues continue while people count, record them separately so the count and book quantity use the same cut-off. Decide who counts and who checks unusual results before starting."
+      ],
+      "checklist": [
+        {
+          "item": "Prepare the count area",
+          "detail": "Put away loose stock, separate damaged or returned goods, and keep the previous count sheet available for item names and units."
+        },
+        {
+          "item": "Count by storage location",
+          "detail": "Move in one direction through each shelf, refrigerator or dry store. Count one item and unit at a time, and mark a location complete."
+        },
+        {
+          "item": "Record movements around the cut-off",
+          "detail": "Note deliveries, transfers, prep issues or returns that happened during the count window. Do not quietly add them to one side of the comparison."
+        },
+        {
+          "item": "Check exceptions",
+          "detail": "Ask a second person to recount large or unexpected differences. Check unit conversions, open packs, transfers and missed entries before assigning a cause."
+        },
+        {
+          "item": "Sign and file the result",
+          "detail": "Record date, time, counter and reviewer. Keep the signed count with the receiving or issue records used to investigate the result."
+        }
+      ],
+      "sourceIds": [
+        "nchm-stock-control"
+      ]
+    },
+    {
+      "id": "calculate-stock-variance",
+      "heading": "Calculate book stock and stock variance",
+      "paragraphs": [
+        "For a simple item record, calculate book closing quantity as opening quantity plus receipts minus issues. Then calculate variance as physical count minus book closing quantity. A negative variance means the physical count is lower than the record; a positive variance means it is higher. Use one unit throughout the calculation."
+      ],
+      "callout": {
+        "title": "Basic stock count formulas",
+        "text": "Book closing quantity = Opening quantity + Receipts − Issues\nStock variance = Physical count − Book closing quantity\n\nExample: 12 kg opening + 8 kg received − 6 kg issued = 14 kg book closing. If the count is 13 kg, the variance is −1 kg."
+      },
+      "paragraphs_after": [
+        "A variance is a prompt to check the record, not proof of a particular cause. Recount first, then review deliveries, transfers, unit conversions, waste notes and any issue entry that may have been missed. If the difference remains, record the explanation and the person who approved the correction."
+      ]
+    },
+    {
+      "id": "set-reorder-review",
+      "heading": "Use the count to review reorder needs",
+      "paragraphs": [
+        "A restaurant stock count can also support a reorder review. Compare the available quantity with a reorder point chosen for the item and the outlet’s delivery rhythm. A par level is a working target for stock on hand; it should reflect expected use, supplier lead time, storage capacity and the risk of an item running short.",
+        "Keep the reorder point separate from the physical count. A low count may need action today, while an item above its threshold may not need another order. Review the next delivery date and any open purchase order before sending a request. The NCHMCT food and beverage management material describes stock levels, par stock and reorder quantity as parts of stock control."
+      ],
+      "sourceIds": [
+        "nchm-stock-control"
+      ],
+      "table": {
+        "caption": "Simple reorder review after a count",
+        "headers": [
+          "Item",
+          "Physical stock",
+          "Reorder point",
+          "Next step"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Cooking oil",
+            "column2": "4 L",
+            "column3": "5 L",
+            "column4": "Check open orders and request stock if none is due"
+          },
+          {
+            "rowHeader": "Rice",
+            "column2": "13 kg",
+            "column3": "10 kg",
+            "column4": "No order from this count alone"
+          },
+          {
+            "rowHeader": "Fresh herbs",
+            "column2": "0.5 kg",
+            "column3": "1 kg",
+            "column4": "Check the next delivery and adjust the prep plan"
+          }
+        ]
+      }
+    },
+    {
+      "id": "review-count-patterns",
+      "heading": "Review repeated differences over time",
+      "paragraphs": [
+        "One count can show where a record needs checking. Repeated counts help the manager see which items and locations regularly need attention. Review the same units and comparable periods, then group explanations such as missed receiving entries, transfer timing, prep waste or counting errors. Keep the notes factual and avoid treating an unexplained difference as evidence of theft.",
+        "The count sheet is useful only when someone closes the loop. Assign a reviewer, record the agreed correction, and carry forward any supplier or process issue to the next shift. If a correction changes the book quantity, keep the original count and the reason for the adjustment so another person can follow the history."
+      ]
+    },
+    {
+      "id": "keep-the-process-manageable",
+      "heading": "Keep restaurant inventory management practical",
+      "paragraphs": [
+        "Start with high-use or high-value items and add more rows as the team can count them reliably. Use the same item names and units on count sheets, delivery records and prep notes. If staff call an item by several names, choose one label and list the alternatives in a reference note.",
+        "A spreadsheet can support a manual restaurant inventory management process, but it depends on timely receiving, issue and count entries. It will not detect an unrecorded movement or decide why a variance occurred. Assign ownership for updates and review the file after a menu, supplier or pack-size change.",
+        "Use the [restaurant food cost calculator](/blog/food-cost-calculator/) when you need to cost a dish or review usage over a period. The [restaurant management software guide](/restaurant-management-software/) covers the broader operational category. This inventory guide focuses on a manual count and the questions to resolve after it."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is restaurant inventory management?",
+      "answer": "It is the process of recording stock on hand, receipts, issues and physical counts so a restaurant can review availability and differences."
+    },
+    {
+      "question": "How often should a restaurant count inventory?",
+      "answer": "Set a schedule that fits the items, service pattern and team capacity. Record the count cut-off and use a consistent method so results can be compared."
+    },
+    {
+      "question": "What should a restaurant inventory count sheet include?",
+      "answer": "Include item, location, unit, opening quantity, receipts, issues, calculated closing quantity, physical count and variance. Add cost or reorder fields only if someone maintains them."
+    },
+    {
+      "question": "How do I calculate inventory variance?",
+      "answer": "Subtract book closing quantity from physical count. Calculate book closing quantity as opening quantity plus receipts minus issues, using the same unit."
+    },
+    {
+      "question": "Can I use Excel for restaurant inventory management?",
+      "answer": "Yes. A spreadsheet can hold item rows, movement totals and count differences. It needs a named owner and consistent entries to stay useful."
+    },
+    {
+      "question": "What should I do when the count does not match the record?",
+      "answer": "Recount the item, check units and cut-off timing, then review receipts, transfers and issues. Document the reason and any approved correction."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant food cost calculator",
+      "href": "/blog/food-cost-calculator/",
+      "description": "Cost a dish or review actual stock usage over a period."
+    },
+    {
+      "title": "Restaurant management software",
+      "href": "/restaurant-management-software/",
+      "description": "Explore the broader tools used to manage restaurant operations."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nchm-stock-control",
+      "title": "NCHMCT: Advance Food & Beverage Management I",
+      "url": "https://www.nchm.gov.in/sites/default/files/2025-12/Advance%20Food%20%26%20Beverage%20Management%20I.pdf",
+      "accessedDate": "2026-12-20"
+    },
+    {
+      "id": "venditas-inventory",
+      "title": "Venditas: Restaurant Inventory in Excel",
+      "url": "https://www.venditas.in/guides/restaurant-inventory-excel",
+      "accessedDate": "2026-12-20"
+    },
+    {
+      "id": "sideworks-count-sheet",
+      "title": "Sideworks: Free Restaurant Inventory Count Sheet Template",
+      "url": "https://www.sideworks.ai/templates/inventory-count-sheet",
+      "accessedDate": "2026-12-20"
+    },
+    {
+      "id": "restaurantdaily-count",
+      "title": "RestaurantDaily: Daily Inventory Count Sheet",
+      "url": "https://www.restaurantdaily.ai/tools/inventory-count",
+      "accessedDate": "2026-12-20"
+    }
+  ]
+}

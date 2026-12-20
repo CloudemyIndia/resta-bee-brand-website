@@ -1,0 +1,4 @@
+Item,Category,Storage location,Unit,Opening quantity,Received quantity,Issues quantity,Book closing quantity,Physical count,Variance,Count date,Counted by,Reviewed by,Notes
+Basmati rice,Dry goods,Dry store,kg,12,8,6,=E2+F2-G2,13,=I2-H2,,,,Sample figures; replace before use
+Cooking oil,Pantry,Dry store,L,9,4,5,=E3+F3-G3,7,=I3-H3,,,,Sample figures; replace before use
+Fresh herbs,Produce,Cold room,kg,2,1.5,2,=E4+F4-G4,1.25,=I4-H4,,,,Sample figures; replace before use

@@ -1,0 +1,16 @@
+Section,Metric,Amount (INR),Notes
+Report details,Outlet,,Enter one outlet per report
+Report details,Business date,,Use your normal business-day cut-off
+Sales,Gross sales,48000,Illustrative sample
+Sales,Discounts,3000,Illustrative sample
+Sales,Refunds,500,Illustrative sample
+Sales,Net sales,=C4-C5-C6,Sample formula: gross sales minus discounts and refunds
+Collections,Cash,12000,Illustrative sample
+Collections,UPI,17000,Illustrative sample
+Collections,Card,15500,Illustrative sample
+Collections,Other payment methods,0,Illustrative sample
+Collections,Total collections,=SUM(C8:C11),Sample formula: recorded collections by method
+Review,Collections less net sales,=C12-C7,Explain any difference and assign follow-up
+Review,Prepared by,,Enter name
+Review,Checked by,,Enter name
+Review,Notes,,Keep source reference or pending settlement details here

@@ -1,0 +1,280 @@
+{
+  "slug": "restaurant-daily-sales-report-template",
+  "seo": {
+    "title": "Restaurant Daily Sales Report Format and Template | RestaBee",
+    "description": "See a restaurant daily sales report format with sample figures, net sales formula, payment method totals and a downloadable CSV template for one outlet.",
+    "canonical": "https://restabee.com/blog/restaurant-daily-sales-report-template/",
+    "keywords": [
+      "restaurant daily sales report format",
+      "restaurant daily sales report format in excel",
+      "restaurant daily sales report template",
+      "restaurant daily sales report sample excel",
+      "restaurant daily sales report template free"
+    ]
+  },
+  "title": "Restaurant Daily Sales Report Format: Sample and Template",
+  "subtitle": "Use this restaurant daily sales report format to summarize gross sales, discounts, refunds, net sales and collections by payment method. Includes a sample and downloadable CSV template.",
+  "publishDate": "2026-12-20",
+  "author": {
+    "name": "RestaBee Editorial Team"
+  },
+  "category": "Restaurant operations",
+  "readTime": "7 min read",
+  "excerpt": "See a restaurant daily sales report format with sample figures, net sales formula, payment method totals and a downloadable CSV template for one outlet.",
+  "tableOfContents": [
+    {
+      "id": "what-daily-report-shows",
+      "title": "What the report should show"
+    },
+    {
+      "id": "daily-sales-report-fields",
+      "title": "Fields to include"
+    },
+    {
+      "id": "calculate-net-sales",
+      "title": "Calculate net sales"
+    },
+    {
+      "id": "review-payment-differences",
+      "title": "Review payment differences"
+    },
+    {
+      "id": "use-template-daily",
+      "title": "Use the template"
+    },
+    {
+      "id": "keep-sales-and-inventory-separate",
+      "title": "Keep sales and stock reports distinct"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-daily-report-shows",
+      "heading": "What a restaurant daily sales report should show",
+      "paragraphs": [
+        "A restaurant daily sales report format gives the manager one dated view of sales and how guests paid. A useful report separates gross sales, discounts, refunds and net sales, then compares the net amount with collections by payment method.",
+        "This page includes a restaurant daily sales report template with sample figures and a blank CSV structure. Use it for one outlet and one business date at a time. The example is illustrative. Replace it with figures from your own sales and payment records.",
+        "A daily sales report is an operating summary. It does not replace accounting records, a GST return, a bank settlement statement or an end-of-day cash drawer count. Use the record required by your finance process for those tasks."
+      ],
+      "paragraphs_after": [
+        "[layer-inline-v1][{\"text\": \"Download the restaurant daily sales report template CSV\", \"href\": \"/downloads/restaurant-daily-sales-report-template.csv\"}]"
+      ],
+      "table": {
+        "caption": "Sample one-day restaurant sales summary",
+        "headers": [
+          "Measure",
+          "Sample amount",
+          "How it is calculated"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Gross sales",
+            "column2": "₹48,000",
+            "column3": "Recorded item sales before discounts and refunds"
+          },
+          {
+            "rowHeader": "Discounts",
+            "column2": "₹3,000",
+            "column3": "Approved discounts for the business date"
+          },
+          {
+            "rowHeader": "Refunds",
+            "column2": "₹500",
+            "column3": "Refunds recorded against that date"
+          },
+          {
+            "rowHeader": "Net sales",
+            "column2": "₹44,500",
+            "column3": "₹48,000 − ₹3,000 − ₹500"
+          },
+          {
+            "rowHeader": "Collections recorded",
+            "column2": "₹44,500",
+            "column3": "Cash ₹12,000 + UPI ₹17,000 + card ₹15,500"
+          }
+        ]
+      },
+      "sourceIds": [
+        "fandos-template",
+        "petpooja-revenue"
+      ]
+    },
+    {
+      "id": "daily-sales-report-fields",
+      "heading": "Fields to include in a restaurant daily sales report format",
+      "paragraphs": [
+        "Put the outlet, business date, report prepared by and report checked by at the top. A report covering more than one outlet should show each outlet separately before any combined total. Keep the time zone or business-day cut-off consistent with your source records.",
+        "The sales block should show gross sales, discounts, refunds and net sales. State whether the source includes tax in the sales figure and follow the same basis each day. Record voids and cancelled orders separately if your procedure requires them, so they are not mistaken for refunds or discounts.",
+        "The collections block should show the amount recorded for cash, UPI, card, delivery platforms, gift or store credit, and any other payment method in use. Add an outstanding or settlement-pending line when it explains the gap between recorded sales and money received. Do not add a payment twice because it appears in two reports."
+      ],
+      "table": {
+        "caption": "Suggested fields for a restaurant daily sales report sample",
+        "headers": [
+          "Block",
+          "Fields",
+          "Review question"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Report details",
+            "column2": "Outlet, business date, prepared by, checked by",
+            "column3": "Does the report use the outlet’s normal business-day cut-off?"
+          },
+          {
+            "rowHeader": "Sales",
+            "column2": "Gross sales, discounts, refunds, net sales",
+            "column3": "Do the totals match the sales source and use one tax basis?"
+          },
+          {
+            "rowHeader": "Collections",
+            "column2": "Cash, UPI, card, platform and other methods",
+            "column3": "Are pending settlements or unpaid bills shown separately?"
+          },
+          {
+            "rowHeader": "Review",
+            "column2": "Difference, note, action owner, sign-off",
+            "column3": "Can another manager follow the explanation and next step?"
+          }
+        ]
+      },
+      "sourceIds": [
+        "fandos-template",
+        "fandos-reports"
+      ]
+    },
+    {
+      "id": "calculate-net-sales",
+      "heading": "Calculate net sales without mixing collections",
+      "paragraphs": [
+        "Use one definition of sales throughout the report. In this example, net sales equal gross sales minus discounts and refunds. If your source system defines these amounts differently, use its documented figures and label the columns so the team knows what each total includes.",
+        "Collections describe payments recorded for the day. They can differ from net sales because of unpaid bills, payment timing, platform settlement timing, advances or other adjustments. Show the reason as a separate line instead of changing net sales to force the totals to match."
+      ],
+      "callout": {
+        "title": "Sample daily sales formulas",
+        "text": "Net sales = Gross sales − Discounts − Refunds\nCollections recorded = Cash + UPI + Card + Other payment methods\n\nSample: ₹48,000 − ₹3,000 − ₹500 = ₹44,500 net sales. ₹12,000 + ₹17,000 + ₹15,500 = ₹44,500 collections recorded."
+      }
+    },
+    {
+      "id": "review-payment-differences",
+      "heading": "Review payment differences at close",
+      "paragraphs": [
+        "Compare the collections total with the payment records used by the outlet. Check the business date, terminal or settlement batch, duplicate entries and transactions that remain pending. Record an explanation when the totals differ and assign a person to follow up.",
+        "A restaurant daily sales report format should not treat the cash drawer count as another sales channel. The drawer count checks physical cash against its own expected balance and float rules. Keep that record in the cash close process. The [restaurant cash management guide](/features/restaurant-cash-management/) explains drawer activity and closing variance; the [restaurant sales reports page](/features/restaurant-sales-reports/) describes the product’s reporting views."
+      ],
+      "checklist": [
+        {
+          "item": "Match the business date",
+          "detail": "Use the same opening and closing cut-off in the sales and payment exports."
+        },
+        {
+          "item": "Review discounts and refunds",
+          "detail": "Check that each adjustment appears once and has the reference required by your process."
+        },
+        {
+          "item": "Compare payment methods",
+          "detail": "Use the relevant cash, UPI, card and platform records. Mark settlements that are still pending."
+        },
+        {
+          "item": "Write down the variance",
+          "detail": "State the amount, likely explanation, supporting record and follow-up owner."
+        },
+        {
+          "item": "Save the reviewed report",
+          "detail": "Keep the source export and final report together under the business date and outlet."
+        }
+      ],
+      "sourceIds": [
+        "fandos-reports"
+      ]
+    },
+    {
+      "id": "use-template-daily",
+      "heading": "How to use the daily sales report template",
+      "paragraphs": [
+        "Open the CSV in a spreadsheet app and save a working copy for the outlet and date. Replace the sample values, then check that the net sales formula and payment total recalculate. If the spreadsheet app imports every field into one column, choose comma-separated values in its import dialog.",
+        "Use the same row labels and payment categories each day. Add a line for a payment method only when the outlet uses it. Keep notes short and factual: for example, “₹250 card settlement pending, batch reference 1842, follow up with provider”. The example template does not determine tax treatment or accounting classification.",
+        "Have a second person check the totals and source date. If a report is corrected later, keep the corrected version and note who made the change. A saved daily sales report sample should make the totals easy to retrace from the source records.",
+        "The free restaurant daily sales report template is a comma-separated file that opens in Excel and other spreadsheet apps.",
+        "This restaurant daily sales report format for Excel also works in other spreadsheet apps that can import CSV files.",
+        "Use the restaurant daily sales report sample in Excel as a starting point, then save a fresh copy for each business date."
+      ]
+    },
+    {
+      "id": "keep-sales-and-inventory-separate",
+      "heading": "Keep daily sales and stock reports distinct",
+      "paragraphs": [
+        "Sales and stock records answer different questions. A restaurant daily sales report format summarizes sales and recorded collections. An inventory count sheet compares stock on hand with expected movement. A food cost calculation uses food usage and sales over a defined period.",
+        "Link the reports when you investigate an unusual day, but do not combine their totals into one worksheet without clear definitions. For a weekly or monthly food cost calculation, use the [food cost calculator](/blog/food-cost-calculator/). The daily report remains focused on one date’s sales and payment summary."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is included in a restaurant daily sales report?",
+      "answer": "It usually includes outlet and business date, gross sales, discounts, refunds, net sales, collections by payment method, differences and reviewer notes. Match the fields to your source records."
+    },
+    {
+      "question": "What is the formula for net sales in a daily report?",
+      "answer": "In the example on this page, net sales equal gross sales minus discounts and refunds. Confirm the definitions in your own sales source before reusing the formula."
+    },
+    {
+      "question": "Can I use Excel for a restaurant daily sales report?",
+      "answer": "Yes. The downloadable CSV can be opened in Excel or another spreadsheet app. Save a dated copy and replace the sample values with your figures."
+    },
+    {
+      "question": "Why can collections differ from net sales?",
+      "answer": "Payment timing, unpaid bills, pending platform settlements and other adjustments can make collections for a day differ from the sales total. Show the reason separately."
+    },
+    {
+      "question": "Is a daily sales report the same as a cash closing report?",
+      "answer": "No. The sales report summarizes sales and payments. A cash closing report compares the drawer balance with expected cash under the outlet’s cash procedure."
+    },
+    {
+      "question": "Does this template replace accounting or GST records?",
+      "answer": "No. It is an operating summary template. Use your finance process and required records for accounting, GST and settlement reconciliation."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant sales reports",
+      "href": "/features/restaurant-sales-reports/",
+      "description": "See the sales and collection views in RestaBee."
+    },
+    {
+      "title": "Restaurant cash management",
+      "href": "/features/restaurant-cash-management/",
+      "description": "Review drawer activity and closing counts."
+    },
+    {
+      "title": "Food cost calculator",
+      "href": "/blog/food-cost-calculator/",
+      "description": "Calculate recipe cost or actual food cost over a period."
+    }
+  ],
+  "sources": [
+    {
+      "id": "fandos-template",
+      "title": "F&Bos: Daily Sales Report Format",
+      "url": "https://fandbos.com/templates/daily-sales-report-format",
+      "accessedDate": "2026-12-20"
+    },
+    {
+      "id": "fandos-reports",
+      "title": "F&Bos: Restaurant Reports",
+      "url": "https://fandbos.com/restaurant-reports",
+      "accessedDate": "2026-12-20"
+    },
+    {
+      "id": "petpooja-revenue",
+      "title": "Petpooja: Daily Revenue Tracker Template",
+      "url": "https://blog.petpooja.com/templates-checklist/restaurant-daily-revenue-tracker-template/",
+      "accessedDate": "2026-12-20"
+    },
+    {
+      "id": "smartsheet-sales",
+      "title": "Smartsheet: Daily Sales Report Form Templates",
+      "url": "https://www.smartsheet.com/content/daily-sales-report-form-templates",
+      "accessedDate": "2026-12-20"
+    }
+  ]
+}

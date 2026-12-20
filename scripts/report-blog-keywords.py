@@ -156,6 +156,26 @@ ARTICLES = [
             'restaurant opening and closing checklist pdf',
             'restaurant opening and closing checklist excel'
         ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-inventory-management-guide.json',
+        'primary': 'restaurant inventory management',
+        'supporting': [
+            'restaurant inventory management excel',
+            'restaurant inventory count sheet',
+            'restaurant stock count sheet template',
+            {'keyword': 'restaurant inventory management excel free download', 'variants': ['free restaurant inventory management Excel download']}
+        ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-daily-sales-report-template.json',
+        'primary': 'restaurant daily sales report format',
+        'supporting': [
+            {'keyword': 'restaurant daily sales report format in excel', 'variants': ['restaurant daily sales report format for Excel']},
+            'restaurant daily sales report template',
+            {'keyword': 'restaurant daily sales report sample excel', 'variants': ['restaurant daily sales report sample in Excel']},
+            {'keyword': 'restaurant daily sales report template free', 'variants': ['free restaurant daily sales report template']}
+        ]
     }
 ]
 
