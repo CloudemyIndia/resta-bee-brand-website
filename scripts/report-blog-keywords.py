@@ -176,6 +176,26 @@ ARTICLES = [
             {'keyword': 'restaurant daily sales report sample excel', 'variants': ['restaurant daily sales report sample in Excel']},
             {'keyword': 'restaurant daily sales report template free', 'variants': ['free restaurant daily sales report template']}
         ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-pos-hardware-checklist.json',
+        'primary': 'restaurant pos hardware checklist',
+        'supporting': [
+            'restaurant pos hardware',
+            'restaurant pos hardware systems',
+            'kot printer for restaurant',
+            'restaurant billing machine setup'
+        ]
+    },
+    {
+        'file': 'src/content/blog/restaurant-food-waste-log-template.json',
+        'primary': 'restaurant food waste log template',
+        'supporting': [
+            {'keyword': 'food waste log template restaurant', 'variants': ['food waste log template for restaurant teams']},
+            'restaurant food waste log',
+            'kitchen waste sheet template',
+            'daily food wastage tracker'
+        ]
     }
 ]
 

@@ -1,0 +1,258 @@
+{
+  "slug": "restaurant-food-waste-log-template",
+  "seo": {
+    "title": "Restaurant Food Waste Log Template and Weekly Review | RestaBee",
+    "description": "Download a restaurant food waste log template CSV. Record item, quantity, unit, stage and reason, then review comparable kitchen waste patterns each week.",
+    "canonical": "https://restabee.com/blog/restaurant-food-waste-log-template/",
+    "keywords": [
+      "restaurant food waste log template",
+      "food waste log template restaurant",
+      "restaurant food waste log",
+      "kitchen waste sheet template",
+      "daily food wastage tracker"
+    ]
+  },
+  "title": "Restaurant Food Waste Log Template: Track and Review Kitchen Waste",
+  "subtitle": "Download a restaurant food waste log template with practical reason codes, measurement fields, illustrative entries and a weekly review method for kitchen teams.",
+  "publishDate": "2026-12-25",
+  "author": {
+    "name": "RestaBee Editorial Team"
+  },
+  "category": "Restaurant operations",
+  "readTime": "7 min read",
+  "excerpt": "Download a restaurant food waste log template CSV. Record item, quantity, unit, stage and reason, then review comparable kitchen waste patterns each week.",
+  "tableOfContents": [
+    {
+      "id": "what-a-food-waste-log-records",
+      "title": "What the log records"
+    },
+    {
+      "id": "set-a-consistent-scope",
+      "title": "Set a consistent scope"
+    },
+    {
+      "id": "choose-units-and-measurement",
+      "title": "Choose measurement methods"
+    },
+    {
+      "id": "use-reason-codes",
+      "title": "Use reason codes"
+    },
+    {
+      "id": "sample-log-and-weekly-review",
+      "title": "Review a weekly sample"
+    },
+    {
+      "id": "keep-the-log-useful",
+      "title": "Keep the log usable"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-a-food-waste-log-records",
+      "heading": "What a restaurant food waste log records",
+      "paragraphs": [
+        "A restaurant food waste log records discarded food in a way the kitchen can review later. A useful row names the item, amount, unit, station or stage, reason, date and person recording it. Add a cost field only if the outlet has a consistent method for assigning ingredient or prepared-food cost.",
+        "Choose what the log includes before the first entry. For example, separate prep trim, spoilage, overproduction, cooking or order errors, and plate returns. If your outlet tracks safe surplus that is reused or redistributed, record that separately from discarded waste. Do not mix it into the waste total.",
+        "The downloadable restaurant food waste log template includes sample events and blank fields. It is a manual record for the kitchen team. The [restaurant inventory management guide](/blog/restaurant-inventory-management-guide/) covers stock counts and book-versus-physical variance; this page focuses on food that was discarded and the reason it happened."
+      ],
+      "paragraphs_after": [
+        "[layer-inline-v1][{\"text\": \"Download the restaurant food waste log template CSV\", \"href\": \"/downloads/restaurant-food-waste-log-template.csv\"}]"
+      ],
+      "sourceIds": [
+        "epa-waste-tools",
+        "flw-standard"
+      ]
+    },
+    {
+      "id": "set-a-consistent-scope",
+      "heading": "Set a clear scope before logging waste",
+      "paragraphs": [
+        "Decide which outlet, stations, time period and food streams the log covers. Tell the team what counts as an event and which reason labels to use. Keep packaging out of the food quantity unless you intentionally track it as a separate material. Apply the same definition each time you compare days or weeks.",
+        "A food waste log template for restaurant teams should distinguish the stage where the waste occurred. Receiving or storage, preparation, cooking or holding, and service or plate return can point to different questions for review. The labels describe the event; they do not assign fault to a staff member.",
+        "The World Resources Institute’s Food Loss and Waste Standard says organizations should define scope and choose measurement methods that fit their goals. This CSV is a simple internal log, not a formal FLW inventory or reporting standard.",
+        "The right kitchen waste sheet template is the one whose fields match the station and measurement method your team can keep consistent."
+      ],
+      "sourceIds": [
+        "flw-standard",
+        "ifc-food-waste"
+      ]
+    },
+    {
+      "id": "choose-units-and-measurement",
+      "heading": "Choose one measurement method for each waste stream",
+      "paragraphs": [
+        "Use a scale when weight is the measure you want to compare. Place the log and a suitable container near the point where staff discard food, then use the same unit and tare method for the same stream. If weighing every event is impractical, agree how staff will record counts or portions and keep that method consistent.",
+        "Do not add kilograms, pieces and portions into one total. Group totals by unit or convert them with a documented factor if your team has a reliable conversion. Note when the amount is an estimate. That keeps a daily food wastage tracker readable without suggesting false precision.",
+        "The EPA’s restaurant guidance describes recording what is discarded, how much and why. The IFC food service and hospitality guide describes weighing, counting and diaries as measurement approaches. Choose a process staff can use during service and review it when the setup changes."
+      ],
+      "sourceIds": [
+        "epa-restaurant-guide",
+        "ifc-food-waste"
+      ]
+    },
+    {
+      "id": "use-reason-codes",
+      "heading": "Use reason codes that help a manager review the log",
+      "paragraphs": [
+        "Keep reason labels short enough to use at the bin or prep station. A practical starting set is: spoilage or expiry, preparation trim, overproduction or unsold, cooking or order error, and guest return. Add a note when the standard label does not explain what happened.",
+        "Record the item and stage as well as the reason. “Rice, overproduction, service close” gives a manager more context than “food waste”. Use the same label for similar events. If a row has no clear cause, mark it for review instead of guessing.",
+        "Avoid employee ranking from a raw log. The aim is to find repeat patterns in ingredients, stations or times and decide what to inspect next. A short practical record is easier to keep current than a long narrative form."
+      ],
+      "table": {
+        "caption": "Starter reason codes for a restaurant food waste log",
+        "headers": [
+          "Reason",
+          "Example event",
+          "Possible follow-up question"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Spoilage or expiry",
+            "column2": "Produce discarded after its usable period",
+            "column3": "Check receiving date, storage record and planned use"
+          },
+          {
+            "rowHeader": "Preparation trim",
+            "column2": "Trimmings from a prep batch",
+            "column3": "Is the item and amount already covered in the recipe yield assumption?"
+          },
+          {
+            "rowHeader": "Overproduction or unsold",
+            "column2": "Prepared food left after service",
+            "column3": "Review the prep amount against comparable service days"
+          },
+          {
+            "rowHeader": "Cooking or order error",
+            "column2": "Item remade after an incorrect preparation",
+            "column3": "Check the ticket, modifier handoff and station process"
+          },
+          {
+            "rowHeader": "Guest return",
+            "column2": "Food returned from a guest’s plate",
+            "column3": "Review portion, quality or order expectation without assuming a cause"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sample-log-and-weekly-review",
+      "heading": "Review a sample restaurant food waste log each week",
+      "paragraphs": [
+        "The sample entries in the CSV are fictional. They show how one kitchen can record different discard reasons without mixing units. In the example, 1.2 kg of trimmed carrot, 2 kg of unsold rice and two returned portions are separate records. The kitchen should not add the two portions to the weight total unless it weighs them or has a documented conversion.",
+        "At the end of the review period, group comparable rows by item, reason, station and unit. Look for a repeated pattern, then choose one process question to investigate. For example, repeated unsold rice may prompt a review of batch timing and demand notes. The log alone cannot prove why the rice remained.",
+        "Compare a similar set of service days when possible. Note unusual events such as a private booking or menu change. After a process adjustment, continue recording with the same categories and units so the next review can compare like with like."
+      ],
+      "table": {
+        "caption": "Illustrative weekly review from a restaurant food waste log",
+        "headers": [
+          "Sample pattern",
+          "What the rows show",
+          "Question to check"
+        ],
+        "rows": [
+          {
+            "rowHeader": "Prep trim",
+            "column2": "Carrot trim recorded on three prep shifts",
+            "column3": "Do the ingredient, prep method and recipe yield need a review?"
+          },
+          {
+            "rowHeader": "Overproduction",
+            "column2": "Cooked rice left after two comparable lunches",
+            "column3": "Did planned batch size match the service notes?"
+          },
+          {
+            "rowHeader": "Guest returns",
+            "column2": "Returned portions logged by count, not weight",
+            "column3": "Are order notes, portion choice or quality comments available?"
+          }
+        ]
+      }
+    },
+    {
+      "id": "keep-the-log-useful",
+      "heading": "Keep the food waste log usable during service",
+      "paragraphs": [
+        "Place the sheet where the team can record an event without leaving its station for long. Train staff on the reason labels and measurement method. Name a reviewer who checks that required fields are present and follows up on unclear entries.",
+        "A restaurant food waste log template should stay compact enough for daily use. If the team needs a new category, add it with a short definition and tell the staff who use the file. If the same event appears under two labels, consolidate or clarify the choices before comparing totals.",
+        "The [food cost calculator](/blog/food-cost-calculator/) calculates recipe cost and period food cost from stock movement. A waste log is a separate event record. Use both only when the underlying quantities and definitions are clear, and avoid counting one discard twice."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What should a restaurant food waste log include?",
+      "answer": "Record date, item, amount, unit, station or stage, reason and who entered it. Add an optional cost field only when the outlet has a consistent costing method."
+    },
+    {
+      "question": "How do I use a food waste log template in a restaurant?",
+      "answer": "Set the scope and reason codes, keep the sheet near the discard point, record events with one measurement method, then review comparable days or weeks."
+    },
+    {
+      "question": "Should food waste be recorded by weight or count?",
+      "answer": "Choose the method that fits the waste stream and use it consistently. Do not combine unlike units in one total. Record whether an amount is estimated."
+    },
+    {
+      "question": "What reason codes can I use for food waste?",
+      "answer": "A simple set can include spoilage or expiry, preparation trim, overproduction or unsold food, cooking or order error, and guest return. Define labels for your kitchen."
+    },
+    {
+      "question": "How is a food waste log different from an inventory count sheet?",
+      "answer": "A waste log records discarded events and their reasons. An inventory count sheet compares physical stock with expected stock movement."
+    },
+    {
+      "question": "Does this restaurant food waste log template measure compliance?",
+      "answer": "No. It is a general internal record. Define the scope for your use and check any separate reporting requirements that apply to your organization."
+    }
+  ],
+  "relatedLinks": [
+    {
+      "title": "Restaurant inventory management guide",
+      "href": "/blog/restaurant-inventory-management-guide/",
+      "description": "Compare a stock count with recorded movement."
+    },
+    {
+      "title": "Food cost calculator",
+      "href": "/blog/food-cost-calculator/",
+      "description": "Cost a recipe or review food cost over a period."
+    }
+  ],
+  "sources": [
+    {
+      "id": "epa-waste-tools",
+      "title": "US EPA: Resources for Assessing Wasted Food",
+      "url": "https://www.epa.gov/sustainable-management-food/resources-assessing-wasted-food",
+      "accessedDate": "2026-12-25"
+    },
+    {
+      "id": "epa-restaurant-guide",
+      "title": "US EPA: Food Loss Prevention Options for Restaurants",
+      "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P100PAY9.TXT",
+      "accessedDate": "2026-12-25"
+    },
+    {
+      "id": "flw-standard",
+      "title": "WRI: Food Loss and Waste Accounting and Reporting Standard",
+      "url": "https://www.wri.org/research/food-loss-and-waste-accounting-and-reporting-standard",
+      "accessedDate": "2026-12-25"
+    },
+    {
+      "id": "ifc-food-waste",
+      "title": "IFC: Food Service and Hospitality Food Waste Guide",
+      "url": "https://www.ifc.org/content/dam/ifc/doc/2025/food-service-and-hospitality.pdf",
+      "accessedDate": "2026-12-25"
+    },
+    {
+      "id": "venditas-waste-log",
+      "title": "Venditas: Restaurant Food Waste Log and Cost Tracker",
+      "url": "https://www.venditas.in/tools/restaurant-food-waste-log",
+      "accessedDate": "2026-12-25"
+    },
+    {
+      "id": "restaurantdaily-waste",
+      "title": "Restaurant Daily: Restaurant Wastage Tracker",
+      "url": "https://www.restaurantdaily.ai/tools/wastage-tracker",
+      "accessedDate": "2026-12-25"
+    }
+  ]
+}

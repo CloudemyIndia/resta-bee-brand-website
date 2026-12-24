@@ -1,0 +1,6 @@
+Station,Device role,Required or optional,Brand,Exact model,Connection,Power or mounting notes,POS compatibility confirmed by,Confirmation date,Receipt or KOT test,Recovery check,Status,Owner,Follow-up,Notes
+Billing counter,Order-entry device,Review for outlet,,,,,,,,Not tested,,,,Sample checklist row; replace with the exact supported device
+Billing counter,Guest receipt printer,Review for outlet,,,,,,,,Not tested,,,,Sample checklist row; confirm model and connection with POS provider
+Kitchen,Kitchen ticket printer or display,Choose supported workflow,,,,,,,,Not tested,,,,Sample checklist row; list each kitchen station separately
+Payment point,Payment terminal,If used by outlet,,,,,,,,Not tested,,,,Sample checklist row; use provider-approved test procedure
+Network and power,Router or backup power,As needed,,,,,,,,Not tested,,,,Sample checklist row; record the installer recovery instructions

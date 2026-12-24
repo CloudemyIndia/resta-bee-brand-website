@@ -1,0 +1,5 @@
+Date,Outlet,Station,Item,Stage,Reason,Quantity,Unit,Estimated ingredient cost (optional),Recorded by,Reviewed by,Notes
+2026-12-22,Sample outlet,Prep,Carrot,Preparation,Trim,1.2,kg,,AB,KL,Illustrative sample; clear before use
+2026-12-22,Sample outlet,Hot kitchen,Cooked rice,Service,Overproduction or unsold,2,kg,,CD,KL,Illustrative sample; clear before use
+2026-12-22,Sample outlet,Pass,Paneer tikka,Service,Guest return,2,portions,,EF,KL,Illustrative sample; keep count separate from weight
+,,,,,,,,,,,,
